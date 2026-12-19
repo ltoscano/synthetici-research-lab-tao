@@ -181,7 +181,26 @@ def page(works, lang):
     return f"""<!doctype html>
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
+<title>{L['title']} · {'Migrazione legacy, software factory agentiche, ingegneria del software con AI' if lang=='it' else 'Legacy migration, agentic software factories, AI software engineering'}</title>
+<meta name="description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
+<meta name="author" content="Lorenzo Toscano, Synthetici">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tao.synthetici.com/{lang}/">
+<link rel="alternate" hreflang="it" href="https://tao.synthetici.com/it/">
+<link rel="alternate" hreflang="en" href="https://tao.synthetici.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://tao.synthetici.com/it/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Agentic Observatory">
+<meta property="og:title" content="{L['title']}">
+<meta property="og:description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
+<meta property="og:url" content="https://tao.synthetici.com/{lang}/">
+<meta property="og:image" content="https://tao.synthetici.com/assets/logo-tao.svg">
+<meta property="og:locale" content="{'it_IT' if lang=='it' else 'en_US'}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{L['title']}">
+<meta name="twitter:description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
+<meta name="twitter:image" content="https://tao.synthetici.com/assets/logo-tao.svg">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":"The Agentic Observatory","alternateName":"TAO","url":"https://tao.synthetici.com/{lang}/","inLanguage":"{lang}","description":"{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}","author":{{"@type":"Person","name":"Lorenzo Toscano","url":"https://blog.synthetici.com"}},"publisher":{{"@type":"Organization","name":"Synthetici","url":"https://synthetici.com"}},"about":["legacy codebase migration","agentic software factories","AI software engineering","software agents","evaluation","guardrails","observability"]}}</script>
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg"><link rel="apple-touch-icon" href="../assets/logo-tao.svg"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <div class="parallax" aria-hidden="true"></div>
@@ -231,6 +250,39 @@ def main():
         out = SITE / lang
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(page(works, lang), encoding="utf-8")
+    (SITE / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: https://tao.synthetici.com/sitemap.xml\n",
+        encoding="utf-8")
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        '<url><loc>https://tao.synthetici.com/it/</loc>'
+        '<xhtml:link rel="alternate" hreflang="it" href="https://tao.synthetici.com/it/"/>'
+        '<xhtml:link rel="alternate" hreflang="en" href="https://tao.synthetici.com/en/"/></url>\n'
+        '<url><loc>https://tao.synthetici.com/en/</loc>'
+        '<xhtml:link rel="alternate" hreflang="it" href="https://tao.synthetici.com/it/"/>'
+        '<xhtml:link rel="alternate" hreflang="en" href="https://tao.synthetici.com/en/"/></url>\n'
+        '</urlset>\n', encoding="utf-8")
+    llms = ["# The Agentic Observatory (TAO)", "",
+            "> Understand a paper in thirty seconds. Click only if it is useful to you.",
+            "",
+            "A public observatory by Lorenzo Toscano, Synthetici, on legacy codebase "
+            "migration, agentic software factories and AI software engineering. Every card "
+            "has a detailed description based on examining the full work, not only the "
+            "abstract, and why it matters in one memorable sentence. Cards are never removed. "
+            "New works are loaded only if published within the last two years. Daily updates.",
+            "", "## Pages", "",
+            "- Italian: https://tao.synthetici.com/it/",
+            "- English: https://tao.synthetici.com/en/",
+            "- Synthetici: https://synthetici.com",
+            "- Author blog: https://blog.synthetici.com",
+            "- Repository: https://github.com/ltoscano/synthetici-research-lab-tao",
+            "", "## Works", ""]
+    for w in works:
+        llms.append(f"- [{w['title']}]({w['source_url']}) ({w['published']}) "
+                    f"{w['why_en']}")
+    (SITE / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     (SITE / "index.html").write_text('<!doctype html><meta charset="utf-8"><script>location.replace((localStorage.getItem("tao-lang")||"it")+"/")</script><meta http-equiv="refresh" content="0; url=it/">', encoding="utf-8")
     print(f"Generate {len(works)} schede in italiano e inglese.")
 

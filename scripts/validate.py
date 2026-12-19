@@ -48,13 +48,13 @@ def main():
         published = str(work.get("published", ""))
         try:
             pub_date = date.fromisoformat(published) if len(published) > 4 else date(int(published[:4]), 1, 1)
-            today = date.today()
-            try:
-                earliest = today.replace(year=today.year - 2)
-            except ValueError:
-                earliest = today.replace(year=today.year - 2, day=28)
-            if pub_date < earliest or pub_date > today:
-                errors.append(f"{path.name}: published fuori dagli ultimi 2 anni ({earliest} - {today})")
+            added_raw = str(work.get("added", ""))
+            added = date.fromisoformat(added_raw) if added_raw else date.today()
+            earliest = date(added.year - 2, 1, 1)
+            # Le schede non vengono mai rimosse per età: la finestra di 2 anni
+            # vale al momento del caricamento, rispetto alla data added.
+            if pub_date < earliest or pub_date > added:
+                errors.append(f"{path.name}: published fuori dagli ultimi 2 anni al caricamento ({earliest} - {added})")
         except Exception:
             errors.append(f"{path.name}: published non valido, usare YYYY o YYYY-MM-DD")
         for field in ("description_it", "why_it"):

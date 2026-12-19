@@ -1,1 +1,23 @@
-{"added":"2026-12-19","authors":"OpenAI con autori SWE-bench, 13 agosto 2024, aggiornato 2025","description_en":"SWE-bench Verified is a more reliable subset of the SWE-bench benchmark for coding agents. It contains 500 tasks validated by 93 developers, who screened 1,699 samples to remove weak specifications and unfair tests. The work shows that the measuring instrument itself must be checked, because a flawed benchmark produces scores that look precise but are not. It remains a public benchmark on Python repositories, so it is exposed to contamination and does not represent every language.","description_it":"SWE-bench Verified è un sottoinsieme più affidabile del benchmark SWE-bench per agenti di coding. Contiene 500 compiti validati da 93 sviluppatori, che hanno esaminato 1.699 campioni per scartare specifiche deboli e test ingiusti. Il lavoro mostra che anche lo strumento di misura va controllato, perché un benchmark difettoso produce punteggi che sembrano precisi ma non lo sono. Resta un benchmark pubblico su repository Python, quindi esposto a contaminazione e non rappresentativo di ogni linguaggio.","evidence_en":"Python repositories only, public benchmark subject to contamination.","evidence_it":"Solo repository Python, benchmark pubblico soggetto a contaminazione.","featured_score":76,"id":"swe-bench-verified-2024","limits_en":"","limits_it":"","published":"2024-08-13","source_url":"https://openai.com/index/introducing-swe-bench-verified/","tags":[],"themes":["software-factory"],"title":"Introducing SWE-bench Verified","type":"post-tecnico","updated":"2026-12-19","why_en":"Validate the ruler first, then trust the agent’s score.","why_it":"Prima valida il metro, poi credi alla misura dell’agente."}
+{
+  "added": "2026-12-19",
+  "authors": "OpenAI con autori SWE-bench, 13 agosto 2024, aggiornato 24 febbraio 2025",
+  "description_en": "SWE-bench Verified is a more reliable subset of the SWE-bench benchmark for coding agents, drawn from 12 public Python repositories. It contains 500 tasks validated by 93 developers, who annotated 1,699 random samples, each reviewed by three annotators, filtering out 68.3% for underspecified issues, unfair tests or other problems. The work shows that the measuring instrument itself must be checked, because a flawed benchmark produces scores that look precise but are not. It remains a public benchmark on Python repositories only, so it is exposed to contamination and does not represent every language.",
+  "description_it": "SWE-bench Verified è un sottoinsieme più affidabile del benchmark SWE-bench per agenti di coding, tratto da 12 repository Python pubblici. Contiene 500 compiti validati da 93 sviluppatori, che hanno annotato 1.699 campioni casuali, ciascuno esaminato da tre annotatori, scartando il 68,3% per specifiche insufficienti, test ingiusti o altri problemi. Il lavoro mostra che anche lo strumento di misura va controllato, perché un benchmark difettoso produce punteggi che sembrano precisi ma non lo sono. Resta un benchmark pubblico su soli repository Python, quindi esposto a contaminazione e non rappresentativo di ogni linguaggio.",
+  "evidence_en": "Human annotation of 1,699 random samples; GPT-4o reaches 33.2% on Verified versus 16% on original SWE-bench with the best open scaffold reported.",
+  "evidence_it": "Annotazione umana su 1.699 campioni casuali; GPT-4o raggiunge il 33,2% su Verified contro il 16% sul SWE-bench originale con il miglior scaffold aperto riportato.",
+  "featured_score": 76,
+  "id": "swe-bench-verified-2024",
+  "limits_en": "Only 12 public Python repositories, with contamination risk from pretraining and a narrow distribution of measured capabilities. It should be supplemented with other evaluations.",
+  "limits_it": "Solo 12 repository Python pubblici, con rischio di contaminazione dal pretraining e distribuzione ristretta delle capacità misurate. Va affiancato ad altre valutazioni.",
+  "published": "2024-08-13",
+  "source_url": "https://openai.com/index/introducing-swe-bench-verified/",
+  "tags": [],
+  "themes": [
+    "software-factory"
+  ],
+  "title": "Introducing SWE-bench Verified",
+  "type": "post-tecnico",
+  "updated": "2026-12-19",
+  "why_en": "Validate the ruler first, then trust the agent’s score.",
+  "why_it": "Prima valida il metro, poi credi alla misura dell’agente."
+}

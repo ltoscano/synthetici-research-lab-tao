@@ -21,7 +21,7 @@ LABELS = {
         "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.",
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
-        "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. Tema, lingua e preferiti con il cuore restano solo nel localStorage del tuo browser e non vengono inviati a nessuno.",
+        "privacy": "No cookies, no tracking, no personal data collected or stored. Theme, language and hearts stay only in your browser.",
         "locale": "Lingua", "blog": "Blog dell’Autore", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
         "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
         "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},

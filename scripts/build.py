@@ -75,7 +75,7 @@ body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap
 .source{font-weight:750;text-decoration:none}.source:hover{text-decoration:underline}
 .heart{width:44px;height:44px;border-radius:999px;padding:0;display:grid;place-items:center;color:var(--muted)}.heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.heart.loved{color:#d92d20;border-color:#d92d20}.heart.loved svg{fill:#d92d20;stroke:#d92d20}.icon{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.source .icon{width:14px;height:14px}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
+.page-indicator{display:none;text-align:center;padding:22px 0 0}.page-indicator span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:750;letter-spacing:.02em;box-shadow:var(--shadow)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.grid{grid-template-columns:1fr}.lang{margin-left:0}input{min-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
@@ -113,6 +113,8 @@ function apply(){
  // deve mai disegnare l'intera collezione, anche con migliaia di schede.
  document.getElementById('grid').innerHTML=list.slice((page-1)*perPage,page*perPage).map(cardHtml).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
+ const ind=document.getElementById('page-indicator');
+ if(page>1){ind.style.display='block';ind.firstElementChild.textContent=document.getElementById('pager').dataset.page+' '+page;}else{ind.style.display='none';}
  document.querySelectorAll('.heart').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id;loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));apply();});
  const pager=document.getElementById('pager');pager.innerHTML='';
  const mk=(label,go,disabled,on)=>{const b=document.createElement('button');b.innerHTML=label;b.disabled=!!disabled;if(on)b.className='on';b.onclick=()=>{page=go;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);};
@@ -213,6 +215,7 @@ def page(works, lang):
 <nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap">
+<div class="page-indicator" id="page-indicator"><span></span></div>
 <section class="grid" id="grid"></section><div class="empty" id="empty" style="display:none">—</div><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a></p></section></main>
 <footer><div class="wrap"><div class="footgrid"><div><p class="sitelinks" style="margin:0 0 14px"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p>{L['foot']}<br>{L['privacy']}<br>© <span id="year"></span> Lorenzo Toscano, Synthetici.com</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>

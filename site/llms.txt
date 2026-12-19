@@ -1,0 +1,55 @@
+# The Agentic Observatory (TAO)
+
+> Understand a paper in thirty seconds. Click only if it is useful to you.
+
+A public observatory by Lorenzo Toscano, Synthetici, on legacy codebase migration, agentic software factories and AI software engineering. Every card has a detailed description based on examining the full work, not only the abstract, and why it matters in one memorable sentence. Cards are never removed. New works are loaded only if published within the last two years. Daily updates.
+
+## Pages
+
+- Italian: https://tao.synthetici.com/it/
+- English: https://tao.synthetici.com/en/
+- Synthetici: https://synthetici.com
+- Author blog: https://blog.synthetici.com
+- Repository: https://github.com/ltoscano/synthetici-research-lab-tao
+
+## Works
+
+- [What Do Additional Agents Buy?](https://arxiv.org/abs/2612.28759) (2026-12-17) Optimise one agent first, then ask what the others really buy.
+- [Ageval: Composable and Durable Framework for Evaluating Long-Running Agents](https://arxiv.org/abs/2612.28044v1) (2026-12-17) A long-running agent is judged by how it recovers when something breaks.
+- [Software Engineering is Self Automation](https://x.com/randomjohnnyh/status/2133623956234265048) (2026-12-17) When writing code is cheap, the value lies in deciding what to build.
+- [Human-in-the-Loop Is Dead: A Vision for the Human Role in Software Development](https://arxiv.org/abs/2612.29262v1) (2026-12-17) If nobody reads the code any more, human control moves to what gets built and to the factory that builds it: a proposal, not a result.
+- [Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests](https://www.uber.com/ie/en/blog/uber-swe-benchmark/) (2026-12-16) There is no single best model, only the best one on your work at the lowest cost per task.
+- [Recovering Tool Caches from Mutable Contexts via Projection Steering](https://arxiv.org/abs/2612.25827v1) (2026-12-16) If context is compacted, do not throw away the cache: recover it and carry on.
+- [A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate](https://arxiv.org/abs/2612.22166v1) (2026-12-14) Recover the rules with evidence first, then generate: legacy modernization starts from specifications, not copied code.
+- [Agenti sotto controllo. Evaluation, guardrails e observability per sistemi agentici enterprise](https://doi.org/10.5281/zenodo.25163664) (2026-12-13) An agent is ready only if you can measure it, limit it, reconstruct it and stop it.
+- [Coding agents in the social sciences](https://www.anthropic.com/research/working-papers/2026-03) (2026-12-07) Giving the agent starts more projects, not more finished papers.
+- [Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations](https://arxiv.org/abs/2612.06202v1) (2026-12-03) One contract, one agent per repository, review by groups: coordinate the migration in one place, not team by team.
+- [Worse together: How performance breaks down in multi-user multi-agent teams](https://alignment.anthropic.com/2026/worse-together/) (2026-11-11) Many selfish agents can make a worse team than one coordinator.
+- [Proof-Carrying Modernization: LLM Translations of COBOL Batch Programs, Each Proved Against the Original in Lean](https://hexagonmath.org/pdf/2611.00152v1) (2026-11-01) Proving beats testing, if the semantics you prove is the real one.
+- [Beyond LLMs: The Next Frontier of AI](https://www.thenile.co.nz/books/sahir-maharaj/beyond-llms-the-next-frontier-of-ai/9781807607678) (2026-10-28) Beyond the prompt: memory, control, evaluation and rollback.
+- [Operationalizing Governed Agentic Workflows in Regulated Finance: A Customer Zero Case Study using Zafin AIOS](https://arxiv.org/abs/2610.33253v2) (2026-10-23) In regulated finance, the agent must show its proof, not only its result.
+- [Red-teaming auto mode: Improving blocking classifiers against malign coding agents](https://alignment.anthropic.com/2026/red-teaming-auto-mode/) (2026-10-22) A monitor is robust only if it withstands deliberate attack.
+- [Towards Fully Automated COBOL-to-Java Translation](https://dl.acm.org/doi/10.1145/3843775.3844547) (2026-10-08) Correct translation is not enough, the Java must stay maintainable, so a hybrid pipeline is needed.
+- [Certifying Repeatable Entry-Replay Witnesses for COBOL-to-Java Migration](https://arxiv.org/abs/2610.27272) (2026-10-01) A witness you can replay is worth more than a model saying it looks fine.
+- [Systems Thinking for Agentic AI](https://www.thenile.co.nz/books/ediz-najim/systems-thinking-for-agentic-ai/9781808828492) (2026-09-28) The model is the engine, but the system around it is the vehicle.
+- [From COBOL to Cognition: Using AWS Transform and AI Agents to Build Modernization Intelligence](https://builder.aws.com/content/3JhN1Fb9H5CZoUTloMBwgv8JAUv/from-cobol-to-cognition-using-aws-transform-and-ai-agents-to-build-modernization-intelligence) (2026-09-22) Not everything should become an agent.
+- [AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories](https://arxiv.org/abs/2609.16287v1) (2026-09-14) The best guardrails are born from the agent’s real failures.
+- [The CASE Framework: A Multi-Disciplinary Control Architecture for Governing Enterprise Agentic AI](https://arxiv.org/abs/2608.10153v1) (2026-08-10) Safe agents one by one do not make a safe system.
+- [Agentic Method for Deterministic Validation of Legacy Code Migration](https://arxiv.org/abs/2607.28271) (2026-07-01) The agent explores, the rule decides: that is how a migration is validated without trusting the model.
+- [GitHub Copilot and Developer Efficiency: An Observational Dose-Response Analysis](https://arxiv.org/abs/2606.00438) (2026-05-30) More Copilot, more completed pull requests, but that is not value yet.
+- [Agentic Modernization on Azure: A New Operating Model for Legacy Transformation](https://www.amdocs.com/insights/blog/agentic-modernization-azure-new-operating-model-legacy-transformation) (2026-05-22) Modernization is a governed cycle, not a single tool.
+- [AgentModernize: Preserving Business Logic in Legacy Modernization with Multi-Agent LLMs and Behavioral Specification Graphs](https://arxiv.org/abs/2605.17535v2) (2026-05-17) Modernization means preserving behaviour, not translating syntax.
+- [Shift-Up: A Framework for Software Engineering Guardrails in AI-native Software Development: Initial Findings](https://arxiv.org/abs/2604.20436) (2026-04-22) Well-written rules become rails: the agent runs fast without derailing.
+- [Measuring and improving coding audit realism with deployment resources](https://alignment.anthropic.com/2026/coding-audit-realism/) (2026-03-23) An artificial audit measures theatre, not behaviour.
+- [VeRO: An Evaluation Harness for Agents to Optimize Agents](https://arxiv.org/abs/2602.22480v1) (2026-02-25) Whoever optimizes the agent must be measured like the agent.
+- [Enterprise-Scale COBOL-to-Java Translation: LLMs Augmented with Program Analysis](https://dl.acm.org/doi/full/10.1145/3786583.3786915) (2026) Analysis decides the skeleton, the model translates the logic.
+- [Refining LLM-based COBOL to Java Translation via Natural Language Summary Augmentation](https://doi.org/10.1109/SANER67736.2026.00050) (2026) Describe first, translate later, only where translation is weak.
+- [Building Agent-Powered Applications](https://www.packtpub.com/en-us/product/building-agent-powered-applications-9781807605162) (2026) From agentic prototype to governed application.
+- [How GitHub Copilot and AI agents are saving legacy systems](https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-and-ai-agents-are-saving-legacy-systems/) (2025-10-14) A migration factory earns trust when you can inspect it, not when it is promised.
+- [State of AI-assisted Software Development 2025, DORA Report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) (2025-09-23) AI amplifies the organization it finds.
+- [Automated Testing of COBOL to Java Transformation](https://dl.acm.org/doi/abs/10.1145/3696630.3728548) (2025-07-28) When the test is born from COBOL and runs on Java, the translation must answer for its behaviour.
+- [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://modern-genai-se.github.io/f2026/assets/paperPDFs/becker-metr-uplift.pdf) (2025-07-01) Feeling faster is not being faster: agent productivity must be measured, not perceived.
+- [Quality Evaluation of COBOL to Java Code Transformation](https://arxiv.org/abs/2507.23356) (2025-07-01) Judging a translation takes two judges: the rule that measures and the model that looks.
+- [Automated Validation of COBOL to Java Transformation](https://arxiv.org/abs/2506.10999) (2025-04-14) Executable evidence first, trust in the translation second.
+- [AI Engineering: Building Applications with Foundation Models](https://www.oreilly.com/library/view/ai-engineering/9781098166298/) (2024-12-04) From model to system: evaluation, context, tools, cost and architecture.
+- [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) (2024-08-13) Validate the ruler first, then trust the agent’s score.

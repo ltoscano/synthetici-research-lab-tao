@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-19",
+  "authors": "Enkhzol Dovdon, Marc Hutten, Cor Stienstra, Marco Boeve, ICT Group, arXiv 14 dicembre 2026",
+  "description_en": "An industrial VB6 sizing tool, with no written requirements or tests, is modernized into a .NET 10 desktop application through three phases: understand, modernize, validate. Extraction agents produce 156 evidence-linked records of behavior, rules, data and interactions, plus 27 questions the code cannot answer; a project constitution then ranks the sources, settles 23 document conflicts and classifies 22 legacy defects not to reproduce, with explicit human decisions on what to keep, change or remove. Generation proceeds module by module through executable build, test and architecture gates, with more than 1,500 automated tests on synthetic and archived data, although mutation analysis shows this suite missed faults only the release tests caught. On 19 legacy cases never used during development, the calculation core reproduces every archived stage temperature at printed precision, and the few other differences trace to inferred reference data, an unrecorded operator step and one deliberate departure; the application then passes the customer acceptance test.",
+  "description_it": "Uno strumento industriale di dimensionamento in VB6, senza requisiti scritti né test, viene modernizzato in un’applicazione desktop .NET 10 in tre fasi: capire, modernizzare, validare. Gli agenti di estrazione producono 156 record di comportamenti, regole, dati e interazioni, ciascuno legato al codice da cui deriva, e 27 domande a cui il codice non risponde; una «costituzione» del progetto ordina poi le fonti, risolve 23 conflitti tra documenti e classifica 22 difetti legacy da non riprodurre, con decisioni esplicite e umane su che cosa conservare, cambiare o rimuovere. La generazione procede modulo per modulo attraverso cancelli eseguibili di build, test e architettura, con più di 1.500 test automatizzati su dati sintetici e d’archivio, anche se un’analisi di mutazione mostra che questa suite mancava difetti colti solo dai test di rilascio. Su 19 casi legacy mai usati durante lo sviluppo, il nucleo di calcolo riproduce tutte le temperature di stadio archiviate alla precisione stampata, e le poche altre differenze si spiegano con dati di riferimento inferiti, un passaggio dell’operatore non registrato e uno scostamento deliberato; l’applicazione supera poi il collaudo di accettazione del cliente.",
+  "evidence_en": "Single industrial case reported by the ICT Group engineers who delivered it, anonymous customer; 10 legacy reports guide development and 19 held-out cases check the release, with customer acceptance.",
+  "evidence_it": "Caso industriale singolo raccontato dagli ingegneri ICT Group che lo hanno realizzato, cliente anonimo; 10 report legacy guidano lo sviluppo e 19 casi riservati verificano la release, con accettazione del cliente.",
+  "featured_score": 86,
+  "id": "dovdon-legacy-modernization-2026",
+  "limits_en": "The 19 cases are correlated and outputs are rounded to printed or stored precision; no domain expert reviewed the method and the operator step and simulation resolution are inferred, not confirmed by the manufacturer, so this is not an independent validation of physical correctness. Eleven statements from the first gap analysis were later corrected. No controlled comparison isolates the framework contribution and engineering effort is not systematically measured.",
+  "limits_it": "I 19 casi sono correlati e gli output sono arrotondati alla precisione stampata o memorizzata; nessun esperto di dominio ha rivisto il metodo e passaggio operatore e risoluzione della simulazione sono inferiti, non confermati dal produttore, quindi non è una validazione indipendente della correttezza fisica. Undici affermazioni della prima analisi delle lacune sono state poi corrette. Nessun confronto controllato isola il contributo del framework e lo sforzo ingegneristico non è misurato in modo sistematico.",
+  "published": "2026-12-14",
+  "source_url": "https://arxiv.org/abs/2612.22166v1",
+  "tags": [],
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
+  "type": "paper",
+  "updated": "2026-12-19",
+  "why_en": "Recover the rules with evidence first, then generate: legacy modernization starts from specifications, not copied code.",
+  "why_it": "Prima recupera le regole con le prove, poi genera: il legacy si modernizza dalle specifiche, non dal codice copiato."
+}

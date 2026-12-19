@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-19",
+  "authors": "Pantazis Deligiannis, Rahee Ghosh Peshawaria, Gabriela Martinez Sanchez, Galen Hunt, Microsoft CoreAI, arXiv 3 dicembre 2026",
+  "description_en": "When a platform changes, many repositories must migrate and every owning team repeats the same analysis. Compose centralizes coordination: a transform contract records goal, constraints, patterns and validation commands, while one coding agent per repository adapts edits to local code and the system keeps patches and validation evidence. Recurring edits are grouped and clustered by meaning, so review happens by edit groups and human feedback guides later authorized iterations. In Microsoft evaluation of its own tool, with the GPT-6.1 Sol model and requirements judged by an agentic reviewer and the authors, on 10 historical open-source migrations, 6 meet all core requirements in the first iteration and the other 4 complete with review feedback; in an internal parser SDK migration across 350 Microsoft repositories, 285 of 350 pass build and corpus regression checks in the first iteration, on very similar parser adapters with one file changed per repository, two further iterations complete the work and 4,036 edit occurrences form 11 groups.",
+  "description_it": "Quando una piattaforma cambia, molti repository devono migrare e ogni team proprietario ripete la stessa analisi. Compose centralizza il coordinamento: un contratto di trasformazione registra obiettivo, vincoli, pattern e comandi di validazione, mentre un agente di coding per repository adatta le modifiche al codice locale e il sistema conserva patch ed evidenze di validazione. Le modifiche ricorrenti vengono raggruppate per forma e per significato, così la revisione avviene per gruppi di modifiche e il feedback umano guida iterazioni successive autorizzate. Valutazione condotta da Microsoft sul proprio strumento, con modello GPT-6.1 Sol e requisiti giudicati da un revisore agentico e dagli autori: su 10 migrazioni open source storiche, 6 soddisfano tutti i requisiti centrali alla prima iterazione e le altre 4 si completano con il feedback di revisione; nella migrazione interna di un SDK parser su 350 repository Microsoft, 285 su 350 superano build e test di regressione sul corpus alla prima iterazione, su adattatori parser molto simili con un file modificato per repository, due iterazioni ulteriori completano il lavoro e 4.036 occorrenze di modifica formano 11 gruppi.",
+  "evidence_en": "10 historical open-source migrations in 8 languages, contracts derived from historical pull request descriptions, and one internal Microsoft migration across 350 repositories with build and corpus regression as validation.",
+  "evidence_it": "10 migrazioni open source storiche in 8 linguaggi, contratti ricavati dalle descrizioni delle pull request storiche, e una migrazione interna Microsoft su 350 repository con build e regressione sul corpus come validazione.",
+  "featured_score": 88,
+  "id": "compose-migrations-2026",
+  "limits_en": "No controlled comparison against repository-by-repository review, agents without Compose or manual migration, no measured reviewer-time saving and unmeasured expert effort to write and refine the contract. The 4,036 into 11 groups measure review compression, not correctness: large groups can conceal wrong occurrences, and the SDK case is very homogeneous. Six of the 10 historical migrations come from 2019-2023 pull requests on well-known projects, with possible model training exposure not discussed in the paper.",
+  "limits_it": "Nessun confronto controllato con revisione repository per repository, con agenti senza Compose o con migrazione manuale, nessun risparmio di tempo di revisione misurato e sforzo degli esperti per scrivere e rivedere il contratto non misurato. I 4.036 in 11 gruppi misurano la compressione della revisione, non la correttezza: gruppi grandi possono nascondere occorrenze sbagliate, e il caso SDK è molto omogeneo. Sei delle 10 migrazioni storiche vengono da pull request del 2019-2023 su progetti noti, con possibile esposizione del modello in addestramento non discussa nel paper.",
+  "published": "2026-12-03",
+  "source_url": "https://arxiv.org/abs/2612.06202v1",
+  "tags": [],
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+  "type": "paper",
+  "updated": "2026-12-19",
+  "why_en": "One contract, one agent per repository, review by groups: coordinate the migration in one place, not team by team.",
+  "why_it": "Un contratto unico, un agente per repository, revisione per gruppi: la migrazione si coordina in un solo posto, non team per team."
+}

@@ -268,6 +268,9 @@ def page(works, lang, release):
     other = "en" if lang == "it" else "it"
     theme_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["themes"].items())
     type_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["types"].items())
+    # Pillola podcast solo nella pagina italiana, su richiesta di Lorenzo:
+    # il podcast e in italiano, nella pagina inglese non compare.
+    podcast_pill = f"""<a class="podcast-pill" href="https://podcast.synthetici.com" target="_blank" rel="noopener" aria-label="{L['podcast']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2.5a8 8 0 0 1 16 0V15"/><rect x="2.8" y="14" width="4.2" height="6.5" rx="2"/><rect x="17" y="14" width="4.2" height="6.5" rx="2"/><path class="waves" d="M10 10.5v4M12.5 9v7M15 10.5v4"/></svg>{L['podcast']}</a>""" if lang == "it" else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -294,7 +297,7 @@ def page(works, lang, release):
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg?v={release}"><link rel="apple-touch-icon" href="../assets/logo-tao.svg?v={release}"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css?v={release}"></head>
 <body>
 <div class="parallax" aria-hidden="true"></div>
-<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg?v={release}" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div><a class="podcast-pill" href="https://podcast.synthetici.com" target="_blank" rel="noopener" aria-label="{L['podcast']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2.5a8 8 0 0 1 16 0V15"/><rect x="2.8" y="14" width="4.2" height="6.5" rx="2"/><rect x="17" y="14" width="4.2" height="6.5" rx="2"/><path class="waves" d="M10 10.5v4M12.5 9v7M15 10.5v4"/></svg>{L['podcast']}</a></div></div></header>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg?v={release}" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div>{podcast_pill}</div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>

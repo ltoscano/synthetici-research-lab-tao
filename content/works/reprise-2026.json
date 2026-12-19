@@ -1,0 +1,23 @@
+{
+  "id": "reprise-2026",
+  "title": "Recovering Tool Caches from Mutable Contexts via Projection Steering",
+  "authors": "arXiv, 16 dicembre 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-12-16",
+  "source_url": "https://arxiv.org/abs/2612.25827v1",
+  "description_it": "Recuperare la cache delle risposte dei tool dopo la compattazione del contesto, senza ricalcolare tutto.",
+  "description_en": "Recovering tool-response caches after context compaction, without recomputing everything.",
+  "why_it": "Nelle ondate lunghe il costo sta anche nel contesto che si compatta e si ricostruisce.",
+  "why_en": "In long waves, cost also sits in context being compacted and rebuilt.",
+  "evidence_it": "Paper, numeri dell’abstract da verificare nel testo completo.",
+  "evidence_en": "Paper, abstract numbers to verify in the full text.",
+  "limits_it": "Serve accesso agli stati nascosti, quindi modelli aperti o serviti in proprio.",
+  "limits_en": "Needs access to hidden states, so open or self-hosted models.",
+  "featured_score": 78,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

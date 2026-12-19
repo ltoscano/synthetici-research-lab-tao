@@ -1,0 +1,23 @@
+{
+  "id": "chakaravarthy-2026",
+  "title": "Enterprise-Scale COBOL-to-Java Translation: LLMs Augmented with Program Analysis",
+  "authors": "Chakaravarthy et al., IBM Research India, ICSE-SEIP 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2026",
+  "source_url": "https://dl.acm.org/doi/full/10.1145/3786583.3786915",
+  "description_it": "Analisi statica dell’intera applicazione decide struttura e classi, il modello traduce la logica dentro quello scheletro.",
+  "description_en": "Static analysis of the whole application decides structure and classes, the model translates logic inside that skeleton.",
+  "why_it": "Mostra dove il solo modello perde coerenza a scala aziendale e che cosa deve decidere l’analisi di programma.",
+  "why_en": "Shows where a model alone loses coherence at enterprise scale and what program analysis must decide.",
+  "evidence_it": "Paper con esperimenti. Qualità giudicata da un modello, produttività dichiarata dal fornitore senza dati grezzi.",
+  "evidence_en": "Paper with experiments. Quality judged by a model, productivity claimed by the vendor without raw data.",
+  "limits_it": "Nessuna prova di equivalenza eseguita a scala enterprise.",
+  "limits_en": "No executed equivalence proof at enterprise scale.",
+  "featured_score": 90,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

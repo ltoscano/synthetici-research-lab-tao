@@ -1,0 +1,24 @@
+{
+  "id": "worse-together-2026",
+  "title": "Worse together: How performance breaks down in multi-user multi-agent teams",
+  "authors": "Sahan Paliskara e colleghi, Anthropic, 11 novembre 2026",
+  "type": "post-tecnico",
+  "themes": [
+    "software-factory",
+    "ingegneria-ai"
+  ],
+  "published": "2026-11-11",
+  "source_url": "https://alignment.anthropic.com/2026/worse-together/",
+  "description_it": "Quattro ambienti simulati con utenti e agenti che condividono risorse, dal budget API alla coda di merge.",
+  "description_en": "Four simulated environments where users and agents share resources, from API budgets to merge queues.",
+  "why_it": "Un agente per persona può produrre esiti peggiori di un coordinatore unico.",
+  "why_en": "One agent per person can produce worse outcomes than a single coordinator.",
+  "evidence_it": "Ambienti simulati, benchmark rilasciato per repliche.",
+  "evidence_en": "Simulated environments, benchmark released for replication.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 82,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

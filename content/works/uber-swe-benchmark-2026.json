@@ -1,0 +1,23 @@
+{
+  "id": "uber-swe-benchmark-2026",
+  "title": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+  "authors": "Uber Engineering, dicembre 2026",
+  "type": "caso-aziendale",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-12-16",
+  "source_url": "https://www.uber.com/ie/en/blog/uber-swe-benchmark/",
+  "description_it": "Benchmark interno da 1.075 compiti tratti da pull request integrate in tre monorepository, 19 modelli di cinque fornitori, punteggio e costo per compito.",
+  "description_en": "Internal benchmark of 1,075 tasks from merged pull requests across three monorepos, 19 models from five vendors, score and cost per task.",
+  "why_it": "La scelta del modello si misura sul proprio lavoro e sul costo per unità completata.",
+  "why_en": "Model choice is measured on your own work and cost per completed unit.",
+  "evidence_it": "Dati interni dichiarati dall’azienda, compiti privati non ispezionabili.",
+  "evidence_en": "Internal company data, private tasks not inspectable.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 88,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

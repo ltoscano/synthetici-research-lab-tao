@@ -1,0 +1,23 @@
+{
+  "id": "coding-agents-social-sciences-2026",
+  "title": "Coding agents in the social sciences",
+  "authors": "Lyttelton, Massenkoff, Wilmers, Anthropic Institute e MIT Sloan, dicembre 2026",
+  "type": "ricerca",
+  "themes": [
+    "ingegneria-ai"
+  ],
+  "published": "2026-12-01",
+  "source_url": "https://www.anthropic.com/research/working-papers/2026-03",
+  "description_it": "Pannello di 1.208 scienziati sociali quantitativi per sei mesi, con assegnazione casuale di 400 account Claude Code a chi non usava agenti di codice.",
+  "description_en": "Panel of 1,208 quantitative social scientists over six months, with 400 Claude Code accounts randomly assigned to non-adopters.",
+  "why_it": "L’accelerazione si concentra in chi adotta presto e nei compiti adatti agli agenti.",
+  "why_en": "Acceleration concentrates among early adopters and agent-suitable tasks.",
+  "evidence_it": "Ricercatori nordamericani, account forniti da Anthropic.",
+  "evidence_en": "North American researchers, accounts provided by Anthropic.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 82,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

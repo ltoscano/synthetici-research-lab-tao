@@ -1,0 +1,23 @@
+{
+  "id": "vero-2026",
+  "title": "VeRO: An Evaluation Harness for Agents to Optimize Agents",
+  "authors": "Varun Ursekar e colleghi, Scale AI, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-02-01",
+  "source_url": "https://arxiv.org/abs/2602.22480v1",
+  "description_it": "Ambiente di valutazione con istantanee versionate, budget controllato e tracce strutturate per agenti che ottimizzano altri agenti.",
+  "description_en": "Evaluation harness with versioned snapshots, controlled budgets and structured traces for agents optimizing other agents.",
+  "why_it": "Anche l’ottimizzazione agentica va misurata in modo riproducibile.",
+  "why_en": "Agentic optimization itself must be measured reproducibly.",
+  "evidence_it": "Framework e benchmark degli autori, generalizzazione da verificare.",
+  "evidence_en": "Author framework and benchmarks, generalisation to verify.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 78,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

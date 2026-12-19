@@ -1,0 +1,23 @@
+{
+  "id": "hans-testing-2025",
+  "title": "Automated Testing of COBOL to Java Transformation",
+  "authors": "Sandeep Hans e colleghi, IBM, ACM 2025",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2025-07-28",
+  "source_url": "https://dl.acm.org/doi/abs/10.1145/3696630.3728548",
+  "description_it": "Esecuzione simbolica genera test COBOL e li trasforma in JUnit per il Java tradotto, dentro watsonx Code Assistant for Z.",
+  "description_en": "Symbolic execution generates COBOL tests and turns them into JUnit tests for translated Java, inside watsonx Code Assistant for Z.",
+  "why_it": "La verifica di equivalenza diventa parte industriale della traduzione.",
+  "why_en": "Equivalence checking becomes an industrial part of translation.",
+  "evidence_it": "Esperienza industriale IBM, copertura non equivale a equivalenza totale.",
+  "evidence_en": "IBM industrial experience, coverage is not total equivalence.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 82,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

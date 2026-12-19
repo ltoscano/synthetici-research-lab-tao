@@ -1,0 +1,23 @@
+{
+  "id": "anthropic-red-teaming-auto-mode-2026",
+  "title": "Red-teaming auto mode: Improving blocking classifiers against malign coding agents",
+  "authors": "Alex Remedios, Simon Storf, Anthropic Fellows, 22 ottobre 2026",
+  "type": "post-tecnico",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-10-22",
+  "source_url": "https://alignment.anthropic.com/2026/red-teaming-auto-mode/",
+  "description_it": "Attacchi ai monitor bloccanti di Claude Code e Codex con iniezione nel monitor, attacchi multi-agente e compattazione malevola.",
+  "description_en": "Attacks on Claude Code and Codex blocking monitors using monitor injection, multi-agent attacks and malicious compaction.",
+  "why_it": "Un monitor non è robusto solo perché blocca l’agente distratto.",
+  "why_en": "A monitor is not robust merely because it blocks a careless agent.",
+  "evidence_it": "Istantanea sperimentale di sistemi in produzione, problema dichiarato aperto.",
+  "evidence_en": "Experimental snapshot of production systems, problem stated as open.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 84,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

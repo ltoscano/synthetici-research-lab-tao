@@ -1,0 +1,23 @@
+{
+  "id": "metr-productivity-2025",
+  "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+  "authors": "Becker, Rush, Barnes, Rein, METR, luglio 2025",
+  "type": "studio-indipendente",
+  "themes": [
+    "ingegneria-ai"
+  ],
+  "published": "2025-07-01",
+  "source_url": "https://modern-genai-se.github.io/f2026/assets/paperPDFs/becker-metr-uplift.pdf",
+  "description_it": "Prova controllata randomizzata con 16 sviluppatori esperti e 246 compiti nei propri progetti maturi.",
+  "description_en": "Randomized controlled trial with 16 experienced developers and 246 tasks in their own mature projects.",
+  "why_it": "Con strumenti di inizio 2025 i compiti hanno richiesto più tempo, mentre gli sviluppatori si sentivano più veloci.",
+  "why_en": "With early-2025 tools tasks took longer, while developers felt faster.",
+  "evidence_it": "Campione piccolo, esperti su codebase note, strumenti datati rispetto a oggi.",
+  "evidence_en": "Small sample, experts on known codebases, tools dated relative to today.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 86,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

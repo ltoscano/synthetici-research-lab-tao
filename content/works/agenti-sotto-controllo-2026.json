@@ -1,0 +1,24 @@
+{
+  "id": "agenti-sotto-controllo-2026",
+  "title": "Agenti sotto controllo. Evaluation, guardrails e observability per sistemi agentici enterprise",
+  "authors": "Lorenzo Toscano, Synthetici, Zenodo 2026",
+  "type": "ricerca",
+  "themes": [
+    "software-factory",
+    "ingegneria-ai"
+  ],
+  "published": "2026-12-13",
+  "source_url": "https://doi.org/10.5281/zenodo.25163664",
+  "description_it": "Un agente è pronto per la produzione quando sai misurarne le decisioni, limitarne l’autonomia, ricostruirne il comportamento e fermarlo.",
+  "description_en": "An agent is production-ready when you can measure its decisions, limit its autonomy, reconstruct its behaviour and stop it.",
+  "why_it": "Mette evaluation, guardrails e observability in un unico confine di controllo operativo.",
+  "why_en": "Puts evaluation, guardrails and observability into one operational control boundary.",
+  "evidence_it": "Paper pubblicato su Zenodo, scenari illustrativi costruiti.",
+  "evidence_en": "Paper published on Zenodo, constructed illustrative scenarios.",
+  "limits_it": "Scenari illustrativi, non casi di clienti reali.",
+  "limits_en": "Illustrative scenarios, not real client cases.",
+  "featured_score": 84,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

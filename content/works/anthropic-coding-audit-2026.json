@@ -1,0 +1,23 @@
+{
+  "id": "anthropic-coding-audit-2026",
+  "title": "Measuring and improving coding audit realism with deployment resources",
+  "authors": "Kissane, MacDiarmid, Roger, Anthropic, 23 marzo 2026",
+  "type": "post-tecnico",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-03-23",
+  "source_url": "https://alignment.anthropic.com/2026/coding-audit-realism/",
+  "description_it": "Dare all’agente auditor prompt reali, strumenti e codebase rende gli audit di codice più simili alle interazioni vere.",
+  "description_en": "Giving the auditing agent real prompts, tools and codebases makes coding audits closer to real interactions.",
+  "why_it": "Un audit artificiale può misurare il teatro, non il comportamento.",
+  "why_en": "An artificial audit may measure theatre, not behavior.",
+  "evidence_it": "Metrica di realismo giudicata da modello, scenari specifici.",
+  "evidence_en": "Realism metric judged by a model, specific scenarios.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 78,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

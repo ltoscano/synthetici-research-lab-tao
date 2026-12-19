@@ -1,0 +1,24 @@
+{
+  "id": "shift-up-2026",
+  "title": "Shift-Up: A Framework for Software Engineering Guardrails in AI-native Software Development",
+  "authors": "Petrus Lipsanen, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory",
+    "ingegneria-ai"
+  ],
+  "published": "2026-04-01",
+  "source_url": "https://arxiv.org/abs/2604.20436",
+  "description_it": "Requisiti eseguibili, modelli architetturali e decisioni registrate diventano guardrail strutturali per agenti di sviluppo.",
+  "description_en": "Executable requirements, architectural models and decision records become structural guardrails for development agents.",
+  "why_it": "Le pratiche classiche dell’ingegneria del software tornano come controllo degli agenti.",
+  "why_en": "Classic software engineering practices return as agent control.",
+  "evidence_it": "Valutazione esplorativa su piccola applicazione web.",
+  "evidence_en": "Exploratory evaluation on a small web application.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 76,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

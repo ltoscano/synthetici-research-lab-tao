@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Valida le schede in content/works/*.json."""
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+REQUIRED = ["id", "title", "authors", "type", "themes", "published", "source_url",
+            "description_it", "description_en", "why_it", "why_en", "evidence_it", "evidence_en"]
+THEMES = {"migrazione-legacy", "software-factory", "ingegneria-ai"}
+TYPES = {"paper", "ricerca", "caso-aziendale", "post-tecnico", "studio-indipendente", "libro"}
+
+
+def main():
+    errors = []
+    seen_ids, seen_urls, seen_titles = set(), set(), set()
+    files = [p for p in sorted((ROOT / "content" / "works").glob("*.json")) if not p.name.startswith("_")]
+    for path in files:
+        try:
+            work = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"{path.name}: JSON non valido: {exc}")
+            continue
+        for field in REQUIRED:
+            if not work.get(field):
+                errors.append(f"{path.name}: campo obbligatorio mancante: {field}")
+        if work.get("id") in seen_ids:
+            errors.append(f"{path.name}: id duplicato")
+        seen_ids.add(work.get("id"))
+        url = work.get("source_url", "")
+        if url in seen_urls:
+            errors.append(f"{path.name}: URL duplicato")
+        seen_urls.add(url)
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            errors.append(f"{path.name}: source_url non valido")
+        title_key = re.sub(r"\W+", " ", work.get("title", "").lower()).strip()
+        if title_key in seen_titles:
+            errors.append(f"{path.name}: titolo duplicato")
+        seen_titles.add(title_key)
+        if not set(work.get("themes", [])) <= THEMES:
+            errors.append(f"{path.name}: tema non ammesso")
+        if work.get("type") not in TYPES:
+            errors.append(f"{path.name}: tipo non ammesso")
+        published = str(work.get("published", ""))
+        try:
+            year = int(published[:4])
+            if year < 2024 or year > date.today().year:
+                errors.append(f"{path.name}: anno fuori finestra iniziale 2024-{date.today().year}")
+            if len(published) > 4:
+                date.fromisoformat(published)
+        except Exception:
+            errors.append(f"{path.name}: published non valido, usare YYYY o YYYY-MM-DD")
+        for field in ("description_it", "why_it"):
+            if "—" in str(work.get(field, "")):
+                errors.append(f"{path.name}: em dash in {field}")
+    if errors:
+        print("\n".join(errors))
+        return 1
+    print(f"Valide {len(files)} schede.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

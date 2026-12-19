@@ -1,0 +1,23 @@
+{
+  "id": "case-framework-2026",
+  "title": "The CASE Framework: A Multi-Disciplinary Control Architecture for Governing Enterprise Agentic AI",
+  "authors": "Srinivas Telukunta, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-08-01",
+  "source_url": "https://arxiv.org/abs/2608.10153v1",
+  "description_it": "Governo agentico su quattro livelli, agente singolo, collettivi, squadre umano-agente e flotte.",
+  "description_en": "Agentic governance across four layers, single agent, collectives, human-agent teams and fleets.",
+  "why_it": "I guardrail sul singolo agente non compongono automaticamente sicurezza del sistema.",
+  "why_en": "Single-agent guardrails do not automatically compose into system safety.",
+  "evidence_it": "Quadro teorico e codifica documentale, non esperimento di produzione.",
+  "evidence_en": "Theoretical framework and document coding, not a production experiment.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 70,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

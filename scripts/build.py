@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Genera il sito statico dell'hub dai file content/works/*.json."""
+import html
+import shutil
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORKS_DIR = ROOT / "content" / "works"
+SITE = ROOT / "site"
+
+LABELS = {
+    "it": {
+        "title": "The Agentic Observatory",
+        "sub": "Capisci un paper in trenta secondi. Clicca solo se ti serve. Migrazione legacy, software factory agentiche e ingegneria del software con AI, spiegati in parole semplici: che cosa fa ogni lavoro, perché è importante e dove leggerlo.",
+        "search": "Cerca titolo, tema, autore, parola chiave",
+        "all_themes": "Tutti i temi", "all_types": "Tutti i tipi",
+        "fav": "Solo preferiti", "why": "Perché è importante",
+        "source": "Sorgente", "featured": "In evidenza",
+        "density": "Densità", "propose": "Proponi un lavoro",
+        "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.",
+        "contribute_title": "Proponi un lavoro con una pull request",
+        "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
+        "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. I preferiti con il cuore restano solo nel tuo browser e non vengono inviati a nessuno.",
+        "locale": "Lingua",
+        "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
+        "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},
+    },
+    "en": {
+        "title": "The Agentic Observatory",
+        "sub": "Understand a paper in thirty seconds. Click only if it is useful to you. Legacy migration, agentic software factories and AI software engineering, explained in plain words: what each work does, why it matters, and where to read it.",
+        "search": "Search title, theme, author, keyword",
+        "all_themes": "All themes", "all_types": "All types",
+        "fav": "Favourites only", "why": "Why it matters",
+        "source": "Source", "featured": "Featured",
+        "density": "Density", "propose": "Propose a work",
+        "foot": "Original observatory descriptions. Every card links to its source.",
+        "contribute_title": "Propose a work with a pull request",
+        "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
+        "privacy": "Privacy and cookies: this site uses no cookies, no tracking, and collects and stores no personal data. Heart favourites stay only in your browser and are sent to no one.",
+        "locale": "Language",
+        "themes": {"migrazione-legacy": "Legacy migration", "software-factory": "Software factory", "ingegneria-ai": "AI engineering"},
+        "types": {"paper": "Paper", "ricerca": "Research", "caso-aziendale": "Company case", "post-tecnico": "Technical post", "studio-indipendente": "Independent study", "libro": "Book"},
+    },
+}
+
+CSS = """
+:root{--bg:#f7f6f2;--surface:#fff;--surface2:#f1eee6;--text:#171713;--muted:#62605a;--line:#e3ded2;--legacy:#8a5a2b;--factory:#2f5d4c;--eng:#49496e;--accent:#171713;--on-accent:#fff;--shadow:0 10px 30px rgba(30,28,20,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text:#f2f0e9;--muted:#b8b4a8;--line:#38362f;--legacy:#d9a05b;--factory:#7fc7a8;--eng:#a9a9d6;--accent:#f2f0e9;--on-accent:#171713;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px}
+header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px;max-width:900px}
+.sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:820px;margin:0}
+.toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-block:1px solid var(--line);padding:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text)}
+input{flex:1;min-width:230px}button{cursor:pointer}button.on{background:var(--accent);color:var(--on-accent)}
+.lang{margin-left:auto;display:flex;gap:6px}.lang a{padding:11px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}
+.lang a.on{background:var(--accent);color:var(--on-accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding:26px 0 46px}
+body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:21px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px)}
+.meta{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.theme-migrazione-legacy{color:var(--legacy)}.theme-software-factory{color:var(--factory)}.theme-ingegneria-ai{color:var(--eng)}
+.badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}
+.card h2{font-size:21px;line-height:1.28;letter-spacing:-.015em;margin:0}
+.authors{color:var(--muted);font-size:14px;line-height:1.45}
+.card p{margin:0;line-height:1.58}
+.why{background:var(--surface2);border-radius:16px;padding:14px}.why b{display:block;margin-bottom:4px}
+.evidence,.limits{font-size:13px;color:var(--muted);line-height:1.5}
+.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}
+.source{font-weight:750;text-decoration:none}.source:hover{text-decoration:underline}
+.heart{width:44px;height:44px;border-radius:999px;font-size:19px;line-height:1;padding:0}
+.heart.loved{background:var(--accent);color:var(--on-accent)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+@media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.grid{grid-template-columns:1fr}.lang{margin-left:0}input{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+"""
+
+JS = """
+const loved=new Set(JSON.parse(localStorage.getItem('hub-loved')||'[]'));
+let favOnly=false;
+function apply(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const theme=document.getElementById('theme').value;
+ const type=document.getElementById('type').value;
+ let visible=0;
+ document.querySelectorAll('.card').forEach(card=>{
+  const ok=(!q||card.dataset.search.includes(q))&&(theme==='all'||card.dataset.themes.includes(theme))&&(type==='all'||card.dataset.type===type)&&(!favOnly||loved.has(card.dataset.id));
+  card.style.display=ok?'flex':'none'; if(ok)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+ document.getElementById('count').textContent=visible;
+}
+document.querySelectorAll('.heart').forEach(btn=>{
+ const id=btn.dataset.id;
+ if(loved.has(id))btn.classList.add('loved');
+ btn.onclick=()=>{loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('hub-loved',JSON.stringify([...loved]));btn.classList.toggle('loved');apply();};
+});
+['q','theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
+document.getElementById('fav').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('on',favOnly);apply();};
+document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');};
+apply();
+"""
+
+
+def load_works():
+    works = []
+    for path in sorted(WORKS_DIR.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        works.append(json.loads(path.read_text(encoding="utf-8")))
+    works.sort(key=lambda w: (w.get("featured_score", 0), w["published"]), reverse=True)
+    # Priorità ai recenti: ordinamento principale per data, evidenza come badge.
+    works.sort(key=lambda w: w["published"], reverse=True)
+    return works
+
+
+def card(work, lang):
+    L = LABELS[lang]
+    themes = " ".join(work["themes"])
+    theme_tags = "".join(
+        f'<span class="tag theme-{t}">{html.escape(L["themes"].get(t, t))}</span>' for t in work["themes"]
+    )
+    featured = f'<span class="badge">{L["featured"]}</span>' if work.get("featured_score", 0) >= 80 else ""
+    search = html.escape(" ".join([
+        work["title"], work.get("authors", ""), work.get("organization", ""),
+        work[f"description_{lang}"], work[f"why_{lang}"], " ".join(work.get("tags", [])),
+    ]).lower(), quote=True)
+    limits = work.get(f"limits_{lang}", "")
+    limits_html = f'<div class="limits">{html.escape(limits)}</div>' if limits else ""
+    return f"""
+<article class="card" data-id="{html.escape(work['id'])}" data-themes="{html.escape(themes)}" data-type="{html.escape(work['type'])}" data-search="{search}">
+  <div class="meta">{theme_tags}<span class="tag">{html.escape(L['types'].get(work['type'], work['type']))}</span><span class="tag">{html.escape(work['published'])}</span>{featured}</div>
+  <h2>{html.escape(work['title'])}</h2>
+  <div class="authors">{html.escape(work.get('authors',''))}</div>
+  <p>{html.escape(work[f'description_{lang}'])}</p>
+  <div class="why"><b>{L['why']}</b>{html.escape(work[f'why_{lang}'])}</div>
+  <div class="evidence">{html.escape(work.get(f'evidence_{lang}',''))}</div>
+  {limits_html}
+  <div class="row"><a class="source" href="{html.escape(work['source_url'], quote=True)}" target="_blank" rel="noopener">{L['source']} ↗</a>
+  <button class="heart" data-id="{html.escape(work['id'])}" aria-label="Preferito">♥</button></div>
+</article>"""
+
+
+def page(works, lang):
+    L = LABELS[lang]
+    other = "en" if lang == "it" else "it"
+    theme_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["themes"].items())
+    type_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["types"].items())
+    cards = "\n".join(card(w, lang) for w in works)
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'], quote=True)}">
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
+<div class="toolbar"><div class="wrap controls">
+<input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
+<select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
+<select id="type" aria-label="{L['all_types']}"><option value="all">{L['all_types']}</option>{type_options}</select>
+<button id="fav">{L['fav']}</button><button id="density">{L['density']}</button>
+<nav class="lang"><a class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
+</div></div>
+<main class="wrap"><p class="sub" style="padding-top:18px"><span id="count"></span></p>
+<section class="grid">{cards}<div class="empty" id="empty">—</div></section>
+<section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao ↗</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING ↗</a></p></section></main>
+<footer><div class="wrap"><div class="footgrid"><div>{L['foot']}<br>{L['privacy']}</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>"""
+
+
+def main():
+    works = load_works()
+    (SITE / "assets").mkdir(parents=True, exist_ok=True)
+    (SITE / "assets" / "style.css").write_text(CSS, encoding="utf-8")
+    (SITE / "assets" / "app.js").write_text(JS, encoding="utf-8")
+    logo = ROOT / "assets" / "logo-tao.svg"
+    if logo.exists():
+        shutil.copyfile(logo, SITE / "assets" / "logo-tao.svg")
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "works.json").write_text(json.dumps(works, ensure_ascii=False, indent=2), encoding="utf-8")
+    for lang in ("it", "en"):
+        out = SITE / lang
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(page(works, lang), encoding="utf-8")
+    (SITE / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=it/">', encoding="utf-8")
+    print(f"Generate {len(works)} schede in italiano e inglese.")
+
+
+if __name__ == "__main__":
+    main()

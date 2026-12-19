@@ -1,0 +1,23 @@
+{
+  "id": "software-taste-2026",
+  "title": "How to Develop Software Taste",
+  "authors": "Mihail Eric, The Modern Software Developer, 18 dicembre 2026",
+  "type": "post-tecnico",
+  "themes": [
+    "ingegneria-ai"
+  ],
+  "published": "2026-12-18",
+  "source_url": "https://themodernsoftware.dev/",
+  "description_it": "Software taste, cioè gusto per il buon software: scelte architetturali che reggono nel tempo e riconoscimento delle porte a senso unico.",
+  "description_en": "Software taste: architectural choices that hold over time and recognition of one-way doors.",
+  "why_it": "Nomina la capacità umana che resta decisiva quando gli agenti producono in fretta.",
+  "why_en": "Names the human ability that stays decisive when agents produce fast.",
+  "evidence_it": "Articolo ragionato, nessuna misura.",
+  "evidence_en": "Reasoned article, no measurement.",
+  "limits_it": "La pagina collegata è quella del corso, il testo completo non è pubblico lì.",
+  "limits_en": "Linked page is the course page, full text is not public there.",
+  "featured_score": 76,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

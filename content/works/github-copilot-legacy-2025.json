@@ -1,0 +1,24 @@
+{
+  "id": "github-copilot-legacy-2025",
+  "title": "How GitHub Copilot and AI agents are saving legacy systems",
+  "authors": "GitHub Blog, Julia Kordick, Microsoft, 2025",
+  "type": "post-tecnico",
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "published": "2025-01-01",
+  "source_url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-and-ai-agents-are-saving-legacy-systems/",
+  "description_it": "Framework aperto con agenti specializzati per dipendenze, analisi COBOL e conversione Java, validazione umana e tracciamento costi.",
+  "description_en": "Open framework with specialised agents for dependencies, COBOL analysis and Java conversion, human validation and cost tracking.",
+  "why_it": "Mostra una fabbrica di migrazione ispezionabile, non una promessa.",
+  "why_en": "It shows an inspectable migration factory, not a promise.",
+  "evidence_it": "Post del fornitore, automazione completa dichiarata lontana.",
+  "evidence_en": "Vendor post, full automation stated to be far off.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 72,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

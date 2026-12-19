@@ -1,0 +1,23 @@
+{
+  "id": "abraham-petke-2026",
+  "title": "Towards Fully Automated COBOL-to-Java Translation",
+  "authors": "Joanna Abraham, Justyna Petke, 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2026-10-08",
+  "source_url": "https://dl.acm.org/doi/10.1145/3843775.3844547",
+  "description_it": "Valuta traduttori COBOL-Java su 326 piccoli programmi open source, fra regole, modello specializzato e modello generale.",
+  "description_en": "Evaluates COBOL-to-Java translators on 326 small open-source programs, across rule-based, specialised and general models.",
+  "why_it": "Mostra il compromesso fra correttezza e manutenibilità e sostiene una pipeline ibrida.",
+  "why_en": "It shows the correctness-maintainability trade-off and supports a hybrid pipeline.",
+  "evidence_it": "Paper con esperimenti, programmi piccoli, non applicazioni aziendali complete.",
+  "evidence_en": "Paper with experiments, small programs, not complete enterprise applications.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 80,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "kumar-validation-2025",
+  "title": "Automated Validation of COBOL to Java Transformation",
+  "authors": "Atul Kumar e colleghi, ASE 2024, arXiv 2025",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2025-04-14",
+  "source_url": "https://arxiv.org/abs/2506.10999",
+  "description_it": "Generazione simbolica di test unitari COBOL con mock delle risorse esterne per validare il Java tradotto.",
+  "description_en": "Symbolic generation of COBOL unit tests with mocked external resources to validate translated Java.",
+  "why_it": "Costruisce prove eseguibili prima di fidarsi della traduzione.",
+  "why_en": "It builds executable evidence before trusting translation.",
+  "evidence_it": "I test coprono percorsi esplorati, non tutto lo spazio dei dati.",
+  "evidence_en": "Tests cover explored paths, not the whole data space.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 78,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

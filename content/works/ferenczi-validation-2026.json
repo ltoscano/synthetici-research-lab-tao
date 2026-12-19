@@ -1,0 +1,24 @@
+{
+  "id": "ferenczi-validation-2026",
+  "title": "Agentic Method for Deterministic Validation of Legacy Code Migration",
+  "authors": "Ferenczi et al., arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "published": "2026-07-01",
+  "source_url": "https://arxiv.org/abs/2607.28271",
+  "description_it": "Agenti cercano ingressi e risposte simulate per attraversare i rami, il giudizio finale resta deterministico.",
+  "description_en": "Agents search inputs and simulated responses to traverse branches, final judgement stays deterministic.",
+  "why_it": "Separa esplorazione agentica e giudizio, che deve restare controllabile.",
+  "why_en": "Separates agentic exploration from judgement, which must stay checkable.",
+  "evidence_it": "Paper con esperimenti su tre programmi.",
+  "evidence_en": "Paper with experiments on three programs.",
+  "limits_it": "Pochi programmi, non un’intera applicazione.",
+  "limits_en": "Few programs, not a whole application.",
+  "featured_score": 82,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

@@ -1,0 +1,23 @@
+# Contribuire / Contributing
+
+## Italiano
+
+Puoi proporre un lavoro in due modi.
+
+1. Issue con il modulo «Proponi un lavoro»: titolo, link alla sorgente, tema e perché è importante in due righe.
+2. Pull request con un nuovo file in `content/works/`, partendo da `content/works/_template.json`.
+
+Regole di accettazione: lavoro reale e recente, sorgente verificabile, pertinenza a migrazione legacy, software factory agentiche o ingegneria del software con AI, descrizione originale senza copiare abstract o articoli, numeri con denominatore e condizioni, conflitti di interesse dichiarati se sei autore o venditore. Descrizione e «Perché è importante» servono in italiano e in inglese. Nei testi italiani niente em dash.
+
+I controlli automatici verificano schema, date, duplicati, link e lingue. La revisione verifica la sorgente e il livello di prova.
+
+## English
+
+You can propose a work in two ways.
+
+1. Issue using the “Propose a work” form: title, source link, theme and why it matters in two lines.
+2. Pull request adding one file under `content/works/`, starting from `content/works/_template.json`.
+
+Acceptance rules: real and recent work, verifiable source, relevance to legacy migration, agentic software factories or AI software engineering, original description without copying abstracts or articles, numbers with denominators and conditions, declared conflicts of interest if you are an author or vendor. Description and “Why it matters” are required in Italian and English.
+
+Automated checks validate schema, dates, duplicates, links and languages. Review verifies the source and evidence level.

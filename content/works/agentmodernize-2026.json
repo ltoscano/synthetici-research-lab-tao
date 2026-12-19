@@ -1,0 +1,24 @@
+{
+  "id": "agentmodernize-2026",
+  "title": "AgentModernize: Preserving Business Logic in Legacy Modernization with Multi-Agent LLMs and Behavioral Specification Graphs",
+  "authors": "Sheikh Nazib Ahmed, Marnim Galib, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "published": "2026-05-17",
+  "source_url": "https://arxiv.org/abs/2605.17535v2",
+  "description_it": "Quattro agenti estraggono regole, le rendono esplicite in un grafo di specifica comportamentale, generano codice e validano.",
+  "description_en": "Four agents extract rules, make them explicit in a behavioral specification graph, generate code and validate.",
+  "why_it": "Tratta la modernizzazione come preservazione del comportamento, non traduzione sintattica.",
+  "why_en": "It treats modernization as behavior preservation, not syntax translation.",
+  "evidence_it": "Otto scenari sintetici, risultati da verificare nel testo completo.",
+  "evidence_en": "Eight synthetic scenarios, results to verify in the full text.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 68,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

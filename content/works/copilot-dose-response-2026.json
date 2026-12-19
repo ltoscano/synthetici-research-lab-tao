@@ -1,0 +1,23 @@
+{
+  "id": "copilot-dose-response-2026",
+  "title": "GitHub Copilot and Developer Productivity: An Observational Dose-Response Analysis",
+  "authors": "Heilman, Kyllo, Murphy-Hill, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "ingegneria-ai"
+  ],
+  "published": "2026-05-30",
+  "source_url": "https://arxiv.org/abs/2606.00438",
+  "description_it": "Quarantatré settimane di dati su 16.223 ingegneri Microsoft Cloud and AI, confrontando ciascun ingegnere con se stesso.",
+  "description_en": "Forty-three weeks of data on 16,223 Microsoft Cloud and AI engineers, comparing each engineer with themselves.",
+  "why_it": "Misura intensità d’uso e pull request completate a parità di tempo di codice misurato.",
+  "why_en": "It measures usage intensity and completed pull requests at equivalent measured coding time.",
+  "evidence_it": "Studio osservazionale dentro Microsoft, pull request non equivale a valore.",
+  "evidence_en": "Observational study inside Microsoft, pull requests are not value.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 78,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

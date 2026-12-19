@@ -1,0 +1,24 @@
+{
+  "id": "aws-transform-carddemo-2026",
+  "title": "From COBOL to Cognition: Using AWS Transform and AI Agents to Build Modernization Intelligence",
+  "authors": "AWS Builder Center, 22 settembre 2026",
+  "type": "post-tecnico",
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "published": "2026-09-22",
+  "source_url": "https://builder.aws.com/content/3JhN1Fb9H5CZoUTloMBwgv8JAUv/from-cobol-to-cognition-using-aws-transform-and-ai-agents-to-build-modernization-intelligence",
+  "description_it": "AWS Transform produce requisiti strutturati da un’applicazione tipo CardDemo, agenti classificano che cosa diventare pipeline deterministica, servizio o agente.",
+  "description_en": "AWS Transform produces structured requirements from a CardDemo-style application, agents classify what should become a deterministic pipeline, service or agent.",
+  "why_it": "Non tutto deve diventare un agente.",
+  "why_en": "Not everything should become an agent.",
+  "evidence_it": "Prova su applicazione dimostrativa, dichiarazione del fornitore.",
+  "evidence_en": "Test on a demo application, vendor statement.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 74,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

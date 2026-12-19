@@ -1,0 +1,21 @@
+{
+  "id": "esempio-2026",
+  "title": "Titolo originale del lavoro",
+  "authors": "Autori, organizzazione, anno",
+  "type": "paper",
+  "themes": ["migrazione-legacy"],
+  "tags": [],
+  "published": "2026-01-15",
+  "source_url": "https://example.org/lavoro",
+  "description_it": "Descrizione chiara e semplice in italiano.",
+  "description_en": "Clear and simple description in English.",
+  "why_it": "Perché è importante, in parole semplici.",
+  "why_en": "Why it matters, in plain words.",
+  "evidence_it": "Tipo di prova e limiti evidenti.",
+  "evidence_en": "Evidence type and evident limits.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 50,
+  "added": "2026-01-15",
+  "updated": "2026-01-15"
+}

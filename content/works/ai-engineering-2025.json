@@ -1,0 +1,23 @@
+{
+  "id": "ai-engineering-2025",
+  "title": "AI Engineering: Building Applications with Foundation Models",
+  "authors": "Chip Huyen, O’Reilly, 2025",
+  "type": "libro",
+  "themes": [
+    "ingegneria-ai"
+  ],
+  "published": "2025",
+  "source_url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+  "description_it": "Costruire applicazioni affidabili sopra i modelli: valutazione, contesto, strumenti, agenti, costi e architettura.",
+  "description_en": "Building reliable applications on foundation models: evaluation, context, tools, agents, cost and architecture.",
+  "why_it": "Un riferimento ordinato per passare dal modello al sistema.",
+  "why_en": "An ordered reference for moving from model to system.",
+  "evidence_it": "Libro tecnico, giudizi da citare con fonte nella scheda completa.",
+  "evidence_en": "Technical book, reviews to cite with sources in the full card.",
+  "limits_it": "Agenti parte limitata, precedente agli strumenti di coding più recenti.",
+  "limits_en": "Agents are a limited part, predates the newest coding tools.",
+  "featured_score": 74,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

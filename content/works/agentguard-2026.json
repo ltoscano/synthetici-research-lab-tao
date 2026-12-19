@@ -1,0 +1,23 @@
+{
+  "id": "agentguard-2026",
+  "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+  "authors": "Wuyang Dai, Song Wang, York University, arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-09-01",
+  "source_url": "https://arxiv.org/abs/2609.16287v1",
+  "description_it": "Impara vincoli di esecuzione da 642 tracce di fallimento su 382 compiti di repository e attiva solo le regole pertinenti.",
+  "description_en": "Learns execution constraints from 642 failure traces across 382 repository tasks and activates only relevant rules.",
+  "why_it": "I guardrail nascono dalle traiettorie reali, non solo da regole scritte a mano.",
+  "why_en": "Guardrails can come from real trajectories, not only hand-written rules.",
+  "evidence_it": "Valutazione su compiti costruiti, un agente e un modello specifici.",
+  "evidence_en": "Evaluation on constructed tasks, one specific agent and model.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 80,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

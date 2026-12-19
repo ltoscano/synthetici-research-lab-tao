@@ -1,0 +1,23 @@
+{
+  "id": "tomar-2026",
+  "title": "Proof-Carrying Modernization: LLM Translations of COBOL Batch Programs, Each Proved Against the Original in Lean",
+  "authors": "T. S. Tomar, Hexagon preprint 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2026-11-01",
+  "source_url": "https://hexagonmath.org/pdf/2611.00152v1",
+  "description_it": "Traduzioni COBOL verso Rust e Java accompagnate da dimostrazioni formali in Lean rispetto a una semantica eseguibile dell’originale.",
+  "description_en": "COBOL translations to Rust and Java with formal Lean proofs against an executable semantics of the original.",
+  "why_it": "Il limite estremo della verifica: dimostrare, non solo testare, sapendo che la fiducia si sposta sulla semantica formalizzata.",
+  "why_en": "The extreme of verification: prove, not only test, while trust shifts to the formalised semantics.",
+  "evidence_it": "Preprint senza revisione paritaria, otto programmi batch CardDemo.",
+  "evidence_en": "Preprint without peer review, eight CardDemo batch programs.",
+  "limits_it": "Semantica COBOL mai confrontata con il compilatore IBM.",
+  "limits_en": "COBOL semantics never checked against the IBM compiler.",
+  "featured_score": 80,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

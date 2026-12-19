@@ -1,0 +1,23 @@
+{
+  "id": "ferenczi-witnesses-2026",
+  "title": "Certifying Repeatable Entry-Replay Witnesses for COBOL-to-Java Migration",
+  "authors": "Ferenczi et al., arXiv 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2026-10-01",
+  "source_url": "https://arxiv.org/abs/2610.27272",
+  "description_it": "Testimoni ripetibili registrano valori iniziali e risposte simulate dei servizi esterni, poi vengono rigiocati sul Java tradotto.",
+  "description_en": "Repeatable witnesses record initial values and simulated external responses, then replay them on translated Java.",
+  "why_it": "Sposta la fiducia dal giudizio del modello a prove rieseguibili e confrontabili.",
+  "why_en": "Moves trust from model judgement to rerunnable, comparable evidence.",
+  "evidence_it": "Paper con esperimenti su un programma molto grande.",
+  "evidence_en": "Paper with experiments on one very large program.",
+  "limits_it": "Un solo programma, difetti di precisione non intercettati dal gate.",
+  "limits_en": "One program, precision defects not caught by the gate.",
+  "featured_score": 84,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

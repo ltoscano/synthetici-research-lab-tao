@@ -1,0 +1,23 @@
+{
+  "id": "bhardwaj-2026",
+  "title": "Refining LLM-based COBOL to Java Translation via Natural Language Summary Augmentation",
+  "authors": "Bhardwaj, Arya, Sabharwal, IBM Research India, SANER 2026",
+  "type": "paper",
+  "themes": [
+    "migrazione-legacy"
+  ],
+  "published": "2026",
+  "source_url": "https://doi.org/10.1109/SANER67736.2026.00050",
+  "description_it": "Prima della traduzione, un riassunto passo passo in linguaggio naturale descrive che cosa fa il codice COBOL e arricchisce il contesto.",
+  "description_en": "Before translation, a step-by-step natural language summary describes what the COBOL code does and enriches context.",
+  "why_it": "Descrivere prima e tradurre dopo è un meccanismo non banale, da usare in modo selettivo sui casi deboli.",
+  "why_en": "Describe first and translate later is a non-trivial mechanism, best used selectively on weak cases.",
+  "evidence_it": "Paper con esperimenti su CodeNet. Campioni aziendali valutati staticamente, senza compilazione né esecuzione.",
+  "evidence_en": "Paper with CodeNet experiments. Enterprise samples assessed statically, without compiling or running.",
+  "limits_it": "Programmi CodeNet piccoli e isolati, non un’applicazione aziendale completa.",
+  "limits_en": "Small isolated CodeNet programs, not a complete enterprise application.",
+  "featured_score": 85,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

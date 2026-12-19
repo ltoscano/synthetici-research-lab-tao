@@ -1,0 +1,23 @@
+{
+  "id": "ageval-2026",
+  "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
+  "authors": "arXiv, 17 dicembre 2026",
+  "type": "paper",
+  "themes": [
+    "software-factory"
+  ],
+  "published": "2026-12-17",
+  "source_url": "https://arxiv.org/abs/2612.28044v1",
+  "description_it": "Valutare agenti che lavorano a lungo anche quando qualcosa si rompe a metà strada, senza ricominciare da capo.",
+  "description_en": "Evaluating long-running agents even when something breaks midway, without starting over.",
+  "why_it": "Una fabbrica agentica deve misurare ripresa e durata, non solo il compito breve riuscito.",
+  "why_en": "An agentic factory must measure recovery and duration, not only short successful tasks.",
+  "evidence_it": "Paper, prove costruite dagli autori con guasti inseriti apposta.",
+  "evidence_en": "Paper, author-built tests with injected faults.",
+  "limits_it": "Da confermare su lavori reali.",
+  "limits_en": "To be confirmed on real work.",
+  "featured_score": 88,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

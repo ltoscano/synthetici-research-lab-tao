@@ -1,0 +1,38 @@
+name: Proponi un lavoro / Propose a work
+description: Proponi paper, ricerca, caso aziendale, post tecnico o libro per l’hub.
+title: "[Proposta] "
+labels: ["proposta-contenuto"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Titolo / Title
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link alla sorgente / Source link
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Tema / Theme
+      options:
+        - Migrazione legacy
+        - Software factory
+        - Ingegneria AI
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Perché è importante / Why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Conflitti di interesse / Conflicts of interest
+      description: Dichiara se sei autore, venditore o collegato al lavoro.

@@ -1,0 +1,24 @@
+{
+  "id": "beyond-llms-2026",
+  "title": "Beyond LLMs: The Next Frontier of AI",
+  "authors": "Sahir Maharaj, Packt, 28 ottobre 2026",
+  "type": "libro",
+  "themes": [
+    "ingegneria-ai",
+    "software-factory"
+  ],
+  "published": "2026-10-28",
+  "source_url": "https://www.thenile.co.nz/books/sahir-maharaj/beyond-llms-the-next-frontier-of-ai/9781807607678",
+  "description_it": "Sistemi AI affidabili in Python con memoria, agenti limitati, pianificazione, controllo, evaluation e rollback.",
+  "description_en": "Reliable AI systems in Python with memory, bounded agents, planning, control, evaluation and rollback.",
+  "why_it": "Sposta il progetto dal prompt al sistema misurabile.",
+  "why_en": "It moves design from prompt to measurable system.",
+  "evidence_it": "Libro tecnico recente, ampio perimetro, affermazioni da provare nei propri contesti.",
+  "evidence_en": "Recent technical book, broad scope, claims to test in your own contexts.",
+  "limits_it": "",
+  "limits_en": "",
+  "featured_score": 70,
+  "tags": [],
+  "added": "2026-12-19",
+  "updated": "2026-12-19"
+}

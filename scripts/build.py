@@ -3,6 +3,7 @@
 import html
 import shutil
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +49,7 @@ CSS = """
 :root{--bg:#f7f6f2;--surface:#fff;--surface2:#f1eee6;--text:#171713;--muted:#62605a;--line:#e3ded2;--legacy:#8a5a2b;--factory:#2f5d4c;--eng:#49496e;--accent:#171713;--on-accent:#fff;--shadow:0 10px 30px rgba(30,28,20,.08)}
 html[data-theme="dark"]{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text:#f2f0e9;--muted:#b8b4a8;--line:#38362f;--legacy:#d9a05b;--factory:#7fc7a8;--eng:#a9a9d6;--accent:#f2f0e9;--on-accent:#171713;--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px;position:relative;z-index:1}.parallax{position:fixed;inset:-18% -10% auto auto;width:min(72vw,820px);aspect-ratio:1;background:url(logo-tao.svg) center/contain no-repeat;opacity:.05;pointer-events:none;z-index:0;will-change:transform}html[data-theme="dark"] .parallax{opacity:.07;filter:invert(1)}@media(prefers-reduced-motion:reduce){.parallax{transform:none!important}}
+a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px;position:relative;z-index:1}.parallax{position:fixed;inset:-18% -10% auto auto;width:min(72vw,820px);aspect-ratio:1;background:url(logo-tao.svg?v=__RELEASE__) center/contain no-repeat;opacity:.05;pointer-events:none;z-index:0;will-change:transform}html[data-theme="dark"] .parallax{opacity:.07;filter:invert(1)}@media(prefers-reduced-motion:reduce){.parallax{transform:none!important}}
 header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
 h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px;max-width:900px}
 .sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:820px;margin:0}.sitelinks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.sitelinks a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface);font-weight:700;font-size:14px}.sitelinks a:hover{border-color:var(--accent)}
@@ -155,7 +156,7 @@ document.getElementById('density').onclick=e=>{document.body.classList.toggle('c
 let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(apply,150);});
 document.getElementById('year').textContent=new Date().getFullYear();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const px=document.querySelector('.parallax');let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{px.style.transform='translateY('+(scrollY*0.08)+'px)';ticking=false;});}},{passive:true});}
-fetch('../assets/data-'+document.documentElement.lang+'.json').then(r=>r.json()).then(data=>{works=data;apply();}).catch(()=>{document.getElementById('empty').style.display='block';});
+fetch('../assets/data-'+document.documentElement.lang+'.json?v=__RELEASE__').then(r=>r.json()).then(data=>{works=data;apply();}).catch(()=>{document.getElementById('empty').style.display='block';});
 """
 
 
@@ -209,7 +210,7 @@ def card(work, lang):
 </article>"""
 
 
-def page(works, lang):
+def page(works, lang, release):
     L = LABELS[lang]
     other = "en" if lang == "it" else "it"
     theme_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["themes"].items())
@@ -237,10 +238,10 @@ def page(works, lang):
 <meta name="twitter:description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
 <meta name="twitter:image" content="https://tao.synthetici.com/assets/logo-tao.svg">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CollectionPage","name":"The Agentic Observatory","alternateName":"TAO","url":"https://tao.synthetici.com/{lang}/","inLanguage":"{lang}","description":"{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}","author":{{"@type":"Person","name":"Lorenzo Toscano","url":"https://blog.synthetici.com"}},"publisher":{{"@type":"Organization","name":"Synthetici","url":"https://synthetici.com"}},"about":["legacy codebase migration","agentic software factories","AI software engineering","software agents","evaluation","guardrails","observability"]}}</script>
-<link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg"><link rel="apple-touch-icon" href="../assets/logo-tao.svg"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
+<link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg?v={release}"><link rel="apple-touch-icon" href="../assets/logo-tao.svg?v={release}"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css?v={release}"></head>
 <body>
 <div class="parallax" aria-hidden="true"></div>
-<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg?v={release}" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
@@ -253,15 +254,19 @@ def page(works, lang):
 <section class="grid" id="grid"></section><div class="empty" id="empty" style="display:none">—</div><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a></p></section></main>
 <footer><div class="wrap"><div class="footgrid"><div><p class="sitelinks" style="margin:0 0 14px"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p>{L['foot']}<br>{L['privacy']}<br>© <span id="year"></span> Lorenzo Toscano, Synthetici.com</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v={release}"></script>
 </body></html>"""
 
 
 def main():
     works = load_works()
+    # Timestamp di rilascio in ogni riferimento ad asset e dati: a ogni
+    # deploy browser e CDN devono ricaricare JS, CSS e JSON, senza
+    # servire la copia vecchia dalla cache.
+    release = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
     (SITE / "assets").mkdir(parents=True, exist_ok=True)
-    (SITE / "assets" / "style.css").write_text(CSS, encoding="utf-8")
-    (SITE / "assets" / "app.js").write_text(JS, encoding="utf-8")
+    (SITE / "assets" / "style.css").write_text(CSS.replace("__RELEASE__", release), encoding="utf-8")
+    (SITE / "assets" / "app.js").write_text(JS.replace("__RELEASE__", release), encoding="utf-8")
     logo = ROOT / "assets" / "logo-tao.svg"
     if logo.exists():
         shutil.copyfile(logo, SITE / "assets" / "logo-tao.svg")
@@ -287,7 +292,7 @@ def main():
             json.dumps(data, ensure_ascii=False), encoding="utf-8")
         out = SITE / lang
         out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(page(works, lang), encoding="utf-8")
+        (out / "index.html").write_text(page(works, lang, release), encoding="utf-8")
     (SITE / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: https://tao.synthetici.com/sitemap.xml\n",
         encoding="utf-8")

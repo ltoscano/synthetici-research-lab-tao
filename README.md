@@ -1,20 +1,28 @@
 # The Agentic Observatory
 
-Mosaico pubblico, in italiano e in inglese, di paper, ricerche, casi aziendali, post tecnici e libri recenti su migrazione di codebase legacy, software factory agentiche e nuovi modi di fare ingegneria del software con l’intelligenza artificiale.
+Understand a paper in thirty seconds. Click only if it is useful to you.
 
-Ogni scheda dice in parole semplici che cosa è stato fatto, perché è importante, che tipo di prova porta e dove si legge la sorgente.
+A public mosaic, in Italian and English, of recent papers, research, company cases, technical posts and books on legacy codebase migration, agentic software factories and new ways of doing software engineering with AI.
 
-## Proporre un contenuto
+Every card explains in plain words what was done, with a detailed description based on examining the full work, not only the abstract. When the full text is not accessible, the card says so. Why it matters is one memorable sentence, a super-summary that makes the work easy to recall. Each card also states the kind of evidence it carries, its limits, and where to read the source.
 
-Chiunque può proporre un lavoro con una issue o con una pull request. Leggi [CONTRIBUTING.md](CONTRIBUTING.md).
+Live site: https://ltoscano.github.io/synthetici-research-lab-tao/it/ and https://ltoscano.github.io/synthetici-research-lab-tao/en/
 
-## Struttura
+## Propose a work
 
-- `content/works/`: una scheda JSON per lavoro.
-- `scripts/validate.py`: controlli su campi, date, duplicati e lingue.
-- `scripts/build.py`: genera il sito statico in `site/`.
-- `.github/workflows/deploy.yml`: pubblica su GitHub Pages a ogni push su `main`.
+Anyone can propose a work with an issue or a pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licenza
+## Structure
 
-Descrizioni e dati dell’hub: CC BY 4.0. Codice del sito: MIT.
+- `content/works/`: one JSON card per work.
+- `scripts/validate.py`: checks on fields, dates, duplicates and languages.
+- `scripts/build.py`: generates the static site in `site/`.
+- `.github/workflows/deploy.yml`: publishes to GitHub Pages on every push to `main`.
+
+## Privacy
+
+The site uses no cookies, no tracking, and collects and stores no personal data. Heart favourites stay only in your browser.
+
+## License
+
+Observatory descriptions and data: CC BY 4.0. Site code: MIT.

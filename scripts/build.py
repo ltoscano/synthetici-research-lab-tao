@@ -56,7 +56,7 @@ h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin
 .toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-block:1px solid var(--line);padding:14px 0}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input,select,button{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text)}
-input{flex:1;min-width:230px}button{cursor:pointer}button.on{background:var(--accent);color:var(--on-accent)}
+input{flex:1;min-width:230px}button{cursor:pointer}button.on{background:var(--accent);color:var(--on-accent)}button:disabled{opacity:.38;cursor:default}#fav{width:46px;height:46px;padding:0;display:grid;place-items:center}#fav .icon{width:20px;height:20px;vertical-align:0}#density{width:46px;height:46px;padding:0;display:grid;place-items:center}#density .icon{width:18px;height:18px;vertical-align:0}
 .lang{margin-left:auto;display:flex;gap:6px}.lang a{padding:11px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}
 .lang a.on{background:var(--accent);color:var(--on-accent)}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:26px 0 46px}
@@ -122,7 +122,23 @@ function fillLastRow(grid){
  const base=Math.floor(12/rem);let extra=12-base*rem;
  last.forEach(c=>{const span=base+(extra-->0?1:0);c.style.gridColumn='span '+span;});
 }
+function paintControls(){
+ // Preferiti solo icona cuore: cliccabile solo se esiste almeno un
+ // preferito. Densita cliccabile solo dove la larghezza permette il
+ // mosaico a piu colonne, sopra i 640px; sotto resta una colonna e
+ // il pulsante non avrebbe effetto.
+ const favBtn=document.getElementById('fav');
+ if(favOnly&&!loved.size)favOnly=false;
+ favBtn.disabled=!loved.size;
+ favBtn.classList.toggle('on',favOnly);
+ favBtn.setAttribute('aria-pressed',favOnly?'true':'false');
+ const densityBtn=document.getElementById('density');
+ densityBtn.disabled=innerWidth<=640;
+ densityBtn.classList.toggle('on',document.body.classList.contains('compact')&&innerWidth>640);
+ densityBtn.setAttribute('aria-pressed',document.body.classList.contains('compact')?'true':'false');
+}
 function apply(){
+ paintControls();
  const list=filtered();const pages=Math.max(1,Math.ceil(list.length/perPage));if(page>pages)page=pages;
  // Nel DOM entrano solo le schede della pagina corrente: il browser non
  // deve mai disegnare l'intera collezione, anche con migliaia di schede.
@@ -151,8 +167,8 @@ function apply(){
 let timer;
 document.getElementById('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{page=1;apply();},120);});
 ['theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
-document.getElementById('fav').onclick=e=>{favOnly=!favOnly;page=1;e.currentTarget.classList.toggle('on',favOnly);apply();};
-document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');apply();};
+document.getElementById('fav').onclick=()=>{if(!loved.size)return;favOnly=!favOnly;page=1;apply();};
+document.getElementById('density').onclick=()=>{if(innerWidth<=640)return;document.body.classList.toggle('compact');apply();};
 let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(apply,150);});
 document.getElementById('year').textContent=new Date().getFullYear();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const px=document.querySelector('.parallax');let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{px.style.transform='translateY('+(scrollY*0.08)+'px)';ticking=false;});}},{passive:true});}
@@ -246,7 +262,7 @@ def page(works, lang, release):
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
 <select id="type" aria-label="{L['all_types']}"><option value="all">{L['all_types']}</option>{type_options}</select>
-<button id="fav"><svg class="icon" viewBox="0 0 24 24" style="color:#d92d20"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg> {L['fav']}</button><button id="density" aria-label="{L['density']}" title="{L['density']}"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
+<button id="fav" aria-label="{L['fav']}" aria-pressed="false" disabled><svg class="icon" viewBox="0 0 24 24" style="color:#d92d20"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button><button id="density" aria-label="{L['density']}" title="{L['density']}"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
 <nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap">

@@ -72,7 +72,7 @@ body.compact .card{grid-column:span 3}
 .badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}.badge.new{background:#d92d20;color:#fff}
 .card h2{font-size:21px;line-height:1.28;letter-spacing:-.015em;margin:0}
 .authors{color:var(--muted);font-size:14px;line-height:1.45}
-.card p{margin:0;line-height:1.58}
+.card p{margin:0;line-height:1.58}.sent{border-radius:6px;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s ease}@media(hover:hover) and (pointer:fine){.sent:hover{background:rgba(176,132,52,.15)}html[data-theme="dark"] .sent:hover{background:rgba(232,196,124,.14)}}@media(prefers-reduced-motion:reduce){.sent{transition:none}}
 .why{background:var(--surface2);border-radius:16px;padding:14px}.why b{display:block;margin-bottom:4px}
 .evidence,.limits{font-size:13px;color:var(--muted);line-height:1.5}
 .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}
@@ -105,11 +105,20 @@ function filtered(){
  // Ricerca e filtri su tutta la collezione caricata, mai solo sulla pagina.
  return works.filter(w=>(!q||q.split(/\s+/).every(t=>w.search.includes(t)))&&(theme==='all'||w.themes.includes(theme))&&(type==='all'||w.type===type)&&(!favOnly||loved.has(w.id)));
 }
+function sentences(text){
+ // Ogni frase diventa un tratto evidenziabile al passaggio del
+ // puntatore, per seguire la riga che si sta leggendo. La
+ // segmentazione del browser rispetta decimali e abbreviazioni.
+ let parts;
+ try{parts=[...new Intl.Segmenter(document.documentElement.lang,{granularity:'sentence'}).segment(text)].map(x=>x.segment);}
+ catch(e){parts=text.match(/[^.!?…]+(?:[.!?…]+["»”']?|$)/g)||[text];}
+ return parts.map(x=>'<span class="sent">'+esc(x)+'</span>').join('');
+}
 function cardHtml(w){
  const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');
  const featured=(w.is_new?'<span class="badge new">'+esc(w.new_label)+'</span>':'')+(w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'');
- const limits=w.limits?'<div class="limits">'+esc(w.limits)+'</div>':'';
- return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+esc(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+esc(w.why)+'</div><div class="evidence">'+esc(w.evidence)+'</div>'+limits+'<div class="row"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
+ const limits=w.limits?'<div class="limits">'+sentences(w.limits)+'</div>':'';
+ return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+esc(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+sentences(w.why)+'</div><div class="evidence">'+esc(w.evidence)+'</div>'+limits+'<div class="row"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
 }
 function fillLastRow(grid){
  // Matrice sempre piena: le schede dell'ultima riga si allargano e

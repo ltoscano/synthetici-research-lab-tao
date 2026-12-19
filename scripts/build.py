@@ -17,7 +17,7 @@ LABELS = {
         "search": "Cerca titolo, tema, autore, parola chiave",
         "all_themes": "Tutti i temi", "all_types": "Tutti i tipi",
         "fav": "Solo preferiti", "fav_hint": "Seleziona prima i tuoi preferiti", "density_hint": "Visione mosaico disponibile su tablet o monitor", "why": "Perché è importante",
-        "source": "Sorgente", "featured": "In evidenza", "new": "Nuovo",
+        "source": "Sorgente", "copy": "Copia link sorgente", "copied": "Link copiato", "featured": "In evidenza", "new": "Nuovo",
         "density": "Densità", "propose": "Proponi un lavoro",
         "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.", "updated": "Aggiornamento",
         "contribute_title": "Proponi un lavoro con una pull request",
@@ -33,7 +33,7 @@ LABELS = {
         "search": "Search title, theme, author, keyword",
         "all_themes": "All themes", "all_types": "All types",
         "fav": "Favourites only", "fav_hint": "Select your favourites first", "density_hint": "Mosaic view available on tablet or monitor", "why": "Why it matters",
-        "source": "Source", "featured": "Featured", "new": "New",
+        "source": "Source", "copy": "Copy source link", "copied": "Link copied", "featured": "Featured", "new": "New",
         "density": "Density", "propose": "Propose a work",
         "foot": "Original observatory descriptions. Every card links to its source.", "updated": "Updated",
         "contribute_title": "Propose a work with a pull request",
@@ -76,7 +76,7 @@ body.compact .card{grid-column:span 3}
 .why{background:var(--surface2);border-radius:16px;padding:14px}.why b{display:block;margin-bottom:4px}
 .evidence,.limits{font-size:13px;color:var(--muted);line-height:1.5}
 .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}
-.source{font-weight:750;text-decoration:none}.source:hover{text-decoration:underline}
+.source{font-weight:750;text-decoration:none}.source:hover{text-decoration:underline}.sourcewrap{display:inline-flex;align-items:center;gap:8px}.copy{width:36px;height:36px;border-radius:999px;padding:0;display:grid;place-items:center;color:var(--muted)}.copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.copy:hover{color:var(--text)}.copy.copied{color:#1a7f37;border-color:#1a7f37}html[data-theme="dark"] .copy.copied{color:#4cc38a;border-color:#4cc38a}
 .heart{width:44px;height:44px;border-radius:999px;padding:0;display:grid;place-items:center;color:var(--muted)}.heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.heart.loved{color:#d92d20;border-color:#d92d20}.heart.loved svg{fill:#d92d20;stroke:#d92d20}.icon{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.source .icon{width:14px;height:14px}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
 .page-indicator{display:none;text-align:center;padding:22px 0 0}.page-indicator span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:750;letter-spacing:.02em;box-shadow:var(--shadow)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.num{border-style:dotted;border-width:2px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
@@ -122,7 +122,7 @@ function cardHtml(w){
  const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');
  const featured=(w.is_new?'<span class="badge new">'+esc(w.new_label)+'</span>':'')+(w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'');
  const limits=w.limits?'<div class="limits">'+sentences(w.limits)+'</div>':'';
- return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+sentences(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+sentences(w.why)+'</div><div class="evidence">'+sentences(w.evidence)+'</div>'+limits+'<div class="row"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
+ return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+sentences(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+sentences(w.why)+'</div><div class="evidence">'+sentences(w.evidence)+'</div>'+limits+'<div class="row"><span class="sourcewrap"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="copy" data-url="'+esc(w.source_url)+'" data-copy="'+esc(w.copy_label)+'" data-copied="'+esc(w.copied_label)+'" title="'+esc(w.copy_label)+'" aria-label="'+esc(w.copy_label)+'"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button></span><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
 }
 function fillLastRow(grid){
  // Matrice sempre piena: le schede dell'ultima riga si allargano e
@@ -163,6 +163,14 @@ function apply(){
  document.getElementById('empty').style.display=list.length?'none':'block';
  const ind=document.getElementById('page-indicator');
  if(page>1){ind.style.display='block';ind.firstElementChild.textContent=document.getElementById('pager').dataset.page+' '+page;}else{ind.style.display='none';}
+ document.querySelectorAll('.copy').forEach(btn=>btn.onclick=async()=>{
+ const url=btn.dataset.url;
+ try{await navigator.clipboard.writeText(url);}
+ catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+ const old=btn.innerHTML;btn.classList.add('copied');btn.title=btn.dataset.copied;btn.setAttribute('aria-label',btn.dataset.copied);
+ btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+ setTimeout(()=>{btn.classList.remove('copied');btn.title=btn.dataset.copy;btn.setAttribute('aria-label',btn.dataset.copy);btn.innerHTML=old;},1600);
+});
  document.querySelectorAll('.heart').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id;loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));apply();});
  const pager=document.getElementById('pager');pager.innerHTML='';
  const mk=(label,go,disabled,on)=>{const b=document.createElement('button');b.innerHTML=label;b.disabled=!!disabled;if(on)b.className='on';b.onclick=()=>{page=go;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);};
@@ -323,7 +331,7 @@ def main():
             "themes": w["themes"], "theme_labels": [L["themes"].get(x, x) for x in w["themes"]],
             "published": w["published"], "source_url": w["source_url"],
             "description": w[f"description_{lang}"], "why": w[f"why_{lang}"],
-            "why_label": L["why"], "source_label": L["source"],
+            "why_label": L["why"], "source_label": L["source"], "copy_label": L["copy"], "copied_label": L["copied"],
             "evidence": w.get(f"evidence_{lang}", ""), "limits": w.get(f"limits_{lang}", ""),
             "featured": w.get("featured_score", 0) >= 80, "featured_label": L["featured"],
             "is_new": w.get("is_new", False), "new_label": L["new"], "added": w.get("added", ""),

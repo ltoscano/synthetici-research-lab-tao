@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["id", "title", "authors", "type", "themes", "published", "source_url",
+REQUIRED = ["id", "title", "authors", "type", "themes", "published", "added", "source_url",
             "description_it", "description_en", "why_it", "why_en", "evidence_it", "evidence_en"]
 THEMES = {"migrazione-legacy", "software-factory", "ingegneria-ai"}
 TYPES = {"paper", "ricerca", "caso-aziendale", "post-tecnico", "studio-indipendente", "libro"}
@@ -49,7 +49,7 @@ def main():
         try:
             pub_date = date.fromisoformat(published) if len(published) > 4 else date(int(published[:4]), 1, 1)
             added_raw = str(work.get("added", ""))
-            added = date.fromisoformat(added_raw) if added_raw else date.today()
+            added = date.fromisoformat(added_raw[:10]) if added_raw else date.today()
             earliest = date(added.year - 2, 1, 1)
             # Le schede non vengono mai rimosse per età: la finestra di 2 anni
             # vale al momento del caricamento, rispetto alla data added.

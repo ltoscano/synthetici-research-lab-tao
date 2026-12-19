@@ -21,4 +21,4 @@ You can propose a work in two ways.
 Acceptance rules: real and recent work, verifiable source, relevance to legacy migration, agentic software factories or AI software engineering, original description without copying abstracts or articles, numbers with denominators and conditions, declared conflicts of interest if you are an author or vendor. Description and “Why it matters” are required in Italian and English.
 
 Automated checks validate schema, dates, duplicates, links and languages. Review verifies the source and evidence level.
-Search and filters run over the full collection. Only works published within the last two years are loaded. Cards are never removed.
+Search and filters run over the full collection. The most recently added cards come first and the latest batch carries a New badge, so every card in a batch shares the same `added` timestamp. Only works published within the last two years are loaded. Cards are never removed.

@@ -19,6 +19,6 @@
   "limits_en": "Synthetic scenarios, not real applications, and no method dominates all scenarios. Feedback can regress code in some scenarios and the pipeline advantage shrinks with stronger models, where single prompts achieve higher equivalence.",
   "featured_score": 68,
   "tags": [],
-  "added": "2026-12-19",
+  "added": "2026-12-19T07:00:00+01:00",
   "updated": "2026-12-19"
 }

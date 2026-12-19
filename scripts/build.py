@@ -16,7 +16,7 @@ LABELS = {
         "search": "Cerca titolo, tema, autore, parola chiave",
         "all_themes": "Tutti i temi", "all_types": "Tutti i tipi",
         "fav": "Solo preferiti", "why": "Perché è importante",
-        "source": "Sorgente", "featured": "In evidenza",
+        "source": "Sorgente", "featured": "In evidenza", "new": "Nuovo",
         "density": "Densità", "propose": "Proponi un lavoro",
         "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.",
         "contribute_title": "Proponi un lavoro con una pull request",
@@ -32,7 +32,7 @@ LABELS = {
         "search": "Search title, theme, author, keyword",
         "all_themes": "All themes", "all_types": "All types",
         "fav": "Favourites only", "why": "Why it matters",
-        "source": "Source", "featured": "Featured",
+        "source": "Source", "featured": "Featured", "new": "New",
         "density": "Density", "propose": "Propose a work",
         "foot": "Original observatory descriptions. Every card links to its source.",
         "contribute_title": "Propose a work with a pull request",
@@ -58,14 +58,17 @@ input,select,button{font:inherit;padding:11px 13px;border:1px solid var(--line);
 input{flex:1;min-width:230px}button{cursor:pointer}button.on{background:var(--accent);color:var(--on-accent)}
 .lang{margin-left:auto;display:flex;gap:6px}.lang a{padding:11px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}
 .lang a.on{background:var(--accent);color:var(--on-accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;padding:26px 0 46px}
-body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:26px 0 46px}
+body.compact .grid{gap:12px}
+.card{grid-column:span 4}
+body.compact .card{grid-column:span 3}
+@media(max-width:980px){.card{grid-column:span 6}body.compact .card{grid-column:span 4}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:21px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-3px)}
 .meta{display:flex;gap:7px;flex-wrap:wrap;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 .tag{border:1px solid var(--line);border-radius:999px;padding:4px 8px}
 .theme-migrazione-legacy{color:var(--legacy)}.theme-software-factory{color:var(--factory)}.theme-ingegneria-ai{color:var(--eng)}
-.badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}
+.badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}.badge.new{background:#d92d20;color:#fff}
 .card h2{font-size:21px;line-height:1.28;letter-spacing:-.015em;margin:0}
 .authors{color:var(--muted);font-size:14px;line-height:1.45}
 .card p{margin:0;line-height:1.58}
@@ -76,11 +79,11 @@ body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap
 .heart{width:44px;height:44px;border-radius:999px;padding:0;display:grid;place-items:center;color:var(--muted)}.heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.heart.loved{color:#d92d20;border-color:#d92d20}.heart.loved svg{fill:#d92d20;stroke:#d92d20}.icon{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.source .icon{width:14px;height:14px}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
 .page-indicator{display:none;text-align:center;padding:22px 0 0}.page-indicator span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:750;letter-spacing:.02em;box-shadow:var(--shadow)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.num{border-style:dotted;border-width:2px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
-@media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.grid{grid-template-columns:1fr}.lang{margin-left:0}input{min-width:100%}}
+@media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.card,body.compact .card{grid-column:span 12}.lang{margin-left:0}input{min-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
-JS = """
+JS = r"""
 const root=document.documentElement;
 root.dataset.theme=localStorage.getItem('tao-theme')||'light';
 const themeBtn=document.getElementById('theme-toggle');
@@ -92,26 +95,39 @@ paintTheme();
 document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>localStorage.setItem('tao-lang',a.dataset.langLink)));
 localStorage.setItem('tao-lang',document.documentElement.lang);
 const loved=new Set(JSON.parse(localStorage.getItem('tao-loved')||localStorage.getItem('hub-loved')||'[]'));
-let favOnly=false,page=1,works=[];const perPage=10;
+let favOnly=false,page=1,works=[];const perPage=12;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function filtered(){
  const q=document.getElementById('q').value.trim().toLowerCase();
  const theme=document.getElementById('theme').value;
  const type=document.getElementById('type').value;
  // Ricerca e filtri su tutta la collezione caricata, mai solo sulla pagina.
- return works.filter(w=>(!q||w.search.includes(q))&&(theme==='all'||w.themes.includes(theme))&&(type==='all'||w.type===type)&&(!favOnly||loved.has(w.id)));
+ return works.filter(w=>(!q||q.split(/\s+/).every(t=>w.search.includes(t)))&&(theme==='all'||w.themes.includes(theme))&&(type==='all'||w.type===type)&&(!favOnly||loved.has(w.id)));
 }
 function cardHtml(w){
  const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');
- const featured=w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'';
+ const featured=(w.is_new?'<span class="badge new">'+esc(w.new_label)+'</span>':'')+(w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'');
  const limits=w.limits?'<div class="limits">'+esc(w.limits)+'</div>':'';
  return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+esc(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+esc(w.why)+'</div><div class="evidence">'+esc(w.evidence)+'</div>'+limits+'<div class="row"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
 }
+function fillLastRow(grid){
+ // Matrice sempre piena: le schede dell'ultima riga si allargano e
+ // occupano tutte le 12 colonne, senza celle vuote, anche con filtri.
+ const cards=[...grid.children];if(!cards.length)return;
+ const compact=document.body.classList.contains('compact');
+ const cols=innerWidth<=640?1:innerWidth<=980?(compact?3:2):(compact?4:3);
+ const rem=cards.length%cols;if(!rem)return;
+ const last=cards.slice(-rem);
+ const base=Math.floor(12/rem);let extra=12-base*rem;
+ last.forEach(c=>{const span=base+(extra-->0?1:0);c.style.gridColumn='span '+span;});
+}
 function apply(){
  const list=filtered();const pages=Math.max(1,Math.ceil(list.length/perPage));if(page>pages)page=pages;
- // Nel DOM entrano solo le 10 schede della pagina corrente: il browser non
+ // Nel DOM entrano solo le schede della pagina corrente: il browser non
  // deve mai disegnare l'intera collezione, anche con migliaia di schede.
- document.getElementById('grid').innerHTML=list.slice((page-1)*perPage,page*perPage).map(cardHtml).join('');
+ const grid=document.getElementById('grid');
+ grid.innerHTML=list.slice((page-1)*perPage,page*perPage).map(cardHtml).join('');
+ fillLastRow(grid);
  document.getElementById('empty').style.display=list.length?'none':'block';
  const ind=document.getElementById('page-indicator');
  if(page>1){ind.style.display='block';ind.firstElementChild.textContent=document.getElementById('pager').dataset.page+' '+page;}else{ind.style.display='none';}
@@ -135,7 +151,8 @@ let timer;
 document.getElementById('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{page=1;apply();},120);});
 ['theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
 document.getElementById('fav').onclick=e=>{favOnly=!favOnly;page=1;e.currentTarget.classList.toggle('on',favOnly);apply();};
-document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');};
+document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');apply();};
+let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(apply,150);});
 document.getElementById('year').textContent=new Date().getFullYear();
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const px=document.querySelector('.parallax');let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{px.style.transform='translateY('+(scrollY*0.08)+'px)';ticking=false;});}},{passive:true});}
 fetch('../assets/data-'+document.documentElement.lang+'.json').then(r=>r.json()).then(data=>{works=data;apply();}).catch(()=>{document.getElementById('empty').style.display='block';});
@@ -148,9 +165,20 @@ def load_works():
         if path.name.startswith("_"):
             continue
         works.append(json.loads(path.read_text(encoding="utf-8")))
-    works.sort(key=lambda w: (w.get("featured_score", 0), w["published"]), reverse=True)
-    # Priorità ai recenti: ordinamento principale per data, evidenza come badge.
-    works.sort(key=lambda w: w["published"], reverse=True)
+    # Le ultime aggiunte sempre per prime, anche dentro ricerca e filtri,
+    # che conservano questo ordine. A parità di inserimento conta la data
+    # del lavoro, dalla più recente. L'evidenza resta solo un badge.
+    def added_key(w):
+        added = str(w.get("added", ""))
+        return added if "T" in added else added + "T00:00:00"
+    def published_key(w):
+        published = str(w["published"])
+        return published if len(published) > 4 else published + "-01-01"
+    works.sort(key=lambda w: (added_key(w), published_key(w)), reverse=True)
+    latest = added_key(works[0]) if works else ""
+    for w in works:
+        # Nuovo marca solo l'ultimo lotto inserito, con lo stesso added.
+        w["is_new"] = added_key(w) == latest
     return works
 
 
@@ -250,6 +278,7 @@ def main():
             "why_label": L["why"], "source_label": L["source"],
             "evidence": w.get(f"evidence_{lang}", ""), "limits": w.get(f"limits_{lang}", ""),
             "featured": w.get("featured_score", 0) >= 80, "featured_label": L["featured"],
+            "is_new": w.get("is_new", False), "new_label": L["new"], "added": w.get("added", ""),
             "search": " ".join([w["title"], w.get("authors", ""), w.get("organization", ""),
                                 w[f"description_{lang}"], w[f"why_{lang}"],
                                 " ".join(w.get("tags", []))]).lower(),

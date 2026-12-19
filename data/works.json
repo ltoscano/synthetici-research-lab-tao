@@ -1,5 +1,80 @@
 [
   {
+    "added": "2026-12-19T09:28:00+01:00",
+    "authors": "Daniel Planötscher, Moritz Mock, Barbara Russo, Andrea Janes, Xiaofeng Wang, Libera Università di Bolzano e LUT University, arXiv 17 dicembre 2026",
+    "description_en": "As AI produces ever more code, checking every step it takes can become the bottleneck and overload reviewers. This vision paper imagines the same invoice export feature built two ways: by a Scrum team assisted by AI, where people read and approve each step, and by a software factory, where agents write code and tests and other agents verify. The authors argue that in the factory people stay in command in two distinct roles: the product engineer decides with the customer what to build and approves the result without reading code, the platform engineer designs and governs the factory, its conventions and its checks. Human control thus moves from the single step to the product and to the system that produces it, with open questions on what evidence suffices to approve and how to acquire expertise for these roles and maintain system understanding, and who is accountable if a feature passes all checks, is approved and still harms a user.",
+    "description_it": "Se l’AI produce sempre più codice, controllare ogni suo passo può diventare il collo di bottiglia e sovraccaricare chi revisiona. Questo articolo di visione immagina la stessa funzione di esportazione fatture costruita in due modi: con un team Scrum assistito dall’AI, dove le persone leggono e approvano ogni passaggio, e con una software factory, dove agenti scrivono codice e test e altri agenti verificano. Gli autori sostengono che nella factory le persone restano al comando in due ruoli distinti: il product engineer decide con il cliente che cosa costruire e approva il risultato senza leggere il codice, il platform engineer progetta e governa la factory, le sue convenzioni e i suoi controlli. Il controllo umano si sposta quindi dal singolo passo al prodotto e al sistema che lo produce, con domande aperte su quali prove bastino per approvare e su come acquisire la competenza per questi ruoli e mantenere la comprensione del sistema, e chi risponde se una funzione supera tutti i controlli, viene approvata e danneggia comunque un utente.",
+    "evidence_en": "Vision paper with a thought experiment on an imagined low-risk feature, chosen because its errors are inconvenient but cause no harm; accepted to the HUGS 2027 workshop, co-located with ICSE 2027. No experiment, pilot or measured comparison.",
+    "evidence_it": "Articolo di visione con esperimento mentale su una funzione immaginata a basso rischio, scelta perché i suoi errori sono scomodi ma non causano danni; accettato al workshop HUGS 2027, co-locato con ICSE 2027. Nessun esperimento, pilota o confronto misurato.",
+    "featured_score": 82,
+    "id": "human-in-the-loop-dead-2026",
+    "limits_en": "The thesis is not demonstrated: whether approval without reading code and automated checks are faster, safer or more sustainable than human review, and which qualities escape automated verification, remains to be shown.",
+    "limits_it": "La tesi non è dimostrata: resta da provare che approvazione senza lettura del codice e controlli automatici siano più rapidi, sicuri o sostenibili della revisione umana, e quali qualità sfuggano alla verifica automatica.",
+    "published": "2026-12-17",
+    "source_url": "https://arxiv.org/abs/2612.29262v1",
+    "tags": [],
+    "themes": [
+      "software-factory",
+      "ingegneria-ai"
+    ],
+    "title": "Human-in-the-Loop Is Dead: A Vision for the Human Role in Software Development",
+    "type": "paper",
+    "updated": "2026-12-19",
+    "why_en": "If nobody reads the code any more, human control moves to what gets built and to the factory that builds it: a proposal, not a result.",
+    "why_it": "Se nessuno legge più il codice, il controllo umano si sposta su che cosa si costruisce e sulla factory che lo costruisce: è una proposta, non un risultato.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-19T09:28:00+01:00",
+    "authors": "Enkhzol Dovdon, Marc Hutten, Cor Stienstra, Marco Boeve, ICT Group, arXiv 14 dicembre 2026",
+    "description_en": "An industrial VB6 sizing tool, with no written requirements or tests, is modernized into a .NET 10 desktop application through three phases: understand, modernize, validate. Extraction agents produce 156 evidence-linked records of behavior, rules, data and interactions, plus 27 questions the code cannot answer; a project constitution then ranks the sources, settles 23 document conflicts and classifies 22 legacy defects not to reproduce, with explicit human decisions on what to keep, change or remove. Generation proceeds module by module through executable build, test and architecture gates, with more than 1,500 automated tests on synthetic and archived data, although mutation analysis shows this suite missed faults only the release tests caught. On 19 legacy cases never used during development, the calculation core reproduces every archived stage temperature at printed precision, and the few other differences trace to inferred reference data, an unrecorded operator step and one deliberate departure; the application then passes the customer acceptance test.",
+    "description_it": "Uno strumento industriale di dimensionamento in VB6, senza requisiti scritti né test, viene modernizzato in un’applicazione desktop .NET 10 in tre fasi: capire, modernizzare, validare. Gli agenti di estrazione producono 156 record di comportamenti, regole, dati e interazioni, ciascuno legato al codice da cui deriva, e 27 domande a cui il codice non risponde; una «costituzione» del progetto ordina poi le fonti, risolve 23 conflitti tra documenti e classifica 22 difetti legacy da non riprodurre, con decisioni esplicite e umane su che cosa conservare, cambiare o rimuovere. La generazione procede modulo per modulo attraverso cancelli eseguibili di build, test e architettura, con più di 1.500 test automatizzati su dati sintetici e d’archivio, anche se un’analisi di mutazione mostra che questa suite mancava difetti colti solo dai test di rilascio. Su 19 casi legacy mai usati durante lo sviluppo, il nucleo di calcolo riproduce tutte le temperature di stadio archiviate alla precisione stampata, e le poche altre differenze si spiegano con dati di riferimento inferiti, un passaggio dell’operatore non registrato e uno scostamento deliberato; l’applicazione supera poi il collaudo di accettazione del cliente.",
+    "evidence_en": "Single industrial case reported by the ICT Group engineers who delivered it, anonymous customer; 10 legacy reports guide development and 19 held-out cases check the release, with customer acceptance.",
+    "evidence_it": "Caso industriale singolo raccontato dagli ingegneri ICT Group che lo hanno realizzato, cliente anonimo; 10 report legacy guidano lo sviluppo e 19 casi riservati verificano la release, con accettazione del cliente.",
+    "featured_score": 86,
+    "id": "dovdon-legacy-modernization-2026",
+    "limits_en": "The 19 cases are correlated and outputs are rounded to printed or stored precision; no domain expert reviewed the method and the operator step and simulation resolution are inferred, not confirmed by the manufacturer, so this is not an independent validation of physical correctness. Eleven statements from the first gap analysis were later corrected. No controlled comparison isolates the framework contribution and engineering effort is not systematically measured.",
+    "limits_it": "I 19 casi sono correlati e gli output sono arrotondati alla precisione stampata o memorizzata; nessun esperto di dominio ha rivisto il metodo e passaggio operatore e risoluzione della simulazione sono inferiti, non confermati dal produttore, quindi non è una validazione indipendente della correttezza fisica. Undici affermazioni della prima analisi delle lacune sono state poi corrette. Nessun confronto controllato isola il contributo del framework e lo sforzo ingegneristico non è misurato in modo sistematico.",
+    "published": "2026-12-14",
+    "source_url": "https://arxiv.org/abs/2612.22166v1",
+    "tags": [],
+    "themes": [
+      "migrazione-legacy",
+      "software-factory"
+    ],
+    "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
+    "type": "paper",
+    "updated": "2026-12-19",
+    "why_en": "Recover the rules with evidence first, then generate: legacy modernization starts from specifications, not copied code.",
+    "why_it": "Prima recupera le regole con le prove, poi genera: il legacy si modernizza dalle specifiche, non dal codice copiato.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-19T09:28:00+01:00",
+    "authors": "Pantazis Deligiannis, Rahee Ghosh Peshawaria, Gabriela Martinez Sanchez, Galen Hunt, Microsoft CoreAI, arXiv 3 dicembre 2026",
+    "description_en": "When a platform changes, many repositories must migrate and every owning team repeats the same analysis. Compose centralizes coordination: a transform contract records goal, constraints, patterns and validation commands, while one coding agent per repository adapts edits to local code and the system keeps patches and validation evidence. Recurring edits are grouped and clustered by meaning, so review happens by edit groups and human feedback guides later authorized iterations. In Microsoft evaluation of its own tool, with the GPT-6.1 Sol model and requirements judged by an agentic reviewer and the authors, on 10 historical open-source migrations, 6 meet all core requirements in the first iteration and the other 4 complete with review feedback; in an internal parser SDK migration across 350 Microsoft repositories, 285 of 350 pass build and corpus regression checks in the first iteration, on very similar parser adapters with one file changed per repository, two further iterations complete the work and 4,036 edit occurrences form 11 groups.",
+    "description_it": "Quando una piattaforma cambia, molti repository devono migrare e ogni team proprietario ripete la stessa analisi. Compose centralizza il coordinamento: un contratto di trasformazione registra obiettivo, vincoli, pattern e comandi di validazione, mentre un agente di coding per repository adatta le modifiche al codice locale e il sistema conserva patch ed evidenze di validazione. Le modifiche ricorrenti vengono raggruppate per forma e per significato, così la revisione avviene per gruppi di modifiche e il feedback umano guida iterazioni successive autorizzate. Valutazione condotta da Microsoft sul proprio strumento, con modello GPT-6.1 Sol e requisiti giudicati da un revisore agentico e dagli autori: su 10 migrazioni open source storiche, 6 soddisfano tutti i requisiti centrali alla prima iterazione e le altre 4 si completano con il feedback di revisione; nella migrazione interna di un SDK parser su 350 repository Microsoft, 285 su 350 superano build e test di regressione sul corpus alla prima iterazione, su adattatori parser molto simili con un file modificato per repository, due iterazioni ulteriori completano il lavoro e 4.036 occorrenze di modifica formano 11 gruppi.",
+    "evidence_en": "10 historical open-source migrations in 8 languages, contracts derived from historical pull request descriptions, and one internal Microsoft migration across 350 repositories with build and corpus regression as validation.",
+    "evidence_it": "10 migrazioni open source storiche in 8 linguaggi, contratti ricavati dalle descrizioni delle pull request storiche, e una migrazione interna Microsoft su 350 repository con build e regressione sul corpus come validazione.",
+    "featured_score": 88,
+    "id": "compose-migrations-2026",
+    "limits_en": "No controlled comparison against repository-by-repository review, agents without Compose or manual migration, no measured reviewer-time saving and unmeasured expert effort to write and refine the contract. The 4,036 into 11 groups measure review compression, not correctness: large groups can conceal wrong occurrences, and the SDK case is very homogeneous. Six of the 10 historical migrations come from 2019-2023 pull requests on well-known projects, with possible model training exposure not discussed in the paper.",
+    "limits_it": "Nessun confronto controllato con revisione repository per repository, con agenti senza Compose o con migrazione manuale, nessun risparmio di tempo di revisione misurato e sforzo degli esperti per scrivere e rivedere il contratto non misurato. I 4.036 in 11 gruppi misurano la compressione della revisione, non la correttezza: gruppi grandi possono nascondere occorrenze sbagliate, e il caso SDK è molto omogeneo. Sei delle 10 migrazioni storiche vengono da pull request del 2019-2023 su progetti noti, con possibile esposizione del modello in addestramento non discussa nel paper.",
+    "published": "2026-12-03",
+    "source_url": "https://arxiv.org/abs/2612.06202v1",
+    "tags": [],
+    "themes": [
+      "migrazione-legacy",
+      "software-factory"
+    ],
+    "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+    "type": "paper",
+    "updated": "2026-12-19",
+    "why_en": "One contract, one agent per repository, review by groups: coordinate the migration in one place, not team by team.",
+    "why_it": "Un contratto unico, un agente per repository, revisione per gruppi: la migrazione si coordina in un solo posto, non team per team.",
+    "is_new": true
+  },
+  {
     "id": "additional-agents-2026",
     "title": "What Do Additional Agents Buy?",
     "authors": "Max Ruiz Luyten, Rahul Duggal, Tomas Pfister, Mihaela van der Schaar, Jinsung Yoon, arXiv 2026",
@@ -19,8 +94,9 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page. The result depends on model and optimiser, and the multi-agent advantage remains on weaker models.",
     "featured_score": 90,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "ageval-2026",
@@ -42,8 +118,9 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page. Recovery tests use author-built tasks and still need confirmation on real work.",
     "featured_score": 88,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "johnny-ho-2026",
@@ -65,55 +142,9 @@
     "limits_en": "Second half promotes the company product.",
     "featured_score": 86,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
-  },
-  {
-    "added": "2026-12-19",
-    "authors": "Daniel Planötscher, Moritz Mock, Barbara Russo, Andrea Janes, Xiaofeng Wang, Libera Università di Bolzano e LUT University, arXiv 17 dicembre 2026",
-    "description_en": "As AI produces ever more code, checking every step it takes can become the bottleneck and overload reviewers. This vision paper imagines the same invoice export feature built two ways: by a Scrum team assisted by AI, where people read and approve each step, and by a software factory, where agents write code and tests and other agents verify. The authors argue that in the factory people stay in command in two distinct roles: the product engineer decides with the customer what to build and approves the result without reading code, the platform engineer designs and governs the factory, its conventions and its checks. Human control thus moves from the single step to the product and to the system that produces it, with open questions on what evidence suffices to approve and how to acquire expertise for these roles and maintain system understanding, and who is accountable if a feature passes all checks, is approved and still harms a user.",
-    "description_it": "Se l’AI produce sempre più codice, controllare ogni suo passo può diventare il collo di bottiglia e sovraccaricare chi revisiona. Questo articolo di visione immagina la stessa funzione di esportazione fatture costruita in due modi: con un team Scrum assistito dall’AI, dove le persone leggono e approvano ogni passaggio, e con una software factory, dove agenti scrivono codice e test e altri agenti verificano. Gli autori sostengono che nella factory le persone restano al comando in due ruoli distinti: il product engineer decide con il cliente che cosa costruire e approva il risultato senza leggere il codice, il platform engineer progetta e governa la factory, le sue convenzioni e i suoi controlli. Il controllo umano si sposta quindi dal singolo passo al prodotto e al sistema che lo produce, con domande aperte su quali prove bastino per approvare e su come acquisire la competenza per questi ruoli e mantenere la comprensione del sistema, e chi risponde se una funzione supera tutti i controlli, viene approvata e danneggia comunque un utente.",
-    "evidence_en": "Vision paper with a thought experiment on an imagined low-risk feature, chosen because its errors are inconvenient but cause no harm; accepted to the HUGS 2027 workshop, co-located with ICSE 2027. No experiment, pilot or measured comparison.",
-    "evidence_it": "Articolo di visione con esperimento mentale su una funzione immaginata a basso rischio, scelta perché i suoi errori sono scomodi ma non causano danni; accettato al workshop HUGS 2027, co-locato con ICSE 2027. Nessun esperimento, pilota o confronto misurato.",
-    "featured_score": 82,
-    "id": "human-in-the-loop-dead-2026",
-    "limits_en": "The thesis is not demonstrated: whether approval without reading code and automated checks are faster, safer or more sustainable than human review, and which qualities escape automated verification, remains to be shown.",
-    "limits_it": "La tesi non è dimostrata: resta da provare che approvazione senza lettura del codice e controlli automatici siano più rapidi, sicuri o sostenibili della revisione umana, e quali qualità sfuggano alla verifica automatica.",
-    "published": "2026-12-17",
-    "source_url": "https://arxiv.org/abs/2612.29262v1",
-    "tags": [],
-    "themes": [
-      "software-factory",
-      "ingegneria-ai"
-    ],
-    "title": "Human-in-the-Loop Is Dead: A Vision for the Human Role in Software Development",
-    "type": "paper",
+    "added": "2026-12-19T07:00:00+01:00",
     "updated": "2026-12-19",
-    "why_en": "If nobody reads the code any more, human control moves to what gets built and to the factory that builds it: a proposal, not a result.",
-    "why_it": "Se nessuno legge più il codice, il controllo umano si sposta su che cosa si costruisce e sulla factory che lo costruisce: è una proposta, non un risultato."
-  },
-  {
-    "id": "uber-swe-benchmark-2026",
-    "title": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
-    "authors": "Uber Engineering, dicembre 2026",
-    "type": "caso-aziendale",
-    "themes": [
-      "software-factory"
-    ],
-    "published": "2026-12-16",
-    "source_url": "https://www.uber.com/ie/en/blog/uber-swe-benchmark/",
-    "description_it": "Uber ha costruito un benchmark interno per agenti di coding partendo dal proprio lavoro reale. I compiti sono 1.075, da pull request integrate in tre monorepository, 363 in go-code, 416 in java-code e 296 in uber-one, quindi misurano problemi simili a quelli che l’azienda affronta ogni giorno. Sono stati confrontati 19 modelli di cinque fornitori, guardando punteggio e costo per compito, senza un singolo modello migliore per tutti. I dati sono interni e dichiarati dall’azienda, con compiti privati non ispezionabili dall’esterno.",
-    "description_en": "Uber built an internal benchmark for coding agents from its own real work. The 1,075 tasks come from merged pull requests across three monorepos, 363 in go-code, 416 in java-code and 296 in uber-one, so they measure problems close to the company’s daily work. Nineteen models from five vendors were compared on score and cost per task, with no single best model for everyone. The data are internal and company-reported, with private tasks that outsiders cannot inspect.",
-    "why_it": "Non esiste il modello migliore in assoluto, esiste quello migliore sul tuo lavoro al minor costo per compito.",
-    "why_en": "There is no single best model, only the best one on your work at the lowest cost per task.",
-    "evidence_it": "Dati interni dichiarati dall’azienda, compiti privati non ispezionabili.",
-    "evidence_en": "Internal company data, private tasks not inspectable.",
-    "limits_it": "Dati interni dichiarati dall’azienda e compiti privati non ispezionabili; il giudice è un modello Claude e i costi degli altri fornitori sono stime da listino, quindi un limite inferiore.",
-    "limits_en": "Internal company-reported data and private tasks that cannot be inspected; the judge is a Claude model and other vendors’ costs are list-price estimates, hence a lower bound.",
-    "featured_score": 88,
-    "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "is_new": false
   },
   {
     "id": "reprise-2026",
@@ -135,32 +166,33 @@
     "limits_en": "Needs access to hidden states, KV caches and recurrent states in the inference runtime, so it cannot be applied through a simple closed API. Evidence is limited to two benchmarks and two agents.",
     "featured_score": 78,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
-    "added": "2026-12-19",
-    "authors": "Enkhzol Dovdon, Marc Hutten, Cor Stienstra, Marco Boeve, ICT Group, arXiv 14 dicembre 2026",
-    "description_en": "An industrial VB6 sizing tool, with no written requirements or tests, is modernized into a .NET 10 desktop application through three phases: understand, modernize, validate. Extraction agents produce 156 evidence-linked records of behavior, rules, data and interactions, plus 27 questions the code cannot answer; a project constitution then ranks the sources, settles 23 document conflicts and classifies 22 legacy defects not to reproduce, with explicit human decisions on what to keep, change or remove. Generation proceeds module by module through executable build, test and architecture gates, with more than 1,500 automated tests on synthetic and archived data, although mutation analysis shows this suite missed faults only the release tests caught. On 19 legacy cases never used during development, the calculation core reproduces every archived stage temperature at printed precision, and the few other differences trace to inferred reference data, an unrecorded operator step and one deliberate departure; the application then passes the customer acceptance test.",
-    "description_it": "Uno strumento industriale di dimensionamento in VB6, senza requisiti scritti né test, viene modernizzato in un’applicazione desktop .NET 10 in tre fasi: capire, modernizzare, validare. Gli agenti di estrazione producono 156 record di comportamenti, regole, dati e interazioni, ciascuno legato al codice da cui deriva, e 27 domande a cui il codice non risponde; una «costituzione» del progetto ordina poi le fonti, risolve 23 conflitti tra documenti e classifica 22 difetti legacy da non riprodurre, con decisioni esplicite e umane su che cosa conservare, cambiare o rimuovere. La generazione procede modulo per modulo attraverso cancelli eseguibili di build, test e architettura, con più di 1.500 test automatizzati su dati sintetici e d’archivio, anche se un’analisi di mutazione mostra che questa suite mancava difetti colti solo dai test di rilascio. Su 19 casi legacy mai usati durante lo sviluppo, il nucleo di calcolo riproduce tutte le temperature di stadio archiviate alla precisione stampata, e le poche altre differenze si spiegano con dati di riferimento inferiti, un passaggio dell’operatore non registrato e uno scostamento deliberato; l’applicazione supera poi il collaudo di accettazione del cliente.",
-    "evidence_en": "Single industrial case reported by the ICT Group engineers who delivered it, anonymous customer; 10 legacy reports guide development and 19 held-out cases check the release, with customer acceptance.",
-    "evidence_it": "Caso industriale singolo raccontato dagli ingegneri ICT Group che lo hanno realizzato, cliente anonimo; 10 report legacy guidano lo sviluppo e 19 casi riservati verificano la release, con accettazione del cliente.",
-    "featured_score": 86,
-    "id": "dovdon-legacy-modernization-2026",
-    "limits_en": "The 19 cases are correlated and outputs are rounded to printed or stored precision; no domain expert reviewed the method and the operator step and simulation resolution are inferred, not confirmed by the manufacturer, so this is not an independent validation of physical correctness. Eleven statements from the first gap analysis were later corrected. No controlled comparison isolates the framework contribution and engineering effort is not systematically measured.",
-    "limits_it": "I 19 casi sono correlati e gli output sono arrotondati alla precisione stampata o memorizzata; nessun esperto di dominio ha rivisto il metodo e passaggio operatore e risoluzione della simulazione sono inferiti, non confermati dal produttore, quindi non è una validazione indipendente della correttezza fisica. Undici affermazioni della prima analisi delle lacune sono state poi corrette. Nessun confronto controllato isola il contributo del framework e lo sforzo ingegneristico non è misurato in modo sistematico.",
-    "published": "2026-12-14",
-    "source_url": "https://arxiv.org/abs/2612.22166v1",
-    "tags": [],
+    "id": "uber-swe-benchmark-2026",
+    "title": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+    "authors": "Uber Engineering, dicembre 2026",
+    "type": "caso-aziendale",
     "themes": [
-      "migrazione-legacy",
       "software-factory"
     ],
-    "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
-    "type": "paper",
+    "published": "2026-12-16",
+    "source_url": "https://www.uber.com/ie/en/blog/uber-swe-benchmark/",
+    "description_it": "Uber ha costruito un benchmark interno per agenti di coding partendo dal proprio lavoro reale. I compiti sono 1.075, da pull request integrate in tre monorepository, 363 in go-code, 416 in java-code e 296 in uber-one, quindi misurano problemi simili a quelli che l’azienda affronta ogni giorno. Sono stati confrontati 19 modelli di cinque fornitori, guardando punteggio e costo per compito, senza un singolo modello migliore per tutti. I dati sono interni e dichiarati dall’azienda, con compiti privati non ispezionabili dall’esterno.",
+    "description_en": "Uber built an internal benchmark for coding agents from its own real work. The 1,075 tasks come from merged pull requests across three monorepos, 363 in go-code, 416 in java-code and 296 in uber-one, so they measure problems close to the company’s daily work. Nineteen models from five vendors were compared on score and cost per task, with no single best model for everyone. The data are internal and company-reported, with private tasks that outsiders cannot inspect.",
+    "why_it": "Non esiste il modello migliore in assoluto, esiste quello migliore sul tuo lavoro al minor costo per compito.",
+    "why_en": "There is no single best model, only the best one on your work at the lowest cost per task.",
+    "evidence_it": "Dati interni dichiarati dall’azienda, compiti privati non ispezionabili.",
+    "evidence_en": "Internal company data, private tasks not inspectable.",
+    "limits_it": "Dati interni dichiarati dall’azienda e compiti privati non ispezionabili; il giudice è un modello Claude e i costi degli altri fornitori sono stime da listino, quindi un limite inferiore.",
+    "limits_en": "Internal company-reported data and private tasks that cannot be inspected; the judge is a Claude model and other vendors’ costs are list-price estimates, hence a lower bound.",
+    "featured_score": 88,
+    "tags": [],
+    "added": "2026-12-19T07:00:00+01:00",
     "updated": "2026-12-19",
-    "why_en": "Recover the rules with evidence first, then generate: legacy modernization starts from specifications, not copied code.",
-    "why_it": "Prima recupera le regole con le prove, poi genera: il legacy si modernizza dalle specifiche, non dal codice copiato."
+    "is_new": false
   },
   {
     "id": "agenti-sotto-controllo-2026",
@@ -183,8 +215,9 @@
     "limits_en": "Design synthesis to adapt and verify in the process where it is adopted. Illustrative scenarios, not real client cases, and the proposed model’s effectiveness is not empirically demonstrated.",
     "featured_score": 84,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "coding-agents-social-sciences-2026",
@@ -206,32 +239,9 @@
     "limits_en": "Six months is short for turning a started project into a finished paper. North American sample, accounts provided by Anthropic, and paper quality graded by a model judge.",
     "featured_score": 82,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
-  },
-  {
-    "added": "2026-12-19",
-    "authors": "Pantazis Deligiannis, Rahee Ghosh Peshawaria, Gabriela Martinez Sanchez, Galen Hunt, Microsoft CoreAI, arXiv 3 dicembre 2026",
-    "description_en": "When a platform changes, many repositories must migrate and every owning team repeats the same analysis. Compose centralizes coordination: a transform contract records goal, constraints, patterns and validation commands, while one coding agent per repository adapts edits to local code and the system keeps patches and validation evidence. Recurring edits are grouped and clustered by meaning, so review happens by edit groups and human feedback guides later authorized iterations. In Microsoft evaluation of its own tool, with the GPT-6.1 Sol model and requirements judged by an agentic reviewer and the authors, on 10 historical open-source migrations, 6 meet all core requirements in the first iteration and the other 4 complete with review feedback; in an internal parser SDK migration across 350 Microsoft repositories, 285 of 350 pass build and corpus regression checks in the first iteration, on very similar parser adapters with one file changed per repository, two further iterations complete the work and 4,036 edit occurrences form 11 groups.",
-    "description_it": "Quando una piattaforma cambia, molti repository devono migrare e ogni team proprietario ripete la stessa analisi. Compose centralizza il coordinamento: un contratto di trasformazione registra obiettivo, vincoli, pattern e comandi di validazione, mentre un agente di coding per repository adatta le modifiche al codice locale e il sistema conserva patch ed evidenze di validazione. Le modifiche ricorrenti vengono raggruppate per forma e per significato, così la revisione avviene per gruppi di modifiche e il feedback umano guida iterazioni successive autorizzate. Valutazione condotta da Microsoft sul proprio strumento, con modello GPT-6.1 Sol e requisiti giudicati da un revisore agentico e dagli autori: su 10 migrazioni open source storiche, 6 soddisfano tutti i requisiti centrali alla prima iterazione e le altre 4 si completano con il feedback di revisione; nella migrazione interna di un SDK parser su 350 repository Microsoft, 285 su 350 superano build e test di regressione sul corpus alla prima iterazione, su adattatori parser molto simili con un file modificato per repository, due iterazioni ulteriori completano il lavoro e 4.036 occorrenze di modifica formano 11 gruppi.",
-    "evidence_en": "10 historical open-source migrations in 8 languages, contracts derived from historical pull request descriptions, and one internal Microsoft migration across 350 repositories with build and corpus regression as validation.",
-    "evidence_it": "10 migrazioni open source storiche in 8 linguaggi, contratti ricavati dalle descrizioni delle pull request storiche, e una migrazione interna Microsoft su 350 repository con build e regressione sul corpus come validazione.",
-    "featured_score": 88,
-    "id": "compose-migrations-2026",
-    "limits_en": "No controlled comparison against repository-by-repository review, agents without Compose or manual migration, no measured reviewer-time saving and unmeasured expert effort to write and refine the contract. The 4,036 into 11 groups measure review compression, not correctness: large groups can conceal wrong occurrences, and the SDK case is very homogeneous. Six of the 10 historical migrations come from 2019-2023 pull requests on well-known projects, with possible model training exposure not discussed in the paper.",
-    "limits_it": "Nessun confronto controllato con revisione repository per repository, con agenti senza Compose o con migrazione manuale, nessun risparmio di tempo di revisione misurato e sforzo degli esperti per scrivere e rivedere il contratto non misurato. I 4.036 in 11 gruppi misurano la compressione della revisione, non la correttezza: gruppi grandi possono nascondere occorrenze sbagliate, e il caso SDK è molto omogeneo. Sei delle 10 migrazioni storiche vengono da pull request del 2019-2023 su progetti noti, con possibile esposizione del modello in addestramento non discussa nel paper.",
-    "published": "2026-12-03",
-    "source_url": "https://arxiv.org/abs/2612.06202v1",
-    "tags": [],
-    "themes": [
-      "migrazione-legacy",
-      "software-factory"
-    ],
-    "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
-    "type": "paper",
+    "added": "2026-12-19T07:00:00+01:00",
     "updated": "2026-12-19",
-    "why_en": "One contract, one agent per repository, review by groups: coordinate the migration in one place, not team by team.",
-    "why_it": "Un contratto unico, un agente per repository, revisione per gruppi: la migrazione si coordina in un solo posto, non team per team."
+    "is_new": false
   },
   {
     "id": "worse-together-2026",
@@ -254,8 +264,9 @@
     "limits_en": "Simulated users and environments; the coordinator advantage does not imply centralising is always feasible or natural.",
     "featured_score": 82,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "tomar-2026",
@@ -277,8 +288,9 @@
     "limits_en": "COBOL semantics tested against GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler.",
     "featured_score": 80,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "beyond-llms-2026",
@@ -301,8 +313,9 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page.",
     "featured_score": 70,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "zafin-aios-2026",
@@ -324,8 +337,9 @@
     "limits_en": "Internal single-company case; estimated baseline, no controlled trial, quality and maintainability not measured.",
     "featured_score": 72,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "anthropic-red-teaming-auto-mode-2026",
@@ -347,8 +361,9 @@
     "limits_en": "September 2026 snapshot of changing systems; monitor assumed trusted and sandboxing not red-teamed.",
     "featured_score": 84,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "abraham-petke-2026",
@@ -370,8 +385,9 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page.",
     "featured_score": 80,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "ferenczi-witnesses-2026",
@@ -393,8 +409,9 @@
     "limits_en": "One program; gate catches 47.6% of seeded defects, rounding errors not detected.",
     "featured_score": 84,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "systems-thinking-agentic-2026",
@@ -417,8 +434,9 @@
     "limits_en": "Full text not accessible: description based on abstract and source page.",
     "featured_score": 70,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "aws-transform-carddemo-2026",
@@ -441,8 +459,9 @@
     "limits_en": "CardDemo-style demonstration application; scores assigned by the model under a vendor rubric, with no independent validation.",
     "featured_score": 74,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "agentguard-2026",
@@ -464,8 +483,9 @@
     "limits_en": "One agent and one model evaluated. The constraints are instructions to the agent, not deterministic blocks on permissions and tools, and the trade-off between safety and task completion remains.",
     "featured_score": 80,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "case-framework-2026",
@@ -487,8 +507,9 @@
     "limits_en": "Evidence from documentary coding and public deployments, not a controlled production experiment.",
     "featured_score": 70,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "ferenczi-validation-2026",
@@ -511,8 +532,9 @@
     "limits_en": "Few programs, not a whole application.",
     "featured_score": 82,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "copilot-dose-response-2026",
@@ -534,8 +556,9 @@
     "limits_en": "No randomization and possible unobserved within-week confounding. Completed pull requests do not measure quality, rework, satisfaction or value.",
     "featured_score": 78,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "amdocs-azure-2026",
@@ -557,8 +580,9 @@
     "limits_en": "No public denominator for effort, time, cost or outcome; the claim about programs spanning thousands of applications is not backed by verifiable data.",
     "featured_score": 62,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "agentmodernize-2026",
@@ -581,8 +605,9 @@
     "limits_en": "Synthetic scenarios, not real applications, and no method dominates all scenarios. Feedback can regress code in some scenarios and the pipeline advantage shrinks with stronger models, where single prompts achieve higher equivalence.",
     "featured_score": 68,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "shift-up-2026",
@@ -605,8 +630,9 @@
     "limits_en": "A single case, authors also acting as developers, and Shift-Up limited to the first two layers, requirements and automated validation. The unstructured approach stayed at prototype level and left the larger comparison, so there is no proof on independent teams or large systems.",
     "featured_score": 76,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "anthropic-coding-audit-2026",
@@ -628,8 +654,9 @@
     "limits_en": "Agentic coding scenarios only, small and narrow deployment sets of 25-30 transcripts, few auditor, target and judge models; the resource bank is fixed and contains codebases relevant to the tested scenarios.",
     "featured_score": 78,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "vero-2026",
@@ -651,31 +678,9 @@
     "limits_en": "Author framework and benchmarks; limited transfer to reasoning tasks and instruction sensitivity not yet understood.",
     "featured_score": 78,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
-  },
-  {
-    "id": "chakaravarthy-2026",
-    "title": "Enterprise-Scale COBOL-to-Java Translation: LLMs Augmented with Program Analysis",
-    "authors": "Chakaravarthy et al., IBM Research India, ICSE-SEIP 2026",
-    "type": "paper",
-    "themes": [
-      "migrazione-legacy"
-    ],
-    "published": "2026",
-    "source_url": "https://dl.acm.org/doi/full/10.1145/3786583.3786915",
-    "description_it": "L’analisi statica dell’intera applicazione inferisce classi, gerarchie e firme dei metodi Java, cioè lo scheletro. Il modello traduce poi la logica procedurale dentro quello scheletro invece di inventare l’architettura. La valutazione copre 20 programmi GenAPP e 10 programmi di un’applicazione cliente di telecomunicazioni di circa 800 programmi, con punteggi mediani oltre l’80% per la struttura e oltre il 75% per la funzione assegnati da un giudice Mistral Large 123B. Il +60% di produttività è una dichiarazione su un cliente non nominato, senza dati grezzi, e non è una prova di equivalenza eseguita a scala enterprise.",
-    "description_en": "Static analysis of the whole application infers Java classes, hierarchies and method signatures, the skeleton. The model then translates the procedural logic inside that skeleton instead of inventing the architecture. The evaluation covers 20 GenAPP programs and 10 proprietary customer applications, with median scores above 80% for structure and above 75% for function assigned by a Mistral Large 123B judge. The +60% productivity figure is a claim about an unnamed customer, without raw data, and is not an executed equivalence proof at enterprise scale.",
-    "why_it": "L’analisi decide lo scheletro, il modello traduce la logica.",
-    "why_en": "Analysis decides the skeleton, the model translates the logic.",
-    "evidence_it": "Paper ICSE-SEIP 2026 di autori IBM, il cui prodotto incorpora la pipeline. Qualità giudicata da un modello e produttività dichiarata dal fornitore senza dati grezzi.",
-    "evidence_en": "ICSE-SEIP 2026 paper by IBM authors, whose product incorporates the pipeline. Quality judged by a model and productivity claimed by the vendor without raw data.",
-    "limits_it": "Punteggi di un giudice modello, non equivalenza eseguita a scala enterprise. Il +60% riguarda un cliente non nominato e mancano i dati grezzi.",
-    "limits_en": "Scores from a model judge, not executed equivalence at enterprise scale. The +60% concerns an unnamed customer and raw data are missing.",
-    "featured_score": 90,
-    "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "bhardwaj-2026",
@@ -697,8 +702,9 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page.",
     "featured_score": 85,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "building-agent-powered-2026",
@@ -721,8 +727,33 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page.",
     "featured_score": 72,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
+  },
+  {
+    "id": "chakaravarthy-2026",
+    "title": "Enterprise-Scale COBOL-to-Java Translation: LLMs Augmented with Program Analysis",
+    "authors": "Chakaravarthy et al., IBM Research India, ICSE-SEIP 2026",
+    "type": "paper",
+    "themes": [
+      "migrazione-legacy"
+    ],
+    "published": "2026",
+    "source_url": "https://dl.acm.org/doi/full/10.1145/3786583.3786915",
+    "description_it": "L’analisi statica dell’intera applicazione inferisce classi, gerarchie e firme dei metodi Java, cioè lo scheletro. Il modello traduce poi la logica procedurale dentro quello scheletro invece di inventare l’architettura. La valutazione copre 20 programmi GenAPP e 10 programmi di un’applicazione cliente di telecomunicazioni di circa 800 programmi, con punteggi mediani oltre l’80% per la struttura e oltre il 75% per la funzione assegnati da un giudice Mistral Large 123B. Il +60% di produttività è una dichiarazione su un cliente non nominato, senza dati grezzi, e non è una prova di equivalenza eseguita a scala enterprise.",
+    "description_en": "Static analysis of the whole application infers Java classes, hierarchies and method signatures, the skeleton. The model then translates the procedural logic inside that skeleton instead of inventing the architecture. The evaluation covers 20 GenAPP programs and 10 proprietary customer applications, with median scores above 80% for structure and above 75% for function assigned by a Mistral Large 123B judge. The +60% productivity figure is a claim about an unnamed customer, without raw data, and is not an executed equivalence proof at enterprise scale.",
+    "why_it": "L’analisi decide lo scheletro, il modello traduce la logica.",
+    "why_en": "Analysis decides the skeleton, the model translates the logic.",
+    "evidence_it": "Paper ICSE-SEIP 2026 di autori IBM, il cui prodotto incorpora la pipeline. Qualità giudicata da un modello e produttività dichiarata dal fornitore senza dati grezzi.",
+    "evidence_en": "ICSE-SEIP 2026 paper by IBM authors, whose product incorporates the pipeline. Quality judged by a model and productivity claimed by the vendor without raw data.",
+    "limits_it": "Punteggi di un giudice modello, non equivalenza eseguita a scala enterprise. Il +60% riguarda un cliente non nominato e mancano i dati grezzi.",
+    "limits_en": "Scores from a model judge, not executed equivalence at enterprise scale. The +60% concerns an unnamed customer and raw data are missing.",
+    "featured_score": 90,
+    "tags": [],
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "github-copilot-legacy-2025",
@@ -745,8 +776,9 @@
     "limits_en": "Vendor post; full automation stated to be at least five years away.",
     "featured_score": 72,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "dora-2025",
@@ -768,8 +800,9 @@
     "limits_en": "Self-selected respondents and self-reported data. The relationships are observational correlations, not causal proof, and the respondent total is not the denominator for every figure.",
     "featured_score": 84,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "hans-testing-2025",
@@ -791,31 +824,9 @@
     "limits_en": "Full text not accessible: description based on abstract and source page.",
     "featured_score": 82,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
-  },
-  {
-    "id": "metr-productivity-2025",
-    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
-    "authors": "Becker, Rush, Barnes, Rein, METR, luglio 2025",
-    "type": "studio-indipendente",
-    "themes": [
-      "ingegneria-ai"
-    ],
-    "published": "2025-07-01",
-    "source_url": "https://modern-genai-se.github.io/f2026/assets/paperPDFs/becker-metr-uplift.pdf",
-    "description_it": "Lo studio è una prova controllata randomizzata sull’effetto degli strumenti AI di inizio 2025 sulla produttività di sviluppatori esperti. Sedici sviluppatori open source hanno svolto 246 compiti nei propri progetti maturi, cioè su codebase che conoscevano bene. Il risultato è controintuitivo: con gli strumenti i compiti hanno richiesto il 19% di tempo in più, mentre gli sviluppatori si sentivano più veloci. Il campione è piccolo e gli strumenti sono datati rispetto a oggi, quindi il numero non si trasferisce tale e quale al presente, ma il metodo di misura resta il punto.",
-    "description_en": "The study is a randomized controlled trial of early-2025 AI tools on experienced developer productivity. Sixteen open-source developers completed 246 tasks in their own mature projects, on codebases they knew well. The result is counterintuitive: with the tools, tasks took 19% longer, while developers felt faster. The sample is small and the tools are dated compared with today, so the number does not transfer as is to the present, but the measurement method is the point.",
-    "why_it": "Sentirsi più veloci non è esserlo: la produttività degli agenti va misurata, non percepita.",
-    "why_en": "Feeling faster is not being faster: agent productivity must be measured, not perceived.",
-    "evidence_it": "Campione piccolo, esperti su codebase note, strumenti datati rispetto a oggi.",
-    "evidence_en": "Small sample, experts on known codebases, tools dated relative to today.",
-    "limits_it": "",
-    "limits_en": "",
-    "featured_score": 86,
-    "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "froimovich-quality-2025",
@@ -837,8 +848,33 @@
     "limits_en": "Vendor system on its own product, internal benchmarks not fully inspectable.",
     "featured_score": 76,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
+  },
+  {
+    "id": "metr-productivity-2025",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": "Becker, Rush, Barnes, Rein, METR, luglio 2025",
+    "type": "studio-indipendente",
+    "themes": [
+      "ingegneria-ai"
+    ],
+    "published": "2025-07-01",
+    "source_url": "https://modern-genai-se.github.io/f2026/assets/paperPDFs/becker-metr-uplift.pdf",
+    "description_it": "Lo studio è una prova controllata randomizzata sull’effetto degli strumenti AI di inizio 2025 sulla produttività di sviluppatori esperti. Sedici sviluppatori open source hanno svolto 246 compiti nei propri progetti maturi, cioè su codebase che conoscevano bene. Il risultato è controintuitivo: con gli strumenti i compiti hanno richiesto il 19% di tempo in più, mentre gli sviluppatori si sentivano più veloci. Il campione è piccolo e gli strumenti sono datati rispetto a oggi, quindi il numero non si trasferisce tale e quale al presente, ma il metodo di misura resta il punto.",
+    "description_en": "The study is a randomized controlled trial of early-2025 AI tools on experienced developer productivity. Sixteen open-source developers completed 246 tasks in their own mature projects, on codebases they knew well. The result is counterintuitive: with the tools, tasks took 19% longer, while developers felt faster. The sample is small and the tools are dated compared with today, so the number does not transfer as is to the present, but the measurement method is the point.",
+    "why_it": "Sentirsi più veloci non è esserlo: la produttività degli agenti va misurata, non percepita.",
+    "why_en": "Feeling faster is not being faster: agent productivity must be measured, not perceived.",
+    "evidence_it": "Campione piccolo, esperti su codebase note, strumenti datati rispetto a oggi.",
+    "evidence_en": "Small sample, experts on known codebases, tools dated relative to today.",
+    "limits_it": "",
+    "limits_en": "",
+    "featured_score": 86,
+    "tags": [],
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "kumar-validation-2025",
@@ -860,8 +896,9 @@
     "limits_en": "",
     "featured_score": 78,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
     "id": "ai-engineering-2025",
@@ -883,11 +920,12 @@
     "limits_en": "Full text not accessible: description based on the abstract and source page. Only the publisher page was read, without the full text or complete table of contents; agents are a limited part and publication predates the newest coding tools.",
     "featured_score": 74,
     "tags": [],
-    "added": "2026-12-19",
-    "updated": "2026-12-19"
+    "added": "2026-12-19T07:00:00+01:00",
+    "updated": "2026-12-19",
+    "is_new": false
   },
   {
-    "added": "2026-12-19",
+    "added": "2026-12-19T07:00:00+01:00",
     "authors": "OpenAI con autori SWE-bench, 13 agosto 2024, aggiornato 24 febbraio 2025",
     "description_en": "SWE-bench Verified is a more reliable subset of the SWE-bench benchmark for coding agents, drawn from 12 public Python repositories. It contains 500 tasks validated by 93 developers, who annotated 1,699 random samples, each reviewed by three annotators, filtering out 68.3% for underspecified issues, unfair tests or other problems. The work shows that the measuring instrument itself must be checked, because a flawed benchmark produces scores that look precise but are not. It remains a public benchmark on Python repositories only, so it is exposed to contamination and does not represent every language.",
     "description_it": "SWE-bench Verified è un sottoinsieme più affidabile del benchmark SWE-bench per agenti di coding, tratto da 12 repository Python pubblici. Contiene 500 compiti validati da 93 sviluppatori, che hanno annotato 1.699 campioni casuali, ciascuno esaminato da tre annotatori, scartando il 68,3% per specifiche insufficienti, test ingiusti o altri problemi. Il lavoro mostra che anche lo strumento di misura va controllato, perché un benchmark difettoso produce punteggi che sembrano precisi ma non lo sono. Resta un benchmark pubblico su soli repository Python, quindi esposto a contaminazione e non rappresentativo di ogni linguaggio.",
@@ -907,6 +945,7 @@
     "type": "post-tecnico",
     "updated": "2026-12-19",
     "why_en": "Validate the ruler first, then trust the agent’s score.",
-    "why_it": "Prima valida il metro, poi credi alla misura dell’agente."
+    "why_it": "Prima valida il metro, poi credi alla misura dell’agente.",
+    "is_new": false
   }
 ]

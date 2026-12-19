@@ -26,4 +26,4 @@ The site uses no cookies, no tracking, and collects and stores no personal data.
 ## License
 
 Observatory descriptions and data: CC BY 4.0. Site code: MIT.
-Search and filters always run over the full loaded collection, never only the current page. New works are loaded only if published within the last two years. Cards are never removed.
+Search and filters always run over the full loaded collection, never only the current page. The most recently added cards always come first, including within search and filters, and the latest batch carries a New badge. Every card in a batch shares the same `added` timestamp. The grid always fills its last row, with no empty cells. New works are loaded only if published within the last two years. Cards are never removed.

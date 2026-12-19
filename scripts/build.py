@@ -19,7 +19,7 @@ LABELS = {
         "fav": "Solo preferiti", "fav_hint": "Seleziona prima i tuoi preferiti", "density_hint": "Visione mosaico disponibile su tablet o monitor", "why": "Perché è importante",
         "source": "Sorgente", "featured": "In evidenza", "new": "Nuovo",
         "density": "Densità", "propose": "Proponi un lavoro",
-        "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.",
+        "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.", "updated": "Aggiornamento",
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
         "privacy": "Niente cookie, niente tracciamento, nessun dato personale raccolto o conservato. Tema, lingua e cuori restano solo nel tuo browser.",
@@ -35,7 +35,7 @@ LABELS = {
         "fav": "Favourites only", "fav_hint": "Select your favourites first", "density_hint": "Mosaic view available on tablet or monitor", "why": "Why it matters",
         "source": "Source", "featured": "Featured", "new": "New",
         "density": "Density", "propose": "Propose a work",
-        "foot": "Original observatory descriptions. Every card links to its source.",
+        "foot": "Original observatory descriptions. Every card links to its source.", "updated": "Updated",
         "contribute_title": "Propose a work with a pull request",
         "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
         "privacy": "No cookies, no tracking, no personal data collected or stored. Theme, language and hearts stay only in your browser.",
@@ -230,6 +230,18 @@ def card(work, lang):
 
 def page(works, lang, release):
     L = LABELS[lang]
+    # Ultimo aggiornamento dei contenuti: data del lotto aggiunto piu
+    # di recente, lo stesso campo added che ordina le schede e marca
+    # il badge Nuovo. Si aggiorna da solo a ogni nuovo lotto.
+    latest = max(str(w.get("added", ""))[:10] for w in works)
+    year, month, day = (int(x) for x in latest.split("-"))
+    months = {
+        "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+               "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+        "en": ["January", "February", "March", "April", "May", "June",
+               "July", "August", "September", "October", "November", "December"],
+    }
+    updated = f"{day} {months[lang][month - 1]} {year}" 
     other = "en" if lang == "it" else "it"
     theme_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["themes"].items())
     type_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["types"].items())
@@ -271,7 +283,7 @@ def page(works, lang, release):
 <div class="page-indicator" id="page-indicator"><span></span></div>
 <section class="grid" id="grid"></section><div class="empty" id="empty" style="display:none">—</div><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a></p></section></main>
-<footer><div class="wrap"><div class="footgrid"><div><p class="sitelinks" style="margin:0 0 14px"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p>{L['foot']}<br>{L['privacy']}<br>© <span id="year"></span> Lorenzo Toscano, Synthetici.com</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><p class="sitelinks" style="margin:0 0 14px"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p>{L['foot']} {L['updated']}: {updated}.<br>{L['privacy']}<br>© <span id="year"></span> Lorenzo Toscano, Synthetici.com</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
 <script src="../assets/app.js?v={release}"></script>
 </body></html>"""
 

@@ -72,7 +72,7 @@ body.compact .card{grid-column:span 3}
 .badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}.badge.new{background:#d92d20;color:#fff}
 .card h2{font-size:21px;line-height:1.28;letter-spacing:-.015em;margin:0}
 .authors{color:var(--muted);font-size:14px;line-height:1.45}
-.card p{margin:0;line-height:1.58}.sent{border-radius:6px;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s ease}@media(hover:hover) and (pointer:fine){.sent:hover{background:rgba(176,132,52,.15)}.card>p .sent:hover,.card .evidence .sent:hover{background:rgba(176,132,52,.19)}html[data-theme="dark"] .sent:hover{background:rgba(232,196,124,.14)}html[data-theme="dark"] .card>p .sent:hover,html[data-theme="dark"] .card .evidence .sent:hover{background:rgba(232,196,124,.17)}}@media(prefers-reduced-motion:reduce){.sent{transition:none}}
+.card p{margin:0;line-height:1.58}.sent{border-radius:6px;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s ease}@media(hover:hover) and (pointer:fine){.sent:hover{background:rgba(176,132,52,.15)}.card>p .sent:hover,.card .evidence .sent:hover{background:rgba(176,132,52,.12)}html[data-theme="dark"] .sent:hover{background:rgba(232,196,124,.14)}html[data-theme="dark"] .card>p .sent:hover,html[data-theme="dark"] .card .evidence .sent:hover{background:rgba(232,196,124,.12)}}@media(prefers-reduced-motion:reduce){.sent{transition:none}}
 .why{background:var(--surface2);border-radius:16px;padding:14px}.why b{display:block;margin-bottom:4px}
 .evidence,.limits{font-size:13px;color:var(--muted);line-height:1.5}
 .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}
@@ -109,10 +109,14 @@ function sentences(text){
  // Ogni frase diventa un tratto evidenziabile al passaggio del
  // puntatore, per seguire la riga che si sta leggendo. La
  // segmentazione del browser rispetta decimali e abbreviazioni.
+ // Caso eccezionale .NET e .net, anche in ASP.NET: il punto prima
+ // di NET non chiude la frase, va protetto durante la segmentazione
+ // e ripristinato subito dopo.
+ const safe=text.replace(/\.(?=NET\b)/gi,'\uE000');
  let parts;
- try{parts=[...new Intl.Segmenter(document.documentElement.lang,{granularity:'sentence'}).segment(text)].map(x=>x.segment);}
- catch(e){parts=text.match(/[^.!?…]+(?:[.!?…]+["»”']?|$)/g)||[text];}
- return parts.map(x=>'<span class="sent">'+esc(x)+'</span>').join('');
+ try{parts=[...new Intl.Segmenter(document.documentElement.lang,{granularity:'sentence'}).segment(safe)].map(x=>x.segment);}
+ catch(e){parts=safe.match(/[^.!?…]+(?:[.!?…]+["»”']?|$)/g)||[safe];}
+ return parts.map(x=>'<span class="sent">'+esc(x.replace(/\uE000/g,'.'))+'</span>').join('');
 }
 function cardHtml(w){
  const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');

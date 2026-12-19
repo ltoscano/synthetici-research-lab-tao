@@ -47,11 +47,14 @@ def main():
             errors.append(f"{path.name}: tipo non ammesso")
         published = str(work.get("published", ""))
         try:
-            year = int(published[:4])
-            if year < 2024 or year > date.today().year:
-                errors.append(f"{path.name}: anno fuori finestra iniziale 2024-{date.today().year}")
-            if len(published) > 4:
-                date.fromisoformat(published)
+            pub_date = date.fromisoformat(published) if len(published) > 4 else date(int(published[:4]), 1, 1)
+            today = date.today()
+            try:
+                earliest = today.replace(year=today.year - 2)
+            except ValueError:
+                earliest = today.replace(year=today.year - 2, day=28)
+            if pub_date < earliest or pub_date > today:
+                errors.append(f"{path.name}: published fuori dagli ultimi 2 anni ({earliest} - {today})")
         except Exception:
             errors.append(f"{path.name}: published non valido, usare YYYY o YYYY-MM-DD")
         for field in ("description_it", "why_it"):

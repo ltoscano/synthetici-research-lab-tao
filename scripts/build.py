@@ -21,8 +21,8 @@ LABELS = {
         "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.",
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
-        "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. I preferiti con il cuore restano solo nel tuo browser e non vengono inviati a nessuno.",
-        "locale": "Lingua",
+        "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. Tema, lingua e preferiti con il cuore restano solo nel localStorage del tuo browser e non vengono inviati a nessuno.",
+        "locale": "Lingua", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
         "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
         "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},
     },
@@ -37,8 +37,8 @@ LABELS = {
         "foot": "Original observatory descriptions. Every card links to its source.",
         "contribute_title": "Propose a work with a pull request",
         "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
-        "privacy": "Privacy and cookies: this site uses no cookies, no tracking, and collects and stores no personal data. Heart favourites stay only in your browser and are sent to no one.",
-        "locale": "Language",
+        "privacy": "Privacy and cookies: this site uses no cookies, no tracking, and collects and stores no personal data. Theme, language and heart favourites stay only in your browser localStorage and are sent to no one.",
+        "locale": "Language", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
         "themes": {"migrazione-legacy": "Legacy migration", "software-factory": "Software factory", "ingegneria-ai": "AI engineering"},
         "types": {"paper": "Paper", "ricerca": "Research", "caso-aziendale": "Company case", "post-tecnico": "Technical post", "studio-indipendente": "Independent study", "libro": "Book"},
     },
@@ -46,7 +46,7 @@ LABELS = {
 
 CSS = """
 :root{--bg:#f7f6f2;--surface:#fff;--surface2:#f1eee6;--text:#171713;--muted:#62605a;--line:#e3ded2;--legacy:#8a5a2b;--factory:#2f5d4c;--eng:#49496e;--accent:#171713;--on-accent:#fff;--shadow:0 10px 30px rgba(30,28,20,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text:#f2f0e9;--muted:#b8b4a8;--line:#38362f;--legacy:#d9a05b;--factory:#7fc7a8;--eng:#a9a9d6;--accent:#f2f0e9;--on-accent:#171713;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="dark"]{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text:#f2f0e9;--muted:#b8b4a8;--line:#38362f;--legacy:#d9a05b;--factory:#7fc7a8;--eng:#a9a9d6;--accent:#f2f0e9;--on-accent:#171713;--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
 a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px}
 header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
@@ -76,33 +76,47 @@ body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap
 .heart{width:44px;height:44px;border-radius:999px;font-size:19px;line-height:1;padding:0}
 .heart.loved{background:var(--accent);color:var(--on-accent)}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.grid{grid-template-columns:1fr}.lang{margin-left:0}input{min-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
 JS = """
-const loved=new Set(JSON.parse(localStorage.getItem('hub-loved')||'[]'));
-let favOnly=false;
-function apply(){
+const root=document.documentElement;
+const savedTheme=localStorage.getItem('tao-theme')||'light';
+root.dataset.theme=savedTheme;
+const themeBtn=document.getElementById('theme-toggle');
+function paintTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';themeBtn.classList.toggle('on',root.dataset.theme==='dark');}
+themeBtn.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('tao-theme',root.dataset.theme);paintTheme();};
+paintTheme();
+document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>localStorage.setItem('tao-lang',a.dataset.langLink)));
+localStorage.setItem('tao-lang',document.documentElement.lang);
+const loved=new Set(JSON.parse(localStorage.getItem('tao-loved')||localStorage.getItem('hub-loved')||'[]'));
+let favOnly=false,page=1;const perPage=10;
+function filtered(){
  const q=document.getElementById('q').value.toLowerCase();
  const theme=document.getElementById('theme').value;
  const type=document.getElementById('type').value;
- let visible=0;
- document.querySelectorAll('.card').forEach(card=>{
-  const ok=(!q||card.dataset.search.includes(q))&&(theme==='all'||card.dataset.themes.includes(theme))&&(type==='all'||card.dataset.type===type)&&(!favOnly||loved.has(card.dataset.id));
-  card.style.display=ok?'flex':'none'; if(ok)visible++;
- });
- document.getElementById('empty').style.display=visible?'none':'block';
- document.getElementById('count').textContent=visible;
+ return [...document.querySelectorAll('.card')].filter(card=>(!q||card.dataset.search.includes(q))&&(theme==='all'||card.dataset.themes.includes(theme))&&(type==='all'||card.dataset.type===type)&&(!favOnly||loved.has(card.dataset.id)));
+}
+function apply(){
+ const cards=filtered();const pages=Math.max(1,Math.ceil(cards.length/perPage));if(page>pages)page=pages;
+ document.querySelectorAll('.card').forEach(c=>c.style.display='none');
+ cards.slice((page-1)*perPage,page*perPage).forEach(c=>c.style.display='flex');
+ document.getElementById('empty').style.display=cards.length?'none':'block';
+ document.getElementById('count').textContent=cards.length;
+ const pager=document.getElementById('pager');pager.innerHTML='';
+ const prev=document.createElement('button');prev.textContent='← '+pager.dataset.prev;prev.disabled=page===1;prev.onclick=()=>{page--;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(prev);
+ for(let i=1;i<=pages;i++){const b=document.createElement('button');b.textContent=i;b.className=i===page?'on':'';b.setAttribute('aria-label',pager.dataset.page+' '+i);b.onclick=()=>{page=i;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);}
+ const next=document.createElement('button');next.textContent=pager.dataset.next+' →';next.disabled=page===pages;next.onclick=()=>{page++;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(next);
 }
 document.querySelectorAll('.heart').forEach(btn=>{
  const id=btn.dataset.id;
  if(loved.has(id))btn.classList.add('loved');
- btn.onclick=()=>{loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('hub-loved',JSON.stringify([...loved]));btn.classList.toggle('loved');apply();};
+ btn.onclick=()=>{loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));btn.classList.toggle('loved');apply();};
 });
-['q','theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
-document.getElementById('fav').onclick=e=>{favOnly=!favOnly;e.currentTarget.classList.toggle('on',favOnly);apply();};
+['q','theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
+document.getElementById('fav').onclick=e=>{favOnly=!favOnly;page=1;e.currentTarget.classList.toggle('on',favOnly);apply();};
 document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');};
 apply();
 """
@@ -157,20 +171,20 @@ def page(works, lang):
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'], quote=True)}">
-<link rel="stylesheet" href="../assets/style.css"></head>
+<script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
 <select id="type" aria-label="{L['all_types']}"><option value="all">{L['all_types']}</option>{type_options}</select>
-<button id="fav">{L['fav']}</button><button id="density">{L['density']}</button>
-<nav class="lang"><a class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
+<button id="fav">{L['fav']}</button><button id="density">{L['density']}</button><button id="theme-toggle" aria-label="{L['theme']}">☾ Dark</button>
+<nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap"><p class="sub" style="padding-top:18px"><span id="count"></span></p>
-<section class="grid">{cards}<div class="empty" id="empty">—</div></section>
+<section class="grid">{cards}<div class="empty" id="empty">—</div></section><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao ↗</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING ↗</a></p></section></main>
-<footer><div class="wrap"><div class="footgrid"><div>{L['foot']}<br>{L['privacy']}</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div>{L['foot']}<br>{L['privacy']}</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
 <script src="../assets/app.js"></script>
 </body></html>"""
 
@@ -189,7 +203,7 @@ def main():
         out = SITE / lang
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(page(works, lang), encoding="utf-8")
-    (SITE / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=it/">', encoding="utf-8")
+    (SITE / "index.html").write_text('<!doctype html><meta charset="utf-8"><script>location.replace((localStorage.getItem("tao-lang")||"it")+"/")</script><meta http-equiv="refresh" content="0; url=it/">', encoding="utf-8")
     print(f"Generate {len(works)} schede in italiano e inglese.")
 
 

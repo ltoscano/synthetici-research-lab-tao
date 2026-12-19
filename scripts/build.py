@@ -83,8 +83,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);l
 
 JS = """
 const root=document.documentElement;
-const savedTheme=localStorage.getItem('tao-theme')||'light';
-root.dataset.theme=savedTheme;
+root.dataset.theme=localStorage.getItem('tao-theme')||'light';
 const themeBtn=document.getElementById('theme-toggle');
 function paintTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';themeBtn.classList.toggle('on',root.dataset.theme==='dark');}
 themeBtn.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('tao-theme',root.dataset.theme);paintTheme();};
@@ -92,33 +91,44 @@ paintTheme();
 document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>localStorage.setItem('tao-lang',a.dataset.langLink)));
 localStorage.setItem('tao-lang',document.documentElement.lang);
 const loved=new Set(JSON.parse(localStorage.getItem('tao-loved')||localStorage.getItem('hub-loved')||'[]'));
-let favOnly=false,page=1;const perPage=10;
+let favOnly=false,page=1,works=[];const perPage=10;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function filtered(){
- const q=document.getElementById('q').value.toLowerCase();
+ const q=document.getElementById('q').value.trim().toLowerCase();
  const theme=document.getElementById('theme').value;
  const type=document.getElementById('type').value;
- return [...document.querySelectorAll('.card')].filter(card=>(!q||card.dataset.search.includes(q))&&(theme==='all'||card.dataset.themes.includes(theme))&&(type==='all'||card.dataset.type===type)&&(!favOnly||loved.has(card.dataset.id)));
+ // Ricerca e filtri su tutta la collezione caricata, mai solo sulla pagina.
+ return works.filter(w=>(!q||w.search.includes(q))&&(theme==='all'||w.themes.includes(theme))&&(type==='all'||w.type===type)&&(!favOnly||loved.has(w.id)));
+}
+function cardHtml(w){
+ const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');
+ const featured=w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'';
+ const limits=w.limits?'<div class="limits">'+esc(w.limits)+'</div>':'';
+ return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+esc(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+esc(w.why)+'</div><div class="evidence">'+esc(w.evidence)+'</div>'+limits+'<div class="row"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' ↗</a><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito">♥</button></div></article>';
 }
 function apply(){
- const cards=filtered();const pages=Math.max(1,Math.ceil(cards.length/perPage));if(page>pages)page=pages;
- document.querySelectorAll('.card').forEach(c=>c.style.display='none');
- cards.slice((page-1)*perPage,page*perPage).forEach(c=>c.style.display='flex');
- document.getElementById('empty').style.display=cards.length?'none':'block';
- document.getElementById('count').textContent=cards.length;
+ const list=filtered();const pages=Math.max(1,Math.ceil(list.length/perPage));if(page>pages)page=pages;
+ // Nel DOM entrano solo le 10 schede della pagina corrente: il browser non
+ // deve mai disegnare l'intera collezione, anche con migliaia di schede.
+ document.getElementById('grid').innerHTML=list.slice((page-1)*perPage,page*perPage).map(cardHtml).join('');
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ document.getElementById('count').textContent=list.length;
+ document.querySelectorAll('.heart').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id;loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));apply();});
  const pager=document.getElementById('pager');pager.innerHTML='';
- const prev=document.createElement('button');prev.textContent='← '+pager.dataset.prev;prev.disabled=page===1;prev.onclick=()=>{page--;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(prev);
- for(let i=1;i<=pages;i++){const b=document.createElement('button');b.textContent=i;b.className=i===page?'on':'';b.setAttribute('aria-label',pager.dataset.page+' '+i);b.onclick=()=>{page=i;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);}
- const next=document.createElement('button');next.textContent=pager.dataset.next+' →';next.disabled=page===pages;next.onclick=()=>{page++;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(next);
+ const mk=(label,go,disabled,on)=>{const b=document.createElement('button');b.textContent=label;b.disabled=!!disabled;if(on)b.className='on';b.onclick=()=>{page=go;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);};
+ mk('← '+pager.dataset.prev,page-1,page===1);
+ const lo=Math.max(1,Math.min(page-2,pages-4)),hi=Math.min(pages,lo+4);
+ if(lo>1){mk('1',1);const s=document.createElement('span');s.textContent='…';pager.appendChild(s);}
+ for(let i=lo;i<=hi;i++)mk(String(i),i,false,i===page);
+ if(hi<pages){const s=document.createElement('span');s.textContent='…';pager.appendChild(s);mk(String(pages),pages);}
+ mk(pager.dataset.next+' →',page+1,page===pages);
 }
-document.querySelectorAll('.heart').forEach(btn=>{
- const id=btn.dataset.id;
- if(loved.has(id))btn.classList.add('loved');
- btn.onclick=()=>{loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));btn.classList.toggle('loved');apply();};
-});
-['q','theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
+let timer;
+document.getElementById('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{page=1;apply();},120);});
+['theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
 document.getElementById('fav').onclick=e=>{favOnly=!favOnly;page=1;e.currentTarget.classList.toggle('on',favOnly);apply();};
 document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');};
-apply();
+fetch('../assets/data-'+document.documentElement.lang+'.json').then(r=>r.json()).then(data=>{works=data;apply();}).catch(()=>{document.getElementById('empty').style.display='block';});
 """
 
 
@@ -166,7 +176,6 @@ def page(works, lang):
     other = "en" if lang == "it" else "it"
     theme_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["themes"].items())
     type_options = "".join(f'<option value="{k}">{v}</option>' for k, v in L["types"].items())
-    cards = "\n".join(card(w, lang) for w in works)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -182,7 +191,7 @@ def page(works, lang):
 <nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap"><p class="sub" style="padding-top:18px"><span id="count"></span></p>
-<section class="grid">{cards}<div class="empty" id="empty">—</div></section><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
+<section class="grid" id="grid"></section><div class="empty" id="empty" style="display:none">—</div><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao ↗</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING ↗</a></p></section></main>
 <footer><div class="wrap"><div class="footgrid"><div>{L['foot']}<br>{L['privacy']}</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
 <script src="../assets/app.js"></script>
@@ -200,6 +209,22 @@ def main():
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "works.json").write_text(json.dumps(works, ensure_ascii=False, indent=2), encoding="utf-8")
     for lang in ("it", "en"):
+        L = LABELS[lang]
+        data = [{
+            "id": w["id"], "title": w["title"], "authors": w.get("authors", ""),
+            "type": w["type"], "type_label": L["types"].get(w["type"], w["type"]),
+            "themes": w["themes"], "theme_labels": [L["themes"].get(x, x) for x in w["themes"]],
+            "published": w["published"], "source_url": w["source_url"],
+            "description": w[f"description_{lang}"], "why": w[f"why_{lang}"],
+            "why_label": L["why"], "source_label": L["source"],
+            "evidence": w.get(f"evidence_{lang}", ""), "limits": w.get(f"limits_{lang}", ""),
+            "featured": w.get("featured_score", 0) >= 80, "featured_label": L["featured"],
+            "search": " ".join([w["title"], w.get("authors", ""), w.get("organization", ""),
+                                w[f"description_{lang}"], w[f"why_{lang}"],
+                                " ".join(w.get("tags", []))]).lower(),
+        } for w in works]
+        (SITE / "assets" / f"data-{lang}.json").write_text(
+            json.dumps(data, ensure_ascii=False), encoding="utf-8")
         out = SITE / lang
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(page(works, lang), encoding="utf-8")

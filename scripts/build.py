@@ -12,7 +12,7 @@ SITE = ROOT / "site"
 LABELS = {
     "it": {
         "title": "The Agentic Observatory",
-        "sub": "Capisci un paper in trenta secondi. Clicca solo se ti serve. Migrazione legacy, software factory agentiche e ingegneria del software con AI, spiegati in parole semplici: che cosa fa ogni lavoro, perché è importante e dove leggerlo.",
+        "sub": "Capisci un paper in trenta secondi. <strong>Migrazione legacy, software factory agentiche e ingegneria del software con AI, spiegati in parole semplici</strong>: che cosa fa ogni lavoro, perché è importante e dove leggerlo. Clicca solo se ti serve.",
         "search": "Cerca titolo, tema, autore, parola chiave",
         "all_themes": "Tutti i temi", "all_types": "Tutti i tipi",
         "fav": "Solo preferiti", "why": "Perché è importante",
@@ -28,7 +28,7 @@ LABELS = {
     },
     "en": {
         "title": "The Agentic Observatory",
-        "sub": "Understand a paper in thirty seconds. Click only if it is useful to you. Legacy migration, agentic software factories and AI software engineering, explained in plain words: what each work does, why it matters, and where to read it.",
+        "sub": "Understand a paper in thirty seconds. <strong>Legacy migration, agentic software factories and AI software engineering, explained in plain words</strong>: what each work does, why it matters, and where to read it. Click only if it is useful to you.",
         "search": "Search title, theme, author, keyword",
         "all_themes": "All themes", "all_types": "All types",
         "fav": "Favourites only", "why": "Why it matters",
@@ -181,7 +181,7 @@ def page(works, lang):
     return f"""<!doctype html>
 <html lang="{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'], quote=True)}">
+<title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'].replace('<strong>','').replace('</strong>',''), quote=True)}">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg"><link rel="apple-touch-icon" href="../assets/logo-tao.svg"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
 <div class="parallax" aria-hidden="true"></div>

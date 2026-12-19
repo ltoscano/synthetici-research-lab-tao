@@ -22,7 +22,7 @@ LABELS = {
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
         "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. Tema, lingua e preferiti con il cuore restano solo nel localStorage del tuo browser e non vengono inviati a nessuno.",
-        "locale": "Lingua", "blog": "Blog di Lorenzo", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
+        "locale": "Lingua", "blog": "Blog dell’Autore", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
         "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
         "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},
     },
@@ -38,7 +38,7 @@ LABELS = {
         "contribute_title": "Propose a work with a pull request",
         "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
         "privacy": "Privacy and cookies: this site uses no cookies, no tracking, and collects and stores no personal data. Theme, language and heart favourites stay only in your browser localStorage and are sent to no one.",
-        "locale": "Language", "blog": "Lorenzo blog", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
+        "locale": "Language", "blog": "Author blog", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
         "themes": {"migrazione-legacy": "Legacy migration", "software-factory": "Software factory", "ingegneria-ai": "AI engineering"},
         "types": {"paper": "Paper", "ricerca": "Research", "caso-aziendale": "Company case", "post-tecnico": "Technical post", "studio-indipendente": "Independent study", "libro": "Book"},
     },
@@ -128,6 +128,7 @@ document.getElementById('q').addEventListener('input',()=>{clearTimeout(timer);t
 ['theme','type'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{page=1;apply();}));
 document.getElementById('fav').onclick=e=>{favOnly=!favOnly;page=1;e.currentTarget.classList.toggle('on',favOnly);apply();};
 document.getElementById('density').onclick=e=>{document.body.classList.toggle('compact');e.currentTarget.classList.toggle('on');};
+document.getElementById('year').textContent=new Date().getFullYear();
 fetch('../assets/data-'+document.documentElement.lang+'.json').then(r=>r.json()).then(data=>{works=data;apply();}).catch(()=>{document.getElementById('empty').style.display='block';});
 """
 
@@ -182,7 +183,7 @@ def page(works, lang):
 <title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'], quote=True)}">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg"><link rel="apple-touch-icon" href="../assets/logo-tao.svg"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p><p class="sitelinks"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p></div></div></div></header>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
@@ -193,7 +194,7 @@ def page(works, lang):
 <main class="wrap">
 <section class="grid" id="grid"></section><div class="empty" id="empty" style="display:none">—</div><nav class="pager" id="pager" data-prev="{L['prev']}" data-next="{L['next']}" data-page="{L['page']}" aria-label="{L['page']}"></nav>
 <section class="contribute"><h2>{L['contribute_title']}</h2><p>{L['contribute']}</p><p><a href="https://github.com/ltoscano/synthetici-research-lab-tao" target="_blank" rel="noopener">GitHub · synthetici-research-lab-tao</a> · <a href="https://github.com/ltoscano/synthetici-research-lab-tao/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a></p></section></main>
-<footer><div class="wrap"><div class="footgrid"><div>{L['foot']}<br>{L['privacy']}</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
+<footer><div class="wrap"><div class="footgrid"><div><p class="sitelinks" style="margin:0 0 14px"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p>{L['foot']}<br>{L['privacy']}<br>© <span id="year"></span> Lorenzo Toscano, Synthetici.com</div><nav class="footlang" aria-label="{L['locale']}"><span>{L['locale']}</span><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/" hreflang="it">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/" hreflang="en">EN</a></nav></div></div></footer>
 <script src="../assets/app.js"></script>
 </body></html>"""
 

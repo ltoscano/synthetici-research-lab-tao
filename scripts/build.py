@@ -75,7 +75,7 @@ body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap
 .source{font-weight:750;text-decoration:none}.source:hover{text-decoration:underline}
 .heart{width:44px;height:44px;border-radius:999px;padding:0;display:grid;place-items:center;color:var(--muted)}.heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.heart.loved{color:#d92d20;border-color:#d92d20}.heart.loved svg{fill:#d92d20;stroke:#d92d20}.icon{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.source .icon{width:14px;height:14px}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);line-height:1.6}.contribute{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 34px;box-shadow:var(--shadow)}.contribute h2{margin:0 0 10px;font-size:24px}.contribute p{margin:0 0 14px;line-height:1.6;color:var(--muted)}.contribute a{font-weight:750}.footgrid{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}.footlang{display:flex;gap:6px;align-items:center}.footlang a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface)}.footlang a.on{background:var(--accent);color:var(--on-accent)}
-.page-indicator{display:none;text-align:center;padding:22px 0 0}.page-indicator span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:750;letter-spacing:.02em;box-shadow:var(--shadow)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
+.page-indicator{display:none;text-align:center;padding:22px 0 0}.page-indicator span{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:750;letter-spacing:.02em;box-shadow:var(--shadow)}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:0 0 36px}.pager button{min-width:44px}.pager button.num{border-style:dotted;border-width:2px}.pager button.on{background:var(--accent);color:var(--on-accent)}.pager button:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){.wrap{padding:0 16px}header{padding-top:30px}.grid{grid-template-columns:1fr}.lang{margin-left:0}input{min-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
@@ -118,12 +118,18 @@ function apply(){
  document.querySelectorAll('.heart').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id;loved.has(id)?loved.delete(id):loved.add(id);localStorage.setItem('tao-loved',JSON.stringify([...loved]));apply();});
  const pager=document.getElementById('pager');pager.innerHTML='';
  const mk=(label,go,disabled,on)=>{const b=document.createElement('button');b.innerHTML=label;b.disabled=!!disabled;if(on)b.className='on';b.onclick=()=>{page=go;apply();window.scrollTo({top:0,behavior:'smooth'});};pager.appendChild(b);};
- mk('<svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> '+pager.dataset.prev,page-1,page===1);
+ const chevL='<svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+ const chevR='<svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+ const firstI='<svg class="icon" viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M20 5l-7 7 7 7"/></svg>';
+ const lastI='<svg class="icon" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
+ mk(firstI,1,page===1);pager.lastChild.title=pager.dataset.page+' 1';
+ mk(chevL,page-1,page===1);pager.lastChild.title=pager.dataset.prev;
  const lo=Math.max(1,Math.min(page-2,pages-4)),hi=Math.min(pages,lo+4);
- if(lo>1){mk('1',1);const s=document.createElement('span');s.textContent='...';pager.appendChild(s);}
- for(let i=lo;i<=hi;i++)mk(String(i),i,false,i===page);
- if(hi<pages){const s=document.createElement('span');s.textContent='...';pager.appendChild(s);mk(String(pages),pages);}
- mk(pager.dataset.next+' <svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',page+1,page===pages);
+ if(lo>1){mk('1',1);pager.lastChild.className='num';const s=document.createElement('span');s.textContent='...';pager.appendChild(s);}
+ for(let i=lo;i<=hi;i++){mk(String(i),i,false,i===page);pager.lastChild.classList.add('num');}
+ if(hi<pages){const s=document.createElement('span');s.textContent='...';pager.appendChild(s);mk(String(pages),pages);pager.lastChild.className='num';}
+ mk(chevR,page+1,page===pages);pager.lastChild.title=pager.dataset.next;
+ mk(lastI,pages,page===pages);pager.lastChild.title=pager.dataset.page+' '+pages;
 }
 let timer;
 document.getElementById('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{page=1;apply();},120);});
@@ -211,7 +217,7 @@ def page(works, lang):
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
 <select id="type" aria-label="{L['all_types']}"><option value="all">{L['all_types']}</option>{type_options}</select>
-<button id="fav"><svg class="icon" viewBox="0 0 24 24" style="color:#d92d20"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg> {L['fav']}</button><button id="density">{L['density']}</button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
+<button id="fav"><svg class="icon" viewBox="0 0 24 24" style="color:#d92d20"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg> {L['fav']}</button><button id="density" aria-label="{L['density']}" title="{L['density']}"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
 <nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap">

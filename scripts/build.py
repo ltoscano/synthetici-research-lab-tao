@@ -72,7 +72,7 @@ body.compact .card{grid-column:span 3}
 .badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 8px}.badge.new{background:#d92d20;color:#fff}
 .card h2{font-size:21px;line-height:1.28;letter-spacing:-.015em;margin:0}
 .authors{color:var(--muted);font-size:14px;line-height:1.45}
-.card p{margin:0;line-height:1.58}.sent{border-radius:6px;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s ease}@media(hover:hover) and (pointer:fine){.sent:hover{background:rgba(176,132,52,.15)}html[data-theme="dark"] .sent:hover{background:rgba(232,196,124,.14)}}@media(prefers-reduced-motion:reduce){.sent{transition:none}}
+.card p{margin:0;line-height:1.58}.sent{border-radius:6px;padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .35s ease}@media(hover:hover) and (pointer:fine){.sent:hover{background:rgba(176,132,52,.15)}.card>p .sent:hover,.card .evidence .sent:hover{background:rgba(176,132,52,.19)}html[data-theme="dark"] .sent:hover{background:rgba(232,196,124,.14)}html[data-theme="dark"] .card>p .sent:hover,html[data-theme="dark"] .card .evidence .sent:hover{background:rgba(232,196,124,.17)}}@media(prefers-reduced-motion:reduce){.sent{transition:none}}
 .why{background:var(--surface2);border-radius:16px;padding:14px}.why b{display:block;margin-bottom:4px}
 .evidence,.limits{font-size:13px;color:var(--muted);line-height:1.5}
 .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}

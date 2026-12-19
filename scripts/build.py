@@ -22,7 +22,7 @@ LABELS = {
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
         "privacy": "Privacy e cookie: questo sito non usa cookie, non fa tracciamento e non raccoglie né conserva dati personali. Tema, lingua e preferiti con il cuore restano solo nel localStorage del tuo browser e non vengono inviati a nessuno.",
-        "locale": "Lingua", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
+        "locale": "Lingua", "blog": "Blog di Lorenzo", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
         "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
         "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},
     },
@@ -38,7 +38,7 @@ LABELS = {
         "contribute_title": "Propose a work with a pull request",
         "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
         "privacy": "Privacy and cookies: this site uses no cookies, no tracking, and collects and stores no personal data. Theme, language and heart favourites stay only in your browser localStorage and are sent to no one.",
-        "locale": "Language", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
+        "locale": "Language", "blog": "Lorenzo blog", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
         "themes": {"migrazione-legacy": "Legacy migration", "software-factory": "Software factory", "ingegneria-ai": "AI engineering"},
         "types": {"paper": "Paper", "ricerca": "Research", "caso-aziendale": "Company case", "post-tecnico": "Technical post", "studio-indipendente": "Independent study", "libro": "Book"},
     },
@@ -51,7 +51,7 @@ html[data-theme="dark"]{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text
 a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px}
 header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
 h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px;max-width:900px}
-.sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:820px;margin:0}
+.sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:820px;margin:0}.sitelinks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.sitelinks a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface);font-weight:700;font-size:14px}.sitelinks a:hover{border-color:var(--accent)}
 .toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-block:1px solid var(--line);padding:14px 0}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input,select,button{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text)}
@@ -183,7 +183,7 @@ def page(works, lang):
 <title>{L['title']}</title><meta name="description" content="{html.escape(L['sub'], quote=True)}">
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg"><link rel="apple-touch-icon" href="../assets/logo-tao.svg"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css"></head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p><p class="sitelinks"><a href="https://synthetici.com" target="_blank" rel="noopener">Synthetici</a><a href="https://blog.synthetici.com" target="_blank" rel="noopener">{L['blog']}</a></p></div></div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>

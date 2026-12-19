@@ -23,7 +23,7 @@ LABELS = {
         "contribute_title": "Proponi un lavoro con una pull request",
         "contribute": "Hai un paper, una ricerca o un caso aziendale da aggiungere? Apri una pull request sul repository GitHub: copia il modello in content/works/_template.json, crea un file JSON per il lavoro con descrizione e perché è importante in italiano e inglese, link alla sorgente e data. I controlli automatici verificano campi, duplicati e link. Dopo la revisione e il merge, la scheda compare qui. Se preferisci, apri una issue con il modulo Proponi un lavoro.",
         "privacy": "Niente cookie, niente tracciamento, nessun dato personale raccolto o conservato. Tema, lingua e cuori restano solo nel tuo browser.",
-        "locale": "Lingua", "blog": "Blog dell’Autore", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
+        "locale": "Lingua", "blog": "Blog dell’Autore", "podcast": "Ascolta il podcast", "theme": "Tema", "prev": "Precedente", "next": "Successiva", "page": "Pagina",
         "themes": {"migrazione-legacy": "Migrazione legacy", "software-factory": "Software factory", "ingegneria-ai": "Ingegneria AI"},
         "types": {"paper": "Paper", "ricerca": "Ricerca", "caso-aziendale": "Caso aziendale", "post-tecnico": "Post tecnico", "studio-indipendente": "Studio indipendente", "libro": "Libro"},
     },
@@ -39,7 +39,7 @@ LABELS = {
         "contribute_title": "Propose a work with a pull request",
         "contribute": "Do you have a paper, research work or company case to add? Open a pull request on the GitHub repository: copy the template in content/works/_template.json, create one JSON file for the work with description and why it matters in Italian and English, source link and date. Automated checks verify fields, duplicates and links. After review and merge, the card appears here. If you prefer, open an issue with the Propose a work form.",
         "privacy": "No cookies, no tracking, no personal data collected or stored. Theme, language and hearts stay only in your browser.",
-        "locale": "Language", "blog": "Author blog", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
+        "locale": "Language", "blog": "Author blog", "podcast": "Listen to the podcast", "theme": "Theme", "prev": "Previous", "next": "Next", "page": "Page",
         "themes": {"migrazione-legacy": "Legacy migration", "software-factory": "Software factory", "ingegneria-ai": "AI engineering"},
         "types": {"paper": "Paper", "ricerca": "Research", "caso-aziendale": "Company case", "post-tecnico": "Technical post", "studio-indipendente": "Independent study", "libro": "Book"},
     },
@@ -50,7 +50,7 @@ CSS = """
 html[data-theme="dark"]{--bg:#141412;--surface:#1e1e1b;--surface2:#292822;--text:#f2f0e9;--muted:#b8b4a8;--line:#38362f;--legacy:#d9a05b;--factory:#7fc7a8;--eng:#a9a9d6;--accent:#f2f0e9;--on-accent:#171713;--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
 a{color:inherit}.wrap{max-width:1220px;margin:auto;padding:0 22px;position:relative;z-index:1}.parallax{position:fixed;inset:-18% -10% auto auto;width:min(72vw,820px);aspect-ratio:1;background:url(logo-tao.svg?v=__RELEASE__) center/contain no-repeat;opacity:.02;pointer-events:none;z-index:0;will-change:transform}html[data-theme="dark"] .parallax{opacity:.03;filter:invert(1)}@media(prefers-reduced-motion:reduce){.parallax{transform:none!important}}
-header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
+header{padding:44px 0 18px}.brand{display:flex;gap:22px;align-items:center}.podcast-pill{margin-left:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:9px;padding:11px 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:750;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;transition:transform .18s ease,border-color .18s ease}.podcast-pill:hover{transform:translateY(-2px);border-color:var(--accent)}.podcast-pill svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.podcast-pill .waves{stroke:#d92d20}@media(max-width:760px){.brand{flex-wrap:wrap}.podcast-pill{order:-1;margin-left:auto}}.logo{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:0 0 auto}@media(max-width:640px){.brand{align-items:flex-start}.logo{width:76px;height:76px}}.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted);font-weight:700}
 h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px;max-width:900px}
 .sub{font-size:19px;line-height:1.55;color:var(--muted);max-width:820px;margin:0}.sitelinks{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.sitelinks a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface);font-weight:700;font-size:14px}.sitelinks a:hover{border-color:var(--accent)}
 .toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-block:1px solid var(--line);padding:14px 0}
@@ -294,7 +294,7 @@ def page(works, lang, release):
 <link rel="icon" type="image/svg+xml" href="../assets/logo-tao.svg?v={release}"><link rel="apple-touch-icon" href="../assets/logo-tao.svg?v={release}"><script>document.documentElement.dataset.theme=localStorage.getItem('tao-theme')||'light';</script><link rel="stylesheet" href="../assets/style.css?v={release}"></head>
 <body>
 <div class="parallax" aria-hidden="true"></div>
-<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg?v={release}" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div></div></div></header>
+<header><div class="wrap"><div class="brand"><img class="logo" src="../assets/logo-tao.svg?v={release}" alt="TAO logo, enso brush circle"><div><div class="kicker">Synthetici · TAO</div><h1>{L['title']}</h1><p class="sub">{L['sub']}</p></div><a class="podcast-pill" href="https://podcast.synthetici.com" target="_blank" rel="noopener" aria-label="{L['podcast']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2.5a8 8 0 0 1 16 0V15"/><rect x="2.8" y="14" width="4.2" height="6.5" rx="2"/><rect x="17" y="14" width="4.2" height="6.5" rx="2"/><path class="waves" d="M10 10.5v4M12.5 9v7M15 10.5v4"/></svg>{L['podcast']}</a></div></div></header>
 <div class="toolbar"><div class="wrap controls">
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
@@ -373,6 +373,7 @@ def main():
             "- English: https://tao.synthetici.com/en/",
             "- Synthetici: https://synthetici.com",
             "- Author blog: https://blog.synthetici.com",
+            "- Podcast: https://podcast.synthetici.com",
             "- Repository: https://github.com/ltoscano/synthetici-research-lab-tao",
             "", "## Works", ""]
     for w in works:

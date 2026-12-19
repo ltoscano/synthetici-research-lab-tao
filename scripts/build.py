@@ -16,7 +16,7 @@ LABELS = {
         "sub": "Capisci un paper in trenta secondi. <strong>Migrazione legacy, software factory agentiche e ingegneria del software con AI, spiegati in parole semplici</strong>: che cosa fa ogni lavoro, perché è importante e dove leggerlo. Clicca solo se ti serve.",
         "search": "Cerca titolo, tema, autore, parola chiave",
         "all_themes": "Tutti i temi", "all_types": "Tutti i tipi",
-        "fav": "Solo preferiti", "fav_hint": "Seleziona prima i tuoi preferiti", "density_hint": "Visione mosaico disponibile su tablet o monitor", "why": "Perché è importante",
+        "fav": "Solo preferenze locali", "fav_card": "Salva preferenza locale", "fav_hint": "Seleziona prima i tuoi preferiti", "density_hint": "Visione mosaico disponibile su tablet o monitor", "why": "Perché è importante",
         "source": "Sorgente", "copy": "Copia link sorgente", "copied": "Link copiato", "featured": "In evidenza", "new": "Nuovo",
         "density": "Densità", "propose": "Proponi un lavoro",
         "foot": "Descrizioni originali dell’osservatorio. Ogni scheda rimanda alla sorgente.", "updated": "Aggiornamento",
@@ -32,7 +32,7 @@ LABELS = {
         "sub": "Understand a paper in thirty seconds. <strong>Legacy migration, agentic software factories and AI software engineering, explained in plain words</strong>: what each work does, why it matters, and where to read it. Click only if it is useful to you.",
         "search": "Search title, theme, author, keyword",
         "all_themes": "All themes", "all_types": "All types",
-        "fav": "Favourites only", "fav_hint": "Select your favourites first", "density_hint": "Mosaic view available on tablet or monitor", "why": "Why it matters",
+        "fav": "Local preferences only", "fav_card": "Save local preference", "fav_hint": "Select your favourites first", "density_hint": "Mosaic view available on tablet or monitor", "why": "Why it matters",
         "source": "Source", "copy": "Copy source link", "copied": "Link copied", "featured": "Featured", "new": "New",
         "density": "Density", "propose": "Propose a work",
         "foot": "Original observatory descriptions. Every card links to its source.", "updated": "Updated",
@@ -124,7 +124,7 @@ function cardHtml(w){
  const tags=w.theme_labels.map((label,i)=>'<span class="tag theme-'+esc(w.themes[i])+'">'+esc(label)+'</span>').join('');
  const featured=(w.is_new?'<span class="badge new">'+esc(w.new_label)+'</span>':'')+(w.featured?'<span class="badge">'+esc(w.featured_label)+'</span>':'');
  const limits=w.limits?'<div class="limits">'+sentences(w.limits)+'</div>':'';
- return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+sentences(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+sentences(w.why)+'</div><div class="evidence">'+sentences(w.evidence)+'</div>'+limits+'<div class="row"><span class="sourcewrap"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="copy" data-url="'+esc(w.source_url)+'" data-copy="'+esc(w.copy_label)+'" data-copied="'+esc(w.copied_label)+'" title="'+esc(w.copy_label)+'" aria-label="'+esc(w.copy_label)+'"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button></span><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" aria-label="Preferito"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
+ return '<article class="card"><div class="meta">'+tags+'<span class="tag">'+esc(w.type_label)+'</span><span class="tag">'+esc(w.published)+'</span>'+featured+'</div><h2>'+esc(w.title)+'</h2><div class="authors">'+esc(w.authors)+'</div><p>'+sentences(w.description)+'</p><div class="why"><b>'+esc(w.why_label)+'</b>'+sentences(w.why)+'</div><div class="evidence">'+sentences(w.evidence)+'</div>'+limits+'<div class="row"><span class="sourcewrap"><a class="source" href="'+esc(w.source_url)+'" target="_blank" rel="noopener">'+esc(w.source_label)+' <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="copy" data-url="'+esc(w.source_url)+'" data-copy="'+esc(w.copy_label)+'" data-copied="'+esc(w.copied_label)+'" title="'+esc(w.copy_label)+'" aria-label="'+esc(w.copy_label)+'"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button></span><button class="heart'+(loved.has(w.id)?' loved':'')+'" data-id="'+esc(w.id)+'" title="'+esc(w.heart_label)+'" aria-label="'+esc(w.heart_label)+'"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg></button></div></article>';
 }
 function fillLastRow(grid){
  // Matrice sempre piena: le schede dell'ultima riga si allargano e
@@ -247,7 +247,7 @@ def card(work, lang):
   <div class="evidence">{html.escape(work.get(f'evidence_{lang}',''))}</div>
   {limits_html}
   <div class="row"><a class="source" href="{html.escape(work['source_url'], quote=True)}" target="_blank" rel="noopener">{L['source']} ↗</a>
-  <button class="heart" data-id="{html.escape(work['id'])}" aria-label="Preferito">♥</button></div>
+  <button class="heart" data-id="{html.escape(work['id'])}" title="{L['fav_card']}" aria-label="{L['fav_card']}">♥</button></div>
 </article>"""
 
 
@@ -333,7 +333,7 @@ def main():
             "themes": w["themes"], "theme_labels": [L["themes"].get(x, x) for x in w["themes"]],
             "published": w["published"], "source_url": w["source_url"],
             "description": w[f"description_{lang}"], "why": w[f"why_{lang}"],
-            "why_label": L["why"], "source_label": L["source"], "copy_label": L["copy"], "copied_label": L["copied"],
+            "why_label": L["why"], "source_label": L["source"], "copy_label": L["copy"], "copied_label": L["copied"], "heart_label": L["fav_card"],
             "evidence": w.get(f"evidence_{lang}", ""), "limits": w.get(f"limits_{lang}", ""),
             "featured": w.get("featured_score", 0) >= 80, "featured_label": L["featured"],
             "is_new": w.get("is_new", False), "new_label": L["new"], "added": w.get("added", ""),

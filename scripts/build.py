@@ -188,7 +188,7 @@ def page(works, lang):
 <input id="q" type="search" placeholder="{L['search']}" aria-label="{L['search']}">
 <select id="theme" aria-label="{L['all_themes']}"><option value="all">{L['all_themes']}</option>{theme_options}</select>
 <select id="type" aria-label="{L['all_types']}"><option value="all">{L['all_types']}</option>{type_options}</select>
-<button id="fav">{L['fav']}</button><button id="density">{L['density']}</button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
+<button id="fav"><svg class="icon" viewBox="0 0 24 24" style="color:#d92d20"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg> {L['fav']}</button><button id="density">{L['density']}</button><button id="theme-toggle" aria-label="{L['theme']}">Dark</button>
 <nav class="lang"><a data-lang-link="it" class="{'on' if lang=='it' else ''}" href="../it/">IT</a><a data-lang-link="en" class="{'on' if lang=='en' else ''}" href="../en/">EN</a></nav>
 </div></div>
 <main class="wrap"><p class="sub" style="padding-top:18px"><span id="count"></span></p>

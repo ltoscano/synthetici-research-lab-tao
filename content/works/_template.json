@@ -3,7 +3,9 @@
   "title": "Titolo originale del lavoro",
   "authors": "Autori, organizzazione, anno",
   "type": "paper",
-  "themes": ["migrazione-legacy"],
+  "themes": [
+    "migrazione-legacy"
+  ],
   "tags": [],
   "published": "2026-01-15",
   "source_url": "https://example.org/lavoro",

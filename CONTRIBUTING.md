@@ -7,7 +7,7 @@ Puoi proporre un lavoro in due modi.
 1. Issue con il modulo «Proponi un lavoro»: titolo, link alla sorgente, tema e perché è importante in due righe.
 2. Pull request con un nuovo file in `content/works/`, partendo da `content/works/_template.json`.
 
-Regole di accettazione: lavoro reale e recente, sorgente verificabile, pertinenza a migrazione legacy, software factory agentiche o ingegneria del software con AI, descrizione originale senza copiare abstract o articoli, numeri con denominatore e condizioni, conflitti di interesse dichiarati se sei autore o venditore. Descrizione e «Perché è importante» servono in italiano e in inglese. Nei testi italiani niente em dash.
+Regole di accettazione: lavoro reale e recente, sorgente verificabile, pertinenza a migrazione legacy, software factory agentiche o ingegneria del software con AI, descrizione originale senza copiare abstract o articoli, numeri con denominatore e condizioni, conflitti di interesse dichiarati se sei autore o venditore. Descrizione e «Perché è importante» servono in italiano e in inglese. Nei testi italiani niente em dash. I termini tecnici consolidati restano come sono, senza traduzioni banalizzanti: gate resta gate, PR resta PR, merge resta merge. «Controllo automatico» si usa solo dove descrive davvero un controllo, non come traduzione di gate.
 
 I controlli automatici verificano schema, date, duplicati, link e lingue. La revisione verifica la sorgente e il livello di prova.
 

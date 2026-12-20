@@ -19,6 +19,6 @@
   "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
   "type": "paper",
   "updated": "2026-12-19",
-  "why_en": "Recover the rules with evidence first, then generate: legacy modernization starts from specifications, not copied code.",
-  "why_it": "Prima recupera le regole con le prove, poi genera: il legacy si modernizza dalle specifiche, non dal codice copiato."
+  "why_en": "Recover the rules with evidence first, then generate from specifications.",
+  "why_it": "Prima recupera le regole con le prove, poi genera dalle specifiche."
 }

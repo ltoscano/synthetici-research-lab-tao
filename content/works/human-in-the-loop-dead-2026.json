@@ -19,6 +19,6 @@
   "title": "Human-in-the-Loop Is Dead: A Vision for the Human Role in Software Development",
   "type": "paper",
   "updated": "2026-12-19",
-  "why_en": "If nobody reads the code any more, human control moves to what gets built and to the factory that builds it: a proposal, not a result.",
-  "why_it": "Se nessuno legge più il codice, il controllo umano si sposta su che cosa si costruisce e sulla fabbrica di software che lo costruisce: è una proposta, non un risultato."
+  "why_en": "If nobody reads the code any more, human control moves to product and software factory. It remains a proposal to test.",
+  "why_it": "Se nessuno legge più il codice, il controllo umano si sposta su prodotto e fabbrica di software. Resta una proposta da provare."
 }

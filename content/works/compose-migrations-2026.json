@@ -19,6 +19,6 @@
   "title": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
   "type": "paper",
   "updated": "2026-12-19",
-  "why_en": "One contract, one agent per repository, review by groups: coordinate the migration in one place, not team by team.",
-  "why_it": "Un contratto unico, un agente per repository, revisione per gruppi: la migrazione si coordina in un solo posto, non team per team."
+  "why_en": "A shared contract coordinates the migration, with review by groups of changes.",
+  "why_it": "Un contratto condiviso coordina la migrazione, con revisione per gruppi di modifiche."
 }

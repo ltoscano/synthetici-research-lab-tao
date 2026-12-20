@@ -12,12 +12,12 @@
   "description_en": "The study observes forty-three weeks of automatically recorded usage data, telemetry, from 16,223 Microsoft Cloud+AI engineers. It compares weeks of different use by the same engineer, at equivalent measured active coding and browser time. In the highest-use weeks, completed PRs are estimated to be 40.5% higher than in zero-use weeks. It remains an observational study inside Microsoft and the PR count does not measure quality, later corrections or value.",
   "why_it": "Più Copilot, più PR completate; il valore resta da misurare.",
   "why_en": "More Copilot, more completed PRs; value still needs measuring.",
-  "evidence_it": "Studio osservazionale entro lo stesso ingegnere, con sette controlli di robustezza e falsificazione. L’effetto è stimato sotto un’assunzione esplicita di indipendenza condizionale.",
-  "evidence_en": "Observational within-engineer study, with seven robustness and falsification checks. The effect is estimated under an explicit conditional independence assumption.",
-  "limits_it": "Nessuna randomizzazione e possibile confondimento non osservato dentro la settimana. Le pull request completate non misurano qualità, rilavorazioni, soddisfazione o valore.",
-  "limits_en": "No randomization and possible unobserved within-week confounding. Completed pull requests do not measure quality, rework, satisfaction or value.",
+  "evidence_it": "Gli autori confrontano, per ciascun ingegnere, le settimane in cui ha usato molto Copilot con quelle in cui lo ha usato poco o per niente. Hanno fatto sette controlli aggiuntivi per verificare che il risultato reggesse e che non comparisse dove non doveva comparire. La stima vale se, a parità delle condizioni misurate, fra quelle settimane non restano differenze nascoste.",
+  "evidence_en": "The authors compare, for each engineer, weeks of heavy Copilot use with weeks of little or no use. They ran seven extra checks to see whether the result held up and whether it appeared where it should not. The estimate holds if, once measured conditions are equal, no hidden differences remain between those weeks.",
+  "limits_it": "Nessuno ha assegnato Copilot a caso: ogni ingegnere lo ha usato quanto voleva. Una settimana più produttiva potrebbe quindi dipendere anche da fattori non registrati, per esempio compiti più semplici o scadenze diverse. Contare le PR completate dice quanto lavoro è stato chiuso. Non dice se era buono, perché non misura qualità, correzioni successive, soddisfazione o valore.",
+  "limits_en": "Nobody was assigned Copilot at random: each engineer used it as much as they chose. A more productive week could therefore also reflect unrecorded factors, such as simpler tasks or different deadlines. Counting completed PRs shows how much work was closed. It does not show whether the work was good, because it does not measure quality, later corrections, satisfaction or value.",
   "featured_score": 78,
   "tags": [],
   "added": "2026-12-19T07:00:00+01:00",
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }

@@ -8,10 +8,10 @@
   ],
   "published": "2026-10-01",
   "source_url": "https://arxiv.org/abs/2610.27272",
-  "description_it": "Il paper costruisce casi di prova ripetibili, chiamati testimoni, per la migrazione da COBOL a Java, registrando valori iniziali e sequenza delle risposte simulate dei servizi esterni così da rieseguire la stessa esecuzione sul Java tradotto. Su un programma di 33.429 righe, 849 casi coprono 2.973 branch su 3.806, cioè il 78,1%, e 989 paragrafi su 1.033, cioè il 95,7%. Il confronto fra comportamento atteso e ottenuto diventa così una prova rieseguibile. Il gate intercetta però solo il 47,6% dei difetti inseriti apposta e non rileva gli errori di arrotondamento.",
-  "description_en": "The paper builds repeatable test cases, called witnesses, for COBOL-to-Java migration, recording initial values and the sequence of simulated external service responses so the same execution can be replayed on the translated Java. On a 33,429-line program, 849 cases cover 2,973 of 3,806 branches, or 78.1%, and 989 of 1,033 paragraphs, or 95.7%. Comparing expected and observed behaviour thus becomes rerunnable evidence, not a model opinion. The automated check, however, catches only 47.6% of deliberately inserted defects and does not detect rounding errors.",
-  "why_it": "Un testimone che si può rieseguire vale più di un modello che dice che va bene.",
-  "why_en": "A witness you can replay is worth more than a model saying it looks fine.",
+  "description_it": "Il paper costruisce witness per la migrazione da COBOL a Java. Un witness è un caso di prova registrato: valori iniziali, sequenza delle risposte simulate dei servizi esterni e comportamento atteso, così la stessa esecuzione si può rieseguire sul Java tradotto e confrontare il risultato. Su un programma di 33.429 righe, 849 witness coprono 2.973 branch su 3.806, cioè il 78,1%, e 989 paragrafi su 1.033, cioè il 95,7%. Il confronto fra comportamento atteso e ottenuto diventa così una prova rieseguibile. Il gate intercetta però solo il 47,6% dei difetti inseriti apposta e non rileva gli errori di arrotondamento.",
+  "description_en": "The paper builds witnesses for COBOL-to-Java migration. A witness is a recorded test case: initial values, the sequence of simulated external service responses and the expected behaviour, so the same execution can be rerun on the translated Java and the result compared. On a 33,429-line program, 849 witnesses cover 2,973 of 3,806 branches, or 78.1%, and 989 of 1,033 paragraphs, or 95.7%. Comparing expected and observed behaviour thus becomes rerunnable evidence, not a model opinion. The gate, however, catches only 47.6% of deliberately inserted defects and does not detect rounding errors.",
+  "why_it": "Un witness, caso di prova registrato e rieseguibile, vale più di un modello che dice che va bene.",
+  "why_en": "A witness, a recorded test case you can rerun, is worth more than a model saying it looks fine.",
   "evidence_it": "Programma di 33.429 righe, 849 casi, 2.973/3.806 branch (78,1%), 989/1.033 paragrafi (95,7%).",
   "evidence_en": "33,429-line program, 849 cases, 2,973/3,806 branches (78.1%), 989/1,033 paragraphs (95.7%).",
   "limits_it": "Un solo programma. Il gate intercetta il 47,6% dei difetti inseriti apposta e non rileva gli errori di arrotondamento.",
@@ -19,5 +19,5 @@
   "featured_score": 84,
   "tags": [],
   "added": "2026-12-19T07:00:00+01:00",
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }

@@ -5,6 +5,7 @@ import shutil
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKS_DIR = ROOT / "content" / "works"
@@ -254,10 +255,12 @@ def card(work, lang):
 
 def page(works, lang, release):
     L = LABELS[lang]
-    # Ultimo aggiornamento dei contenuti: data del lotto aggiunto piu
-    # di recente, lo stesso campo added che ordina le schede e marca
-    # il badge Nuovo. Si aggiorna da solo a ogni nuovo lotto.
-    latest = max(str(w.get("added", ""))[:10] for w in works)
+    # Data di aggiornamento nel footer: ogni modifica pubblicata la
+    # aggiorna, anche una correzione a schede esistenti senza nuovi
+    # lotti. La build usa la data di pubblicazione (Europe/Rome),
+    # mai anteriore all'ultimo lotto aggiunto.
+    today = datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()
+    latest = max([today] + [str(w.get("added", ""))[:10] for w in works])
     year, month, day = (int(x) for x in latest.split("-"))
     months = {
         "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",

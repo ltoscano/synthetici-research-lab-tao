@@ -20,8 +20,8 @@
     "title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls",
     "type": "paper",
     "updated": "2026-12-22",
-    "why_en": "A no in the log does not prove that nothing happened.",
-    "why_it": "Un no nel registro non prova che non sia successo nulla.",
+    "why_en": "A hook can say no to the agent after it has already written a file: you need to check what it did, not only what it answered.",
+    "why_it": "Un hook può dire no all’agente dopo aver già scritto un file: bisogna controllare che cosa ha fatto, non solo che cosa ha risposto.",
     "is_new": true
   },
   {

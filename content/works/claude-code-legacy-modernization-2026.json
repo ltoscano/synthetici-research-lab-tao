@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-22T08:24:50+01:00",
+  "authors": "Thomas De Vos, Packt, 2026",
+  "description_en": "The book teaches how to modernize a legacy system one part at a time. Claude Code is used first to analyse the system in read-only mode, then to make small, controlled changes. The 26 chapters start by recovering business rules from code, data, batch jobs and messages, and record the baseline, meaning behaviour before any change. They then build the tests: characterization tests describe what the system does today, the golden master is a set of expected results reviewed by people, consumer contracts set out what other systems expect, and invariants are rules that must always hold. Expected values are not decided by whoever writes the new code. The next step is to create a seam, meaning a point where the old or new path can be selected, move work one piece at a time with the strangler pattern, and compare results, state and side effects, including by running both paths in parallel. Until cutover, the old path’s results are the ones that count. Cutover requires acceptance criteria to be met, a tested rollback and authorization from a named person. The work ends once the old path is verified as decommissioned.",
+  "description_it": "Il libro insegna a modernizzare un sistema legacy una parte alla volta. Claude Code serve prima ad analizzare il sistema in sola lettura, poi a fare modifiche circoscritte e controllate. I 26 capitoli partono dal recupero delle regole di business da codice, dati, processi batch e messaggi, e registrano la baseline, cioè il comportamento prima delle modifiche. Poi costruiscono i test: quelli di caratterizzazione descrivono che cosa fa oggi il sistema, il golden master è un insieme di risultati attesi rivisto da persone, i contratti dei consumatori fissano che cosa si aspettano gli altri sistemi e gli invarianti sono regole che devono valere sempre. I valori attesi non li decide chi scrive il nuovo codice. Il passo successivo è creare un seam, cioè un punto in cui scegliere fra vecchio e nuovo percorso, spostare il lavoro un pezzo alla volta con il modello strangler e confrontare risultati, stato ed effetti collaterali, anche facendo girare i due percorsi in parallelo. Fino al passaggio fanno fede i risultati del vecchio percorso. Per passare al nuovo servono criteri di accettazione soddisfatti, un rollback già provato e l’autorizzazione di una persona indicata per nome. Il lavoro finisce quando si è verificato che il vecchio percorso è stato dismesso.",
+  "evidence_en": "A practical book in 26 chapters. The Northstar case is invented: the runnable lab is a small Python flow based on CSV files, while the enterprise Java and COBOL examples are illustrative and were not run. The book reports no measured results on a real system.",
+  "evidence_it": "Libro pratico in 26 capitoli. Il caso Northstar è inventato: il laboratorio eseguibile è un piccolo flusso Python basato su CSV, mentre gli esempi aziendali Java e COBOL sono illustrativi e non eseguiti. Il libro non dichiara risultati misurati su un sistema reale.",
+  "featured_score": 79,
+  "id": "claude-code-legacy-modernization-2026",
+  "limits_en": "Tools and examples are tied to Claude Code. The lab does not include a Java monolith, a COBOL runtime, a database migration engine, a production router or a persistent accounting ledger. The path must therefore be adapted and tested on your own system.",
+  "limits_it": "Strumenti ed esempi sono legati a Claude Code. Il laboratorio non include un monolite Java, un ambiente per eseguire COBOL, un motore di migrazione del database, un router di produzione o un registro contabile persistente. Il percorso va quindi adattato e provato sul proprio sistema.",
+  "published": "2026-11-25",
+  "source_url": "https://thomasdevos.com/claude-code-modernization/",
+  "tags": [],
+  "themes": [
+    "migrazione-legacy",
+    "software-factory"
+  ],
+  "title": "Claude Code for Legacy Modernization: Recover Hidden Business Rules, Build Verification Harnesses, and Modernize Legacy Systems",
+  "type": "libro",
+  "updated": "2026-12-22",
+  "why_en": "Before rewriting a system you need to know what it really does, even where nobody has documented it.",
+  "why_it": "Prima di riscrivere un sistema bisogna sapere che cosa fa davvero, anche dove nessuno l’ha documentato."
+}

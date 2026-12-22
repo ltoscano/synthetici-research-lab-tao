@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-22T08:24:50+01:00",
+  "authors": "Jay Desai, Fanyou Wu, Srinivasan H. Sengamedu, Amazon, arXiv 2026",
+  "description_en": "Coding agents often solve the task and add tests, documentation, refactoring and error handling that nobody asked for. The authors compare the agent’s patch with the human reference fix on SWE-bench Verified, a benchmark of 500 tasks, using 6,790 agent and task pairs from 14 public agents. Depending on the agent, the median patch runs from 0.67 to 8.20 times the size of the human fix, and patches between 1 and 1.5 times that size resolve 59.6% of tasks against 34.8% for patches above 10 times. Adding a short instruction to the system prompt, telling the agent to make the minimal change, cuts patch size, measured against the human fix, by 40% on average across the 14 models tested on all 500 tasks, with a drop in 13 of 14. Much of the cut is unrequested tests: leaving out test files, the reduction is 14%. Input tokens fall in 13 of 14 models, by up to 42%. The overall share of resolved tasks does not change significantly and per model the effect goes both ways.",
+  "description_it": "Gli agenti di coding spesso risolvono il compito e aggiungono test, documentazione, refactoring e gestione degli errori che nessuno ha chiesto. Gli autori confrontano la patch dell’agente con la correzione umana di riferimento su SWE-bench Verified, un benchmark di 500 compiti, usando 6.790 coppie agente e compito di 14 agenti pubblici. A seconda dell’agente, la patch mediana va da 0,67 a 8,20 volte la dimensione della correzione umana, e le patch fra 1 e 1,5 volte quella dimensione risolvono il 59,6% dei compiti contro il 34,8% delle patch oltre 10 volte. Aggiungere al prompt di sistema una breve istruzione a fare la modifica minima riduce la dimensione della patch, misurata rispetto alla correzione umana, in media del 40% sui 14 modelli provati su tutti i 500 compiti, con un calo in 13 su 14. Gran parte del taglio riguarda test non richiesti: senza contare i file di test, la riduzione è del 14%. I token in ingresso calano in 13 modelli su 14, fino al 42%. La quota complessiva di compiti risolti non cambia in modo significativo e per singolo modello l’effetto va in entrambe le direzioni.",
+  "evidence_en": "6,790 agent and task pairs from 14 public agents on SWE-bench Verified. A controlled test of the minimality instruction on 14 models from seven providers and 500 tasks, with consistent results on SWE-bench Multilingual and Pro as well. The work was accepted at an AAAI 2027 workshop on agentic software engineering.",
+  "evidence_it": "6.790 coppie agente e compito di 14 agenti pubblici su SWE-bench Verified. Prova controllata dell’istruzione di minimalità su 14 modelli di sette fornitori e 500 compiti, con risultati coerenti anche su SWE-bench Multilingual e Pro. Il lavoro è stato accettato a un workshop AAAI 2027 sull’ingegneria del software agentica.",
+  "featured_score": 84,
+  "id": "dont-over-engineer-2026",
+  "limits_en": "The human fix is one accepted solution, not the only correct one, so the measure says how far the patch sits from that fix and not whether the code is well designed. The main test setup is simple, with six tools and a 20-call limit, far from production environments. The agents in the first measurement are 2024 systems and each combination was run once. The tasks are bug fixes with a reference solution, so the instruction should be tested on your own model before using it everywhere. The link between patch size and resolved tasks is an association: it does not prove that extra code causes failure.",
+  "limits_it": "La correzione umana è una soluzione accettata, non l’unica corretta, quindi la misura dice quanto la patch si allontana da quella correzione e non se il codice è ben progettato. L’agente usato nella prova principale è semplice, con sei strumenti e un limite di 20 chiamate, lontano dagli ambienti di produzione. Gli agenti della prima misura sono sistemi del 2024 e ogni combinazione è stata eseguita una sola volta. I compiti sono correzioni di bug con una soluzione di riferimento, quindi l’istruzione va provata sul proprio modello prima di usarla ovunque. Il legame fra dimensione della patch e compiti risolti è un’associazione: non prova che il codice in più causi l’errore.",
+  "published": "2026-12-02",
+  "source_url": "https://arxiv.org/abs/2612.04613",
+  "tags": [],
+  "themes": [
+    "ingegneria-ai",
+    "software-factory"
+  ],
+  "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+  "type": "paper",
+  "updated": "2026-12-22",
+  "why_en": "Every extra line has to be read, understood and maintained by someone.",
+  "why_it": "Ogni riga in più va letta, capita e mantenuta da qualcuno."
+}

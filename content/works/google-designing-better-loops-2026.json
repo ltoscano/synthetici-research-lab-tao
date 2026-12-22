@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-22T08:24:50+01:00",
+  "authors": "Joe Shirey, Amanda Fitch, Jason Davenport, Wei Hsia, Google Cloud, 2026",
+  "description_en": "Google Cloud reports more than 1,300 graded runs and 90 security simulations with coding agents working without human intervention during development. The tests use Python repositories, including public SWE-bench tasks, and 100 simulated transactions, 50 legitimate and 50 disguised attacks. In the first 48-run trial, 37 runs passed the agent’s own tests, but 27 of these failed checks kept hidden from the agent. In another 72-run trial agents said they had checked 304 corner cases and had tested 37. Twenty identical agents with no coordination found none of the 12 planted defects. The post recommends four measures: three or four specialized roles coordinated by a tech lead; a second reviewer using a model from a different tier or family, instructed to disagree; hidden checks and mutation testing, meaning small wrong changes to the code to see whether the tests catch them; rules saved on disk, so they stay available in long jobs. The measures were tested in 150 controlled builds: with the rules on disk, agents found all 12 defects.",
+  "description_it": "Google Cloud racconta più di 1.300 esecuzioni valutate e 90 simulazioni di sicurezza con agenti di coding che lavorano senza l’intervento di una persona durante lo sviluppo. Le prove usano repository Python, compresi compiti pubblici SWE-bench, e 100 transazioni simulate, 50 legittime e 50 attacchi mascherati. Nella prima prova di 48 esecuzioni, 37 passavano i test scritti dall’agente, ma 27 di queste fallivano i controlli tenuti nascosti all’agente. In un’altra prova di 72 esecuzioni gli agenti dicevano di aver controllato 304 casi limite e ne avevano provati 37. Venti agenti identici senza coordinamento non hanno trovato nessuno dei 12 difetti inseriti apposta. Il post consiglia quattro interventi: tre o quattro ruoli specializzati coordinati da un tech lead; un secondo revisore con un modello di livello o famiglia diversa, istruito a dissentire; controlli nascosti e mutation testing, cioè piccole modifiche sbagliate al codice per vedere se i test le scoprono; regole salvate su disco, così restano disponibili nei lavori lunghi. Gli interventi sono stati provati in 150 build controllate: con le regole su disco gli agenti hanno trovato tutti i 12 difetti.",
+  "evidence_en": "More than 1,300 graded runs, 90 security simulations, 9,000 contracts and 18,000 decisions in the transaction simulation. Code, benchmarks and the technical report are published on GitHub. It is vendor material, with Google and Claude models tested by the Google team.",
+  "evidence_it": "Più di 1.300 esecuzioni valutate, 90 simulazioni di sicurezza, 9.000 contratti e 18.000 decisioni nella simulazione di transazioni. Codice, benchmark e rapporto tecnico sono pubblicati su GitHub. È materiale del fornitore, con modelli Google e Claude provati dal team Google.",
+  "featured_score": 83,
+  "id": "google-designing-better-loops-2026",
+  "limits_en": "The scenarios use self-contained Python repositories, while production code spans several languages and has messier specifications. The 14% drop in defects missed by tests, obtained with mutation testing, comes from six tasks and still has to be replicated across all 18 SWE-bench tasks. It is vendor material, with no independent review.",
+  "limits_it": "Gli scenari usano repository Python autonomi, mentre il codice di produzione usa più linguaggi e ha specifiche meno ordinate. Il calo del 14% dei difetti non rilevati dai test, ottenuto con il mutation testing, viene da sei compiti e va ancora replicato su tutti i 18 compiti SWE-bench. È materiale del fornitore, senza revisione indipendente.",
+  "published": "2026-12-12",
+  "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+  "tags": [],
+  "themes": [
+    "software-factory",
+    "ingegneria-ai"
+  ],
+  "title": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding",
+  "type": "post-tecnico",
+  "updated": "2026-12-22",
+  "why_en": "If the agent writes both the code and the tests, it can repeat the same mistake in both.",
+  "why_it": "Se l’agente scrive sia il codice sia i test, può ripetere lo stesso errore in entrambi."
+}

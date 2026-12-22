@@ -1,5 +1,130 @@
 [
   {
+    "added": "2026-12-22T08:24:50+01:00",
+    "authors": "Xinhua Xiao, arXiv 2026",
+    "description_en": "A security hook is a small program that a coding agent runs before using a tool, to decide whether the action may start. The paper shows that this program can answer no while writing a file on the developer’s computer, because it runs with the developer’s permissions. The author examined 2,639 public hook scripts across seven ecosystems and found 422 scripts, 16.0%, with patterns that let the action through when something goes wrong, plus 10 source-verified cases in nine repositories where hostile text can get itself executed inside the hook. As a remedy he proposes watching the hook’s real effects, beyond its answer, and running it inside SafeHook v2, a Linux wrapper that limits files and system calls and turns errors and malformed answers into a no. In live tests with Claude Code, Qwen Code and Codex CLI, 40 sessions per group, the hook ran in 31 sessions without the wrapper and its test write always succeeded. With SafeHook v2 it ran in 32 sessions and the kernel always refused the write. In 9 of the 31 sessions, all with Qwen Code, the hook had answered yes.",
+    "description_it": "Un hook di sicurezza è un piccolo programma che l’agente di coding esegue prima di usare uno strumento, per decidere se l’azione può partire. Il paper mostra che questo programma può rispondere no e intanto scrivere un file sul computer dello sviluppatore, perché gira con i suoi permessi. L’autore ha esaminato 2.639 script di hook pubblici in sette ecosistemi e ha trovato 422 script, il 16,0%, con schemi che lasciano passare l’azione quando qualcosa va storto, oltre a 10 casi verificati nel codice in nove repository in cui un testo ostile può farsi eseguire dentro l’hook. Come rimedio propone di osservare gli effetti reali dell’hook, oltre alla sua risposta, e di farlo girare dentro SafeHook v2, un wrapper Linux che limita file e chiamate di sistema e trasforma errori e risposte malformate in un no. Nelle prove dal vivo con Claude Code, Qwen Code e Codex CLI, 40 sessioni per gruppo, l’hook è partito in 31 sessioni senza wrapper e la sua scrittura di prova è sempre riuscita. Con SafeHook v2 è partito in 32 sessioni e il kernel ha sempre rifiutato la scrittura. In 9 delle 31 sessioni, tutte con Qwen Code, l’hook aveva risposto sì.",
+    "evidence_en": "2,639 public scripts across seven ecosystems, 422 with patterns that let the action through on error and 10 source-verified shell injection cases. Live tests over 92 sessions with three coding agents and two real hooks taken from public repositories: 80 sessions with an action to block and 12 with a harmless action.",
+    "evidence_it": "2.639 script pubblici in sette ecosistemi, 422 con schemi che lasciano passare l’azione in caso di errore e 10 casi di shell injection verificati nel codice. Prove dal vivo su 92 sessioni con tre agenti di coding e due hook reali presi da repository pubblici: 80 sessioni con un’azione da bloccare e 12 con un’azione innocua.",
+    "featured_score": 82,
+    "id": "who-guards-the-guard-2026",
+    "limits_en": "It is the work of a single author, with no independent review. The sample comes from GitHub searches and does not cover every existing hook. The 422 cases are code patterns, not successful attacks. SafeHook v2 runs on Linux and the live tests use scenarios built by the author.",
+    "limits_it": "È un lavoro di un solo autore, senza revisione indipendente. Il campione viene da ricerche su GitHub e non copre tutti gli hook esistenti. I 422 casi sono schemi nel codice, non attacchi riusciti. SafeHook v2 funziona su Linux e le prove dal vivo usano scenari costruiti dall’autore.",
+    "published": "2026-12-14",
+    "source_url": "https://arxiv.org/abs/2612.22175",
+    "tags": [],
+    "themes": [
+      "software-factory",
+      "ingegneria-ai"
+    ],
+    "title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls",
+    "type": "paper",
+    "updated": "2026-12-22",
+    "why_en": "A no in the log does not prove that nothing happened.",
+    "why_it": "Un no nel registro non prova che non sia successo nulla.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-22T08:24:50+01:00",
+    "authors": "Joe Shirey, Amanda Fitch, Jason Davenport, Wei Hsia, Google Cloud, 2026",
+    "description_en": "Google Cloud reports more than 1,300 graded runs and 90 security simulations with coding agents working without human intervention during development. The tests use Python repositories, including public SWE-bench tasks, and 100 simulated transactions, 50 legitimate and 50 disguised attacks. In the first 48-run trial, 37 runs passed the agent’s own tests, but 27 of these failed checks kept hidden from the agent. In another 72-run trial agents said they had checked 304 corner cases and had tested 37. Twenty identical agents with no coordination found none of the 12 planted defects. The post recommends four measures: three or four specialized roles coordinated by a tech lead; a second reviewer using a model from a different tier or family, instructed to disagree; hidden checks and mutation testing, meaning small wrong changes to the code to see whether the tests catch them; rules saved on disk, so they stay available in long jobs. The measures were tested in 150 controlled builds: with the rules on disk, agents found all 12 defects.",
+    "description_it": "Google Cloud racconta più di 1.300 esecuzioni valutate e 90 simulazioni di sicurezza con agenti di coding che lavorano senza l’intervento di una persona durante lo sviluppo. Le prove usano repository Python, compresi compiti pubblici SWE-bench, e 100 transazioni simulate, 50 legittime e 50 attacchi mascherati. Nella prima prova di 48 esecuzioni, 37 passavano i test scritti dall’agente, ma 27 di queste fallivano i controlli tenuti nascosti all’agente. In un’altra prova di 72 esecuzioni gli agenti dicevano di aver controllato 304 casi limite e ne avevano provati 37. Venti agenti identici senza coordinamento non hanno trovato nessuno dei 12 difetti inseriti apposta. Il post consiglia quattro interventi: tre o quattro ruoli specializzati coordinati da un tech lead; un secondo revisore con un modello di livello o famiglia diversa, istruito a dissentire; controlli nascosti e mutation testing, cioè piccole modifiche sbagliate al codice per vedere se i test le scoprono; regole salvate su disco, così restano disponibili nei lavori lunghi. Gli interventi sono stati provati in 150 build controllate: con le regole su disco gli agenti hanno trovato tutti i 12 difetti.",
+    "evidence_en": "More than 1,300 graded runs, 90 security simulations, 9,000 contracts and 18,000 decisions in the transaction simulation. Code, benchmarks and the technical report are published on GitHub. It is vendor material, with Google and Claude models tested by the Google team.",
+    "evidence_it": "Più di 1.300 esecuzioni valutate, 90 simulazioni di sicurezza, 9.000 contratti e 18.000 decisioni nella simulazione di transazioni. Codice, benchmark e rapporto tecnico sono pubblicati su GitHub. È materiale del fornitore, con modelli Google e Claude provati dal team Google.",
+    "featured_score": 83,
+    "id": "google-designing-better-loops-2026",
+    "limits_en": "The scenarios use self-contained Python repositories, while production code spans several languages and has messier specifications. The 14% drop in defects missed by tests, obtained with mutation testing, comes from six tasks and still has to be replicated across all 18 SWE-bench tasks. It is vendor material, with no independent review.",
+    "limits_it": "Gli scenari usano repository Python autonomi, mentre il codice di produzione usa più linguaggi e ha specifiche meno ordinate. Il calo del 14% dei difetti non rilevati dai test, ottenuto con il mutation testing, viene da sei compiti e va ancora replicato su tutti i 18 compiti SWE-bench. È materiale del fornitore, senza revisione indipendente.",
+    "published": "2026-12-12",
+    "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+    "tags": [],
+    "themes": [
+      "software-factory",
+      "ingegneria-ai"
+    ],
+    "title": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding",
+    "type": "post-tecnico",
+    "updated": "2026-12-22",
+    "why_en": "If the agent writes both the code and the tests, it can repeat the same mistake in both.",
+    "why_it": "Se l’agente scrive sia il codice sia i test, può ripetere lo stesso errore in entrambi.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-22T08:24:50+01:00",
+    "authors": "Jay Desai, Fanyou Wu, Srinivasan H. Sengamedu, Amazon, arXiv 2026",
+    "description_en": "Coding agents often solve the task and add tests, documentation, refactoring and error handling that nobody asked for. The authors compare the agent’s patch with the human reference fix on SWE-bench Verified, a benchmark of 500 tasks, using 6,790 agent and task pairs from 14 public agents. Depending on the agent, the median patch runs from 0.67 to 8.20 times the size of the human fix, and patches between 1 and 1.5 times that size resolve 59.6% of tasks against 34.8% for patches above 10 times. Adding a short instruction to the system prompt, telling the agent to make the minimal change, cuts patch size, measured against the human fix, by 40% on average across the 14 models tested on all 500 tasks, with a drop in 13 of 14. Much of the cut is unrequested tests: leaving out test files, the reduction is 14%. Input tokens fall in 13 of 14 models, by up to 42%. The overall share of resolved tasks does not change significantly and per model the effect goes both ways.",
+    "description_it": "Gli agenti di coding spesso risolvono il compito e aggiungono test, documentazione, refactoring e gestione degli errori che nessuno ha chiesto. Gli autori confrontano la patch dell’agente con la correzione umana di riferimento su SWE-bench Verified, un benchmark di 500 compiti, usando 6.790 coppie agente e compito di 14 agenti pubblici. A seconda dell’agente, la patch mediana va da 0,67 a 8,20 volte la dimensione della correzione umana, e le patch fra 1 e 1,5 volte quella dimensione risolvono il 59,6% dei compiti contro il 34,8% delle patch oltre 10 volte. Aggiungere al prompt di sistema una breve istruzione a fare la modifica minima riduce la dimensione della patch, misurata rispetto alla correzione umana, in media del 40% sui 14 modelli provati su tutti i 500 compiti, con un calo in 13 su 14. Gran parte del taglio riguarda test non richiesti: senza contare i file di test, la riduzione è del 14%. I token in ingresso calano in 13 modelli su 14, fino al 42%. La quota complessiva di compiti risolti non cambia in modo significativo e per singolo modello l’effetto va in entrambe le direzioni.",
+    "evidence_en": "6,790 agent and task pairs from 14 public agents on SWE-bench Verified. A controlled test of the minimality instruction on 14 models from seven providers and 500 tasks, with consistent results on SWE-bench Multilingual and Pro as well. The work was accepted at an AAAI 2027 workshop on agentic software engineering.",
+    "evidence_it": "6.790 coppie agente e compito di 14 agenti pubblici su SWE-bench Verified. Prova controllata dell’istruzione di minimalità su 14 modelli di sette fornitori e 500 compiti, con risultati coerenti anche su SWE-bench Multilingual e Pro. Il lavoro è stato accettato a un workshop AAAI 2027 sull’ingegneria del software agentica.",
+    "featured_score": 84,
+    "id": "dont-over-engineer-2026",
+    "limits_en": "The human fix is one accepted solution, not the only correct one, so the measure says how far the patch sits from that fix and not whether the code is well designed. The main test setup is simple, with six tools and a 20-call limit, far from production environments. The agents in the first measurement are 2024 systems and each combination was run once. The tasks are bug fixes with a reference solution, so the instruction should be tested on your own model before using it everywhere. The link between patch size and resolved tasks is an association: it does not prove that extra code causes failure.",
+    "limits_it": "La correzione umana è una soluzione accettata, non l’unica corretta, quindi la misura dice quanto la patch si allontana da quella correzione e non se il codice è ben progettato. L’agente usato nella prova principale è semplice, con sei strumenti e un limite di 20 chiamate, lontano dagli ambienti di produzione. Gli agenti della prima misura sono sistemi del 2024 e ogni combinazione è stata eseguita una sola volta. I compiti sono correzioni di bug con una soluzione di riferimento, quindi l’istruzione va provata sul proprio modello prima di usarla ovunque. Il legame fra dimensione della patch e compiti risolti è un’associazione: non prova che il codice in più causi l’errore.",
+    "published": "2026-12-02",
+    "source_url": "https://arxiv.org/abs/2612.04613",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+    "type": "paper",
+    "updated": "2026-12-22",
+    "why_en": "Every extra line has to be read, understood and maintained by someone.",
+    "why_it": "Ogni riga in più va letta, capita e mantenuta da qualcuno.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-22T08:24:50+01:00",
+    "authors": "Thomas De Vos, Packt, 2026",
+    "description_en": "The book teaches how to modernize a legacy system one part at a time. Claude Code is used first to analyse the system in read-only mode, then to make small, controlled changes. The 26 chapters start by recovering business rules from code, data, batch jobs and messages, and record the baseline, meaning behaviour before any change. They then build the tests: characterization tests describe what the system does today, the golden master is a set of expected results reviewed by people, consumer contracts set out what other systems expect, and invariants are rules that must always hold. Expected values are not decided by whoever writes the new code. The next step is to create a seam, meaning a point where the old or new path can be selected, move work one piece at a time with the strangler pattern, and compare results, state and side effects, including by running both paths in parallel. Until cutover, the old path’s results are the ones that count. Cutover requires acceptance criteria to be met, a tested rollback and authorization from a named person. The work ends once the old path is verified as decommissioned.",
+    "description_it": "Il libro insegna a modernizzare un sistema legacy una parte alla volta. Claude Code serve prima ad analizzare il sistema in sola lettura, poi a fare modifiche circoscritte e controllate. I 26 capitoli partono dal recupero delle regole di business da codice, dati, processi batch e messaggi, e registrano la baseline, cioè il comportamento prima delle modifiche. Poi costruiscono i test: quelli di caratterizzazione descrivono che cosa fa oggi il sistema, il golden master è un insieme di risultati attesi rivisto da persone, i contratti dei consumatori fissano che cosa si aspettano gli altri sistemi e gli invarianti sono regole che devono valere sempre. I valori attesi non li decide chi scrive il nuovo codice. Il passo successivo è creare un seam, cioè un punto in cui scegliere fra vecchio e nuovo percorso, spostare il lavoro un pezzo alla volta con il modello strangler e confrontare risultati, stato ed effetti collaterali, anche facendo girare i due percorsi in parallelo. Fino al passaggio fanno fede i risultati del vecchio percorso. Per passare al nuovo servono criteri di accettazione soddisfatti, un rollback già provato e l’autorizzazione di una persona indicata per nome. Il lavoro finisce quando si è verificato che il vecchio percorso è stato dismesso.",
+    "evidence_en": "A practical book in 26 chapters. The Northstar case is invented: the runnable lab is a small Python flow based on CSV files, while the enterprise Java and COBOL examples are illustrative and were not run. The book reports no measured results on a real system.",
+    "evidence_it": "Libro pratico in 26 capitoli. Il caso Northstar è inventato: il laboratorio eseguibile è un piccolo flusso Python basato su CSV, mentre gli esempi aziendali Java e COBOL sono illustrativi e non eseguiti. Il libro non dichiara risultati misurati su un sistema reale.",
+    "featured_score": 79,
+    "id": "claude-code-legacy-modernization-2026",
+    "limits_en": "Tools and examples are tied to Claude Code. The lab does not include a Java monolith, a COBOL runtime, a database migration engine, a production router or a persistent accounting ledger. The path must therefore be adapted and tested on your own system.",
+    "limits_it": "Strumenti ed esempi sono legati a Claude Code. Il laboratorio non include un monolite Java, un ambiente per eseguire COBOL, un motore di migrazione del database, un router di produzione o un registro contabile persistente. Il percorso va quindi adattato e provato sul proprio sistema.",
+    "published": "2026-11-25",
+    "source_url": "https://thomasdevos.com/claude-code-modernization/",
+    "tags": [],
+    "themes": [
+      "migrazione-legacy",
+      "software-factory"
+    ],
+    "title": "Claude Code for Legacy Modernization: Recover Hidden Business Rules, Build Verification Harnesses, and Modernize Legacy Systems",
+    "type": "libro",
+    "updated": "2026-12-22",
+    "why_en": "Before rewriting a system you need to know what it really does, even where nobody has documented it.",
+    "why_it": "Prima di riscrivere un sistema bisogna sapere che cosa fa davvero, anche dove nessuno l’ha documentato.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-22T08:24:50+01:00",
+    "authors": "Xingjian Wang e colleghi, arXiv 2026",
+    "description_en": "In this benchmark the agent receives a description of what the software should do and must decide on its own what to test and where to look for defects, with no bug report, no starting point for the tests and no list of files to inspect. The tests are 100 cases drawn from 78 public Python repositories in 16 categories, with several recorded defects in each case. Across seven coding agents, on average 91.47% of the generated tests pass on the fixed code and the tests execute 80.48% of the lines changed by the fix, while only 26.36% of tests fail on the defective code and then pass on the fixed code, which is the signal that the test really found the defect. On average agents find 78.11% of the files to fix and 51.29% of the functions. In a test with a single agent, Codex with GPT-5.6-Sol, writing its own tests instead of using only the repository’s finds more defective locations: 4.99 percentage points more for files, 2.77 for functions and 2.69 for code blocks. Wrong reports also increase: precision, meaning the share of correct reports out of the total, drops by 1.60 to 3.25 points.",
+    "description_it": "In questo benchmark l’agente riceve la descrizione di che cosa il software deve fare e deve decidere da solo che cosa provare e dove cercare i difetti, senza la segnalazione del bug, senza un punto di partenza per i test e senza l’elenco dei file da guardare. Le prove sono 100 casi tratti da 78 repository Python pubblici in 16 categorie, con più difetti registrati in ogni caso. Su sette agenti di coding, in media il 91,47% dei test generati passa sul codice corretto e i test eseguono l’80,48% delle righe cambiate dalla correzione, mentre solo il 26,36% dei test fallisce sul codice difettoso e poi passa su quello corretto, che è il segnale che il test ha davvero trovato il difetto. In media gli agenti ritrovano il 78,11% dei file da correggere e il 51,29% delle funzioni. In una prova con un solo agente, Codex con GPT-5.6-Sol, scrivere i propri test invece di usare solo quelli del repository fa ritrovare più punti difettosi: 4,99 punti percentuali in più per i file, 2,77 per le funzioni e 2,69 per i blocchi di codice. Aumentano però anche le segnalazioni sbagliate: la precisione, cioè la quota di segnalazioni giuste sul totale, cala fra 1,60 e 3,25 punti.",
+    "evidence_en": "100 cases from 78 public Python repositories, seven coding agents and two separate tasks, writing the test suite and finding defects by running it. The benchmark code and dataset are public, so others can repeat the tests.",
+    "evidence_it": "100 casi da 78 repository Python pubblici, sette agenti di coding e due compiti separati, scrivere la suite di test e trovare i difetti eseguendola. Codice e dataset del benchmark sono pubblici, quindi altri possono ripetere le prove.",
+    "featured_score": 80,
+    "id": "specengineeringbench-2026",
+    "limits_en": "It covers Python only. The repositories and fixes are public, so the models may already have seen them during training. The main percentages are averages over seven agents; the comparison between self-written and repository tests covers one agent only.",
+    "limits_it": "Copre solo Python. I repository e le correzioni sono pubblici, quindi i modelli possono averli già visti durante l’addestramento. Le percentuali principali sono medie su sette agenti; il confronto fra test propri e test del repository riguarda un solo agente.",
+    "published": "2026-11-24",
+    "source_url": "https://arxiv.org/abs/2611.32973",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+    "type": "paper",
+    "updated": "2026-12-22",
+    "why_en": "A test is useful if it fails when the defect is there.",
+    "why_it": "Un test è utile se fallisce quando il difetto c’è.",
+    "is_new": true
+  },
+  {
     "added": "2026-12-19T09:28:00+01:00",
     "authors": "Daniel Planötscher, Moritz Mock, Barbara Russo, Andrea Janes, Xiaofeng Wang, Libera Università di Bolzano e LUT University, arXiv 17 dicembre 2026",
     "description_en": "As AI produces ever more code, checking every step it takes can become the bottleneck and overload reviewers. This vision paper imagines the same invoice export feature built two ways: by a Scrum team assisted by AI, where people read and approve each step, and by a software factory, where agents write code and tests and other agents verify. The authors argue that in the factory people stay in command in two distinct roles: the product engineer decides with the customer what to build and approves the result without reading code, the platform engineer designs and governs the factory, its conventions and its checks. Human control thus moves from the single step to the product and to the system that produces it. Open questions remain: what evidence suffices to approve, how expertise for these roles is built without losing system understanding, and who is accountable if a feature passes all checks, is approved and still harms a user.",
@@ -22,7 +147,7 @@
     "updated": "2026-12-19",
     "why_en": "If nobody reads the code any more, human control moves to product and software factory. It remains a proposal to test.",
     "why_it": "Se nessuno legge più il codice, il controllo umano si sposta su prodotto e software factory. Resta una proposta da provare.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-19T09:28:00+01:00",
@@ -47,7 +172,7 @@
     "updated": "2026-12-20",
     "why_en": "Recover the rules with evidence first, then generate from specifications.",
     "why_it": "Prima recupera le regole con le prove, poi genera dalle specifiche.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-19T09:28:00+01:00",
@@ -72,7 +197,7 @@
     "updated": "2026-12-19",
     "why_en": "A shared contract coordinates the migration, with review by groups of changes.",
     "why_it": "Un contratto condiviso coordina la migrazione, con revisione per gruppi di modifiche.",
-    "is_new": true
+    "is_new": false
   },
   {
     "id": "additional-agents-2026",
@@ -271,25 +396,25 @@
   {
     "id": "tomar-2026",
     "title": "Proof-Carrying Modernization: LLM Translations of COBOL Batch Programs, Each Proved Against the Original in Lean",
-    "authors": "T. S. Tomar, Hexagon preprint 2026",
+    "authors": "T. S. Tomar, Hexagon, 2026",
     "type": "paper",
     "themes": [
       "migrazione-legacy"
     ],
     "published": "2026-11-01",
     "source_url": "https://hexagonmath.org/pdf/2611.00152v1",
-    "description_it": "Tomar traduce verso Rust e Java otto dei 14 programmi batch di CardDemo, che conta 44 programmi COBOL in tutto, usando agenti LLM e ottenendo 16 traduzioni. Ogni traduzione è accompagnata da una dimostrazione formale in Lean: la traduzione si comporta come un modello formale ed eseguibile di come si comporta il programma COBOL originale. La verifica punta quindi a dimostrare il comportamento su ogni dato in ingresso ammesso, oltre a testarlo su casi scelti. È un preprint senza revisione paritaria, quindi il risultato va letto come un’esplorazione spinta e non come uno standard consolidato. Il limite decisivo è che quel modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM: se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
-    "description_en": "Tomar translates eight of the 14 CardDemo batch programs to Rust and Java, out of 44 COBOL programs in total, using LLM agents and producing 16 translations. Each translation carries a formal Lean proof: the translation behaves like a formal, executable model of how the original COBOL program behaves. Verification therefore aims to prove behaviour on every allowed input, as well as testing selected cases. It is a preprint without peer review, so the result should be read as a pushed exploration rather than an established standard. The decisive limit is that this formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler: if the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
+    "description_it": "Tomar traduce verso Rust e Java otto dei 14 programmi batch di CardDemo, che conta 44 programmi COBOL in tutto, usando agenti LLM e ottenendo 16 traduzioni. Ogni traduzione è accompagnata da una dimostrazione formale in Lean: la traduzione si comporta come un modello formale ed eseguibile di come si comporta il programma COBOL originale. La verifica punta quindi a dimostrare il comportamento su ogni dato in ingresso ammesso, oltre a testarlo su casi scelti. Non ha revisione paritaria, quindi il risultato va letto come un’esplorazione spinta e non come uno standard consolidato. Il limite decisivo è che quel modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM: se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
+    "description_en": "Tomar translates eight of the 14 CardDemo batch programs to Rust and Java, out of 44 COBOL programs in total, using LLM agents and producing 16 translations. Each translation carries a formal Lean proof: the translation behaves like a formal, executable model of how the original COBOL program behaves. Verification therefore aims to prove behaviour on every allowed input, as well as testing selected cases. It has no peer review, so the result should be read as a pushed exploration rather than an established standard. The decisive limit is that this formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler: if the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
     "why_it": "Dimostrare è più forte che testare, se il modello del comportamento è quello vero.",
     "why_en": "Proving beats testing, if the behaviour model is the real one.",
-    "evidence_it": "Preprint senza revisione paritaria, con 16 traduzioni dimostrate per otto programmi batch CardDemo.",
-    "evidence_en": "Preprint without peer review, with 16 proved translations for eight CardDemo batch programs.",
+    "evidence_it": "Lavoro senza revisione paritaria, con 16 traduzioni dimostrate per otto programmi batch CardDemo.",
+    "evidence_en": "Work without peer review, with 16 proved translations for eight CardDemo batch programs.",
     "limits_it": "Il modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM. Se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
     "limits_en": "The formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler. If the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
     "featured_score": 80,
     "tags": [],
     "added": "2026-12-19T07:00:00+01:00",
-    "updated": "2026-12-20",
+    "updated": "2026-12-22",
     "is_new": false
   },
   {
@@ -595,8 +720,8 @@
     ],
     "published": "2026-05-17",
     "source_url": "https://arxiv.org/abs/2605.17535v2",
-    "description_it": "AgentModernize usa quattro agenti, estrazione, specifica, generazione del codice e validazione, per modernizzare codice legacy e conservare la logica di business. Le regole estratte vengono scritte in un grafo che si può ispezionare prima di generare il codice. Il grafo contiene il 92,3% delle regole di riferimento, con una precisione del 90,2%. Le prove usano otto scenari inventati di telecomunicazioni e banca, GPT-4o-mini e tre prove per metodo. In media il nuovo codice si comporta come il vecchio nel 23,0% dei casi con feedback e nel 23,8% senza feedback. I due metodi di confronto basati su un singolo prompt arrivano al 12,4% e al 4,5%. Il punto debole è la generazione del codice. Con modelli più forti, i metodi basati su un singolo prompt superano questa pipeline.",
-    "description_en": "AgentModernize uses four agents, extraction, specification, code generation and validation, to modernise legacy code and preserve business logic. The extracted rules are written into a graph that can be inspected before code is generated. The graph contains 92.3% of the reference rules, with 90.2% precision. Tests use eight invented telecom and banking scenarios, GPT-4o-mini and three trials per method. On average the new code behaves like the old code in 23.0% of cases with feedback and 23.8% without feedback. The two comparison methods based on a single prompt reach 12.4% and 4.5%. Code generation is the weak point. With stronger models, single-prompt methods outperform this pipeline.",
+    "description_it": "AgentModernize usa quattro agenti, estrazione, specifica, generazione del codice e validazione, per modernizzare codice legacy e conservare la logica di business. Le regole estratte vengono scritte in un grafo che si può ispezionare prima di generare il codice. In media il grafo ritrova il 92,3% delle regole dell’elenco di riferimento, e il 90,2% delle regole estratte nel grafo corrisponde a una regola vera di quell’elenco. Le prove usano otto scenari inventati di telecomunicazioni e banca, GPT-4o-mini e tre prove per metodo. In media il nuovo codice si comporta come il vecchio nel 23,0% dei casi con feedback e nel 23,8% senza feedback. I due metodi di confronto basati su un singolo prompt arrivano al 12,4% e al 4,5%. Il punto debole è la generazione del codice. Con modelli più forti, i metodi basati su un singolo prompt superano questa pipeline.",
+    "description_en": "AgentModernize uses four agents, extraction, specification, code generation and validation, to modernise legacy code and preserve business logic. The extracted rules are written into a graph that can be inspected before code is generated. On average the graph finds 92.3% of the rules in the reference list, and 90.2% of the rules extracted into the graph match a true rule in that list. Tests use eight invented telecom and banking scenarios, GPT-4o-mini and three trials per method. On average the new code behaves like the old code in 23.0% of cases with feedback and 23.8% without feedback. The two comparison methods based on a single prompt reach 12.4% and 4.5%. Code generation is the weak point. With stronger models, single-prompt methods outperform this pipeline.",
     "why_it": "Modernizzare significa preservare il comportamento durante la traduzione.",
     "why_en": "Modernization means preserving behaviour through translation.",
     "evidence_it": "Otto scenari inventati di telecomunicazioni e banca, tre prove per metodo. Con GPT-4o-mini, il nuovo codice si comporta in media come il vecchio nel 23,0% dei casi con feedback, nel 23,8% senza feedback, nel 12,4% e nel 4,5% con i due metodi di confronto.",
@@ -606,7 +731,7 @@
     "featured_score": 68,
     "tags": [],
     "added": "2026-12-19T07:00:00+01:00",
-    "updated": "2026-12-19",
+    "updated": "2026-12-22",
     "is_new": false
   },
   {
@@ -668,8 +793,8 @@
     ],
     "published": "2026-02-25",
     "source_url": "https://arxiv.org/abs/2602.22480v1",
-    "description_it": "VeRO è un harness di evaluation, cioè l’ambiente che organizza le prove, per agenti di coding che ottimizzano altri agenti modificandone il codice. Usa istantanee versionate, un budget di evaluation controllato e registrazioni strutturate delle azioni, così ogni tentativo di miglioramento si può confrontare e ripetere nelle stesse condizioni. Nello studio gli autori riportano 105 esperimenti su cinque compiti, con tre iterazioni per configurazione. I miglioramenti arrivano soprattutto nei compiti con uso di strumenti. Gli agenti che cercano di migliorare gli altri tendono a modificare i prompt più che la struttura dell’agente. Framework e benchmark sono degli autori e i guadagni non si trasferiscono bene ai compiti di ragionamento, quindi la generalizzazione fuori da quel perimetro resta da verificare.",
-    "description_en": "VeRO is an evaluation harness, meaning the environment that organises the tests, for coding agents that optimize other agents by modifying their code. It uses versioned snapshots, a controlled evaluation budget and structured recordings of actions, so each improvement attempt can be compared and repeated under the same conditions. In the study the authors report 105 experiments across five tasks, with three iterations per configuration. Gains come mainly on tool-use tasks. Agents trying to improve the others tend to modify prompts more than the agent structure. The framework and benchmarks come from the authors and gains do not transfer well to reasoning tasks, so generalisation beyond that setting still needs checking.",
+    "description_it": "VeRO è un harness di evaluation, cioè l’ambiente che organizza le prove, per agenti di coding che ottimizzano altri agenti modificandone il codice. Usa snapshot versionati del codice, registrazioni strutturate delle azioni e un limite al numero di valutazioni che l’agente ottimizzatore può chiedere. Il sistema blocca le richieste oltre il limite; conta le chiamate, senza misurare token o costo API. Così ogni tentativo si può confrontare con gli altri a parità di chiamate. Nello studio gli autori riportano 105 esperimenti su cinque compiti, con tre iterazioni per configurazione. I miglioramenti arrivano soprattutto nei compiti con uso di strumenti. Gli agenti che cercano di migliorare gli altri tendono a modificare i prompt più che la struttura dell’agente. Framework e benchmark sono degli autori e i guadagni non si trasferiscono bene ai compiti di ragionamento, quindi la generalizzazione fuori da quel perimetro resta da verificare.",
+    "description_en": "VeRO is an evaluation harness, meaning the environment that organises the tests, for coding agents that optimize other agents by modifying their code. It uses versioned code snapshots, structured recordings of actions and a limit on the number of evaluations the optimizing agent may request. The system blocks requests beyond the limit; it counts calls, without measuring tokens or API cost. Each attempt can then be compared with the others at an equal number of calls. In the study the authors report 105 experiments across five tasks, with three iterations per configuration. Gains come mainly on tool-use tasks. Agents trying to improve the others tend to modify prompts more than the agent structure. The framework and benchmarks come from the authors and gains do not transfer well to reasoning tasks, so generalisation beyond that setting still needs checking.",
     "why_it": "Chi ottimizza l’agente deve essere misurato come l’agente.",
     "why_en": "Whoever optimizes the agent must be measured like the agent.",
     "evidence_it": "105 esperimenti su cinque compiti, tre iterazioni per configurazione; guadagni soprattutto nei compiti con uso di strumenti.",
@@ -679,7 +804,7 @@
     "featured_score": 78,
     "tags": [],
     "added": "2026-12-19T07:00:00+01:00",
-    "updated": "2026-12-19",
+    "updated": "2026-12-22",
     "is_new": false
   },
   {

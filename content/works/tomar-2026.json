@@ -1,23 +1,23 @@
 {
   "id": "tomar-2026",
   "title": "Proof-Carrying Modernization: LLM Translations of COBOL Batch Programs, Each Proved Against the Original in Lean",
-  "authors": "T. S. Tomar, Hexagon preprint 2026",
+  "authors": "T. S. Tomar, Hexagon, 2026",
   "type": "paper",
   "themes": [
     "migrazione-legacy"
   ],
   "published": "2026-11-01",
   "source_url": "https://hexagonmath.org/pdf/2611.00152v1",
-  "description_it": "Tomar traduce verso Rust e Java otto dei 14 programmi batch di CardDemo, che conta 44 programmi COBOL in tutto, usando agenti LLM e ottenendo 16 traduzioni. Ogni traduzione è accompagnata da una dimostrazione formale in Lean: la traduzione si comporta come un modello formale ed eseguibile di come si comporta il programma COBOL originale. La verifica punta quindi a dimostrare il comportamento su ogni dato in ingresso ammesso, oltre a testarlo su casi scelti. È un preprint senza revisione paritaria, quindi il risultato va letto come un’esplorazione spinta e non come uno standard consolidato. Il limite decisivo è che quel modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM: se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
-  "description_en": "Tomar translates eight of the 14 CardDemo batch programs to Rust and Java, out of 44 COBOL programs in total, using LLM agents and producing 16 translations. Each translation carries a formal Lean proof: the translation behaves like a formal, executable model of how the original COBOL program behaves. Verification therefore aims to prove behaviour on every allowed input, as well as testing selected cases. It is a preprint without peer review, so the result should be read as a pushed exploration rather than an established standard. The decisive limit is that this formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler: if the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
+  "description_it": "Tomar traduce verso Rust e Java otto dei 14 programmi batch di CardDemo, che conta 44 programmi COBOL in tutto, usando agenti LLM e ottenendo 16 traduzioni. Ogni traduzione è accompagnata da una dimostrazione formale in Lean: la traduzione si comporta come un modello formale ed eseguibile di come si comporta il programma COBOL originale. La verifica punta quindi a dimostrare il comportamento su ogni dato in ingresso ammesso, oltre a testarlo su casi scelti. Non ha revisione paritaria, quindi il risultato va letto come un’esplorazione spinta e non come uno standard consolidato. Il limite decisivo è che quel modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM: se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
+  "description_en": "Tomar translates eight of the 14 CardDemo batch programs to Rust and Java, out of 44 COBOL programs in total, using LLM agents and producing 16 translations. Each translation carries a formal Lean proof: the translation behaves like a formal, executable model of how the original COBOL program behaves. Verification therefore aims to prove behaviour on every allowed input, as well as testing selected cases. It has no peer review, so the result should be read as a pushed exploration rather than an established standard. The decisive limit is that this formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler: if the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
   "why_it": "Dimostrare è più forte che testare, se il modello del comportamento è quello vero.",
   "why_en": "Proving beats testing, if the behaviour model is the real one.",
-  "evidence_it": "Preprint senza revisione paritaria, con 16 traduzioni dimostrate per otto programmi batch CardDemo.",
-  "evidence_en": "Preprint without peer review, with 16 proved translations for eight CardDemo batch programs.",
+  "evidence_it": "Lavoro senza revisione paritaria, con 16 traduzioni dimostrate per otto programmi batch CardDemo.",
+  "evidence_en": "Work without peer review, with 16 proved translations for eight CardDemo batch programs.",
   "limits_it": "Il modello formale del comportamento COBOL è stato confrontato con il comportamento di GnuCOBOL e solo in modo esplorativo nelle convenzioni IBM, mai con il compilatore IBM. Se il modello differisce dal COBOL IBM vero, la dimostrazione non garantisce il comportamento reale.",
   "limits_en": "The formal model of COBOL behaviour was compared with the behaviour of GnuCOBOL and only exploratorily in IBM conventions, never against the IBM compiler. If the model differs from real IBM COBOL, the proof does not guarantee real behaviour.",
   "featured_score": 80,
   "tags": [],
   "added": "2026-12-19T07:00:00+01:00",
-  "updated": "2026-12-20"
+  "updated": "2026-12-22"
 }

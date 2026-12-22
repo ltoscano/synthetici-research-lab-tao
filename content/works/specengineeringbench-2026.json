@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-22T08:24:50+01:00",
+  "authors": "Xingjian Wang e colleghi, arXiv 2026",
+  "description_en": "In this benchmark the agent receives a description of what the software should do and must decide on its own what to test and where to look for defects, with no bug report, no starting point for the tests and no list of files to inspect. The tests are 100 cases drawn from 78 public Python repositories in 16 categories, with several recorded defects in each case. Across seven coding agents, on average 91.47% of the generated tests pass on the fixed code and the tests execute 80.48% of the lines changed by the fix, while only 26.36% of tests fail on the defective code and then pass on the fixed code, which is the signal that the test really found the defect. On average agents find 78.11% of the files to fix and 51.29% of the functions. In a test with a single agent, Codex with GPT-5.6-Sol, writing its own tests instead of using only the repository’s finds more defective locations: 4.99 percentage points more for files, 2.77 for functions and 2.69 for code blocks. Wrong reports also increase: precision, meaning the share of correct reports out of the total, drops by 1.60 to 3.25 points.",
+  "description_it": "In questo benchmark l’agente riceve la descrizione di che cosa il software deve fare e deve decidere da solo che cosa provare e dove cercare i difetti, senza la segnalazione del bug, senza un punto di partenza per i test e senza l’elenco dei file da guardare. Le prove sono 100 casi tratti da 78 repository Python pubblici in 16 categorie, con più difetti registrati in ogni caso. Su sette agenti di coding, in media il 91,47% dei test generati passa sul codice corretto e i test eseguono l’80,48% delle righe cambiate dalla correzione, mentre solo il 26,36% dei test fallisce sul codice difettoso e poi passa su quello corretto, che è il segnale che il test ha davvero trovato il difetto. In media gli agenti ritrovano il 78,11% dei file da correggere e il 51,29% delle funzioni. In una prova con un solo agente, Codex con GPT-5.6-Sol, scrivere i propri test invece di usare solo quelli del repository fa ritrovare più punti difettosi: 4,99 punti percentuali in più per i file, 2,77 per le funzioni e 2,69 per i blocchi di codice. Aumentano però anche le segnalazioni sbagliate: la precisione, cioè la quota di segnalazioni giuste sul totale, cala fra 1,60 e 3,25 punti.",
+  "evidence_en": "100 cases from 78 public Python repositories, seven coding agents and two separate tasks, writing the test suite and finding defects by running it. The benchmark code and dataset are public, so others can repeat the tests.",
+  "evidence_it": "100 casi da 78 repository Python pubblici, sette agenti di coding e due compiti separati, scrivere la suite di test e trovare i difetti eseguendola. Codice e dataset del benchmark sono pubblici, quindi altri possono ripetere le prove.",
+  "featured_score": 80,
+  "id": "specengineeringbench-2026",
+  "limits_en": "It covers Python only. The repositories and fixes are public, so the models may already have seen them during training. The main percentages are averages over seven agents; the comparison between self-written and repository tests covers one agent only.",
+  "limits_it": "Copre solo Python. I repository e le correzioni sono pubblici, quindi i modelli possono averli già visti durante l’addestramento. Le percentuali principali sono medie su sette agenti; il confronto fra test propri e test del repository riguarda un solo agente.",
+  "published": "2026-11-24",
+  "source_url": "https://arxiv.org/abs/2611.32973",
+  "tags": [],
+  "themes": [
+    "ingegneria-ai",
+    "software-factory"
+  ],
+  "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+  "type": "paper",
+  "updated": "2026-12-22",
+  "why_en": "A test is useful if it fails when the defect is there.",
+  "why_it": "Un test è utile se fallisce quando il difetto c’è."
+}

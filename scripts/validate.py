@@ -60,6 +60,11 @@ def main():
         for field in ("description_it", "why_it"):
             if "—" in str(work.get(field, "")):
                 errors.append(f"{path.name}: em dash in {field}")
+        for field in ("title", "authors", "description_it", "description_en", "why_it",
+                      "why_en", "evidence_it", "evidence_en", "limits_it", "limits_en"):
+            text = str(work.get(field, "")).lower()
+            if "http://" in text or "https://" in text or "www." in text:
+                errors.append(f"{path.name}: URL scritto per esteso in {field}")
     if errors:
         print("\n".join(errors))
         return 1

@@ -1,0 +1,24 @@
+{
+  "added": "2026-12-29T09:00:00+01:00",
+  "authors": "Dilhan Salgado, Hung Tran, Langston Nashold, Rayan Krishnan, Vals AI, arXiv, 23 dicembre 2026",
+  "description_en": "The benchmark asks a model to rebuild a complete program in another language inside an offline sandbox, with a five hour limit per migration. The modern split contains 30 command line applications, each migrated into four target languages, for 120 migrations. The legacy split contains 10 COBOL to Java migrations. The score is the fraction of hidden behavior tests passed by the rebuilt program. An anti-cheat checker zeroes submissions that call the original, copy reference artifacts, hard code expected outputs or use the wrong language.",
+  "description_it": "Il benchmark chiede a un modello di ricostruire un programma completo in un altro linguaggio dentro una sandbox senza rete, con un limite di cinque ore per migrazione. La parte moderna contiene 30 applicazioni da riga di comando migrate ciascuna verso quattro linguaggi, per 120 migrazioni. La parte legacy contiene 10 migrazioni da COBOL a Java. Il punteggio è la frazione di test di comportamento nascosti superati dal programma ricostruito. Un controllo anti-cheat azzera le consegne che chiamano l’originale, copiano artefatti di riferimento, scrivono le uscite attese nel codice o usano il linguaggio sbagliato.",
+  "evidence_en": "The authors evaluate 23 models on 130 migrations and 6,972 hidden tests. Claude Fable 5 reaches 55.1% overall with repository weighting, where each source program counts equally, 60.1% on the 120 command line migrations and 40.0% on the 10 COBOL migrations. GPT 5.5 reaches 45.2% overall. On the COBOL split GPT 5.5, Claude Opus 4.7 and GLM-5.2 tie at 70.0%. The reported average cost is 112.10 dollars for Claude Fable 5 and 6.44 for GPT 5.5. The paper calls it “per test” without defining it: from the context it seems to refer to a whole migration, not to a single hidden test. The highest code quality rating on the command line programs is 4.70 out of 5 for Claude Opus 4.8, assigned by an LLM evaluator.",
+  "evidence_it": "Gli autori valutano 23 modelli su 130 migrazioni e 6.972 test nascosti. Claude Fable 5 raggiunge 55,1% complessivo con pesatura per repository, dove ogni programma di partenza pesa allo stesso modo, 60,1% sulle 120 migrazioni da riga di comando e 40,0% sulle 10 migrazioni COBOL. GPT 5.5 raggiunge 45,2% complessivo. Sulla parte COBOL GPT 5.5, Claude Opus 4.7 e GLM-5.2 arrivano pari al 70,0%. Il costo medio riportato è 112,10 dollari per Claude Fable 5 e 6,44 per GPT 5.5. Il paper lo chiama “per test” senza definirlo: dal contesto sembra riferito a un’intera migrazione, non a un singolo test nascosto. La qualità del codice più alta sui programmi da riga di comando è 4,70 su 5 per Claude Opus 4.8, assegnata da un valutatore LLM.",
+  "featured_score": 93,
+  "id": "code-migration-benchmark-2026",
+  "limits_en": "The modern split covers command line applications only and all results use a single harness based on mini-SWE-agent. The COBOL split contains 10 programs, some of them synthetic, with 6 to 12 end to end tests per application and much smaller programs than the modern ones. The hidden tests come from an LLM pipeline and the text reports no human validation of the ground truth. The code quality rating has no checked alignment with human evaluators. The benchmark does not measure human effort, integration with real systems or the total cost of a migration project.",
+  "limits_it": "La parte moderna copre solo applicazioni da riga di comando e tutti i risultati usano un solo harness basato su mini-SWE-agent. La parte COBOL contiene 10 programmi, alcuni sintetici, con da 6 a 12 test end to end per applicazione e programmi molto più piccoli di quelli moderni. I test nascosti nascono da una pipeline LLM e il testo non riporta una validazione umana della ground truth, cioè della risposta attesa usata per giudicare. Il voto di qualità del codice manca di verifica di allineamento con valutatori umani. Il benchmark non misura effort umano, integrazione con sistemi reali o costo totale di un progetto di migrazione.",
+  "published": "2026-12-23",
+  "source_url": "https://arxiv.org/abs/2612.40054",
+  "tags": [],
+  "themes": [
+    "migrazione-legacy",
+    "ingegneria-ai"
+  ],
+  "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+  "type": "paper",
+  "updated": "2026-12-26",
+  "why_en": "Compiling and resembling the original says little. What counts here is the behavior of the complete program on tests the model never sees.",
+  "why_it": "Compilare e assomigliare all’originale dice poco. Qui conta il comportamento del programma completo davanti a test che il modello non vede."
+}

@@ -1,5 +1,202 @@
 [
   {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Adam Alami, Waleed Abdeen, Abhishek Tiwari, arXiv, 24 dicembre 2026",
+    "description_en": "The authors interview 18 engineers who delegate code writing to AI agents. The engineers describe a role that moves toward task specification, agent direction, and review of generated code. Responsibility for the result stays with the engineer, including code the engineer did not write. The authors summarize this tension in the Sandwich Model. On one side, engineers fear understanding the system less and losing peer exchange with colleagues. On the other, the company pushes agent use and often leaves usage rules to them.",
+    "description_it": "Gli autori intervistano 18 ingegneri che delegano scrittura di codice ad agenti AI. Gli ingegneri descrivono un ruolo spostato verso specifica del compito, direzione dell’agente e revisione del codice prodotto. La responsabilità per il risultato resta sull’ingegnere, anche sul codice che non ha scritto. Gli autori riassumono questa tensione nel Sandwich Model. Da un lato gli ingegneri temono di capire meno il sistema e di perdere il confronto con i colleghi. Dall’altro l’azienda spinge a usare gli agenti e spesso lascia a loro le regole d’uso.",
+    "evidence_en": "Phase one studies 10 engineers in one large European software services company with more than 1,000 employees, 700 of them engineers. Phase two interviews 8 engineers from other organizations and European countries, all chosen because they already used agents. The central phase one themes recur in all 8 phase two interviews. In phase one 7 of 10 participants used agentic workflows. In phase two 7 of 8 participants used Claude Code. Participants describe review as the bottleneck and retained responsibility for code written by the agent.",
+    "evidence_it": "La prima fase studia 10 ingegneri in una grande azienda europea di servizi software con oltre 1.000 dipendenti, di cui 700 ingegneri. La seconda fase intervista 8 ingegneri di altre organizzazioni e altri paesi europei, tutti scelti perché usavano già agenti. I temi centrali della prima fase ricorrono in tutte e 8 le interviste della seconda fase. Nella prima fase 7 partecipanti su 10 usavano workflow agentici. Nella seconda fase 7 partecipanti su 8 usavano Claude Code. I partecipanti descrivono revisione come collo di bottiglia e responsabilità mantenuta anche sul codice scritto dall’agente.",
+    "featured_score": 87,
+    "id": "last-line-of-code-2026",
+    "limits_en": "The sample includes 18 engineers, mostly experienced: 10 volunteers from a single company and 8 recruited online and paid. The study collects experience through interviews and does not measure review time, defects, or productivity. Claude Code dominates the observed workflows, especially in the second phase. The transformation is ongoing and some findings may change. The Sandwich Model organizes the emerging themes and needs testing in other contexts before it guides general decisions.",
+    "limits_it": "Il campione comprende 18 ingegneri, in gran parte esperti: 10 volontari di una sola azienda e 8 reclutati online e pagati. Lo studio raccoglie esperienze con interviste e non misura tempo di revisione, difetti o produttività. Claude Code domina i workflow osservati, soprattutto nella seconda fase. La trasformazione è in corso e alcuni risultati possono cambiare. Il Sandwich Model organizza i temi emersi e richiede verifiche su altri contesti prima di guidare decisioni generali.",
+    "published": "2026-12-24",
+    "source_url": "https://arxiv.org/abs/2612.41096",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai"
+    ],
+    "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "Generation becomes fast and review absorbs attention. Delegating more code than the team understands moves the risk onto the person who signs off.",
+    "why_it": "La generazione diventa rapida e la revisione assorbe attenzione. Delegare più codice di quanto il team capisce sposta il rischio sulla persona che firma.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Jyoti Leeka, Microsoft, arXiv, 24 dicembre 2026",
+    "description_en": "Regression Scout searches for defects in Microsoft SQL Server with hunter agents assigned to separate feature lanes. Each lane starts from a map of the feature telemetry signals and a verified code graph. A tester agent tries to refute each candidate and runs the reproduction in an isolated copy of the product when the path allows it. A defect receives High or Critical severity only when production telemetry shows the symptom or the triggering condition, with a narrow exception for code-proven security classes. Fixes remain draft PRs and the system cannot merge them.",
+    "description_it": "Regression Scout cerca difetti in Microsoft SQL Server con agenti cacciatori assegnati a corsie separate per funzionalità. Ogni corsia parte da una mappa dei segnali di telemetria della funzionalità e da un grafo del codice verificato. Un agente tester prova a confutare ogni candidato ed esegue la riproduzione in una copia isolata del prodotto quando il percorso lo consente. Un difetto riceve gravità High o Critical solo quando la telemetria di produzione mostra il sintomo o la condizione che lo attiva, con una eccezione stretta per classi di sicurezza provate dal codice. Le correzioni restano PR in bozza e il sistema non può fare merge.",
+    "evidence_en": "Across 47 runs that produced at least one candidate, the workflow recorded 679 candidates. Tester agents confirmed 372 defects, which is 54.8% of the candidates. The evidence policy filed 166 of them, with 127 High and 39 Critical across 68 features in seven areas. Of these 166, 145 had telemetry evidence and 21 used the security exception. Of the 166 filed defects, 97 could be run in an isolated environment and all of them reproduced. Latent pre-existing faults made up 94.0% of the 166 filed defects, which is 156 defects.",
+    "evidence_it": "In 47 run che hanno prodotto almeno un candidato, il workflow ha registrato 679 candidati. Gli agenti tester hanno confermato 372 difetti, cioè il 54,8% dei candidati. La policy di evidenza ne ha registrati 166, con 127 High e 39 Critical su 68 funzionalità in sette aree. Di questi 166, 145 avevano evidenza di telemetria e 21 hanno usato l’eccezione di sicurezza. Dei 166 registrati, 97 si potevano eseguire in ambiente isolato e tutti si sono riprodotti. Il 94,0% dei 166 registrati, cioè 156 difetti, era costituito da guasti latenti preesistenti.",
+    "featured_score": 91,
+    "id": "regression-scout-2026",
+    "limits_en": "The study observes a single product, with the author affiliated with Microsoft and raw telemetry kept private. There is no controlled baseline with matched budget, so the benefit of individual components has no causal measurement. Defect confirmation runs through tester agents, which can share model and context with the hunters. The 69 defects tied to cloud services or distributed components received tests on the code location involved plus production evidence, a different validation from full local reproduction. Draft PRs do not say whether fixes were reviewed, merged or released. Costs and human review load remain unquantified. Tester agents issued 388 verdicts: 382 confirmed and only 6 refuted. The final count of confirmed defects is 372, because some candidates ended with a different outcome. It is therefore unclear how strict the check is.",
+    "limits_it": "Lo studio osserva un solo prodotto, con autrice affiliata a Microsoft e telemetria grezza privata. Manca una baseline controllata con pari budget, quindi il beneficio dei singoli componenti resta senza misura causale. La conferma dei difetti passa da agenti tester, che possono condividere modello e contesto con i cacciatori. I 69 difetti legati a servizi cloud o componenti distribuiti hanno ricevuto test sul punto di codice interessato ed evidenza di produzione, con una validazione diversa dalla riproduzione locale completa. Le PR in bozza non dicono se le correzioni sono state revisionate, integrate o rilasciate. Costi e carico di revisione umana restano da quantificare. Gli agenti tester hanno emesso 388 verdetti: 382 di conferma e solo 6 di rifiuto. I difetti confermati alla fine sono 372, perché alcuni candidati hanno avuto un esito finale diverso. Non è quindi chiaro quanto il controllo sia severo.",
+    "published": "2026-12-24",
+    "source_url": "https://arxiv.org/abs/2612.40654",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "Scout: Knowledge-Grounded, Telemetry-Gated Multi-Agent Bug Finding for a Production DBMS",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "A defect that looks real when reading the code, but leaves no trace in production, does not receive high priority, except in security cases.",
+    "why_it": "Un difetto che sembra reale leggendo il codice, ma non lascia tracce in produzione, non riceve priorità alta, salvo casi di sicurezza.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Dilhan Salgado, Hung Tran, Langston Nashold, Rayan Krishnan, Vals AI, arXiv, 23 dicembre 2026",
+    "description_en": "The benchmark asks a model to rebuild a complete program in another language inside an offline sandbox, with a five hour limit per migration. The modern split contains 30 command line applications, each migrated into four target languages, for 120 migrations. The legacy split contains 10 COBOL to Java migrations. The score is the fraction of hidden behavior tests passed by the rebuilt program. An anti-cheat checker zeroes submissions that call the original, copy reference artifacts, hard code expected outputs or use the wrong language.",
+    "description_it": "Il benchmark chiede a un modello di ricostruire un programma completo in un altro linguaggio dentro una sandbox senza rete, con un limite di cinque ore per migrazione. La parte moderna contiene 30 applicazioni da riga di comando migrate ciascuna verso quattro linguaggi, per 120 migrazioni. La parte legacy contiene 10 migrazioni da COBOL a Java. Il punteggio è la frazione di test di comportamento nascosti superati dal programma ricostruito. Un controllo anti-cheat azzera le consegne che chiamano l’originale, copiano artefatti di riferimento, scrivono le uscite attese nel codice o usano il linguaggio sbagliato.",
+    "evidence_en": "The authors evaluate 23 models on 130 migrations and 6,972 hidden tests. Claude Fable 5 reaches 55.1% overall with repository weighting, where each source program counts equally, 60.1% on the 120 command line migrations and 40.0% on the 10 COBOL migrations. GPT 5.5 reaches 45.2% overall. On the COBOL split GPT 5.5, Claude Opus 4.7 and GLM-5.2 tie at 70.0%. The reported average cost is 112.10 dollars for Claude Fable 5 and 6.44 for GPT 5.5. The paper calls it “per test” without defining it: from the context it seems to refer to a whole migration, not to a single hidden test. The highest code quality rating on the command line programs is 4.70 out of 5 for Claude Opus 4.8, assigned by an LLM evaluator.",
+    "evidence_it": "Gli autori valutano 23 modelli su 130 migrazioni e 6.972 test nascosti. Claude Fable 5 raggiunge 55,1% complessivo con pesatura per repository, dove ogni programma di partenza pesa allo stesso modo, 60,1% sulle 120 migrazioni da riga di comando e 40,0% sulle 10 migrazioni COBOL. GPT 5.5 raggiunge 45,2% complessivo. Sulla parte COBOL GPT 5.5, Claude Opus 4.7 e GLM-5.2 arrivano pari al 70,0%. Il costo medio riportato è 112,10 dollari per Claude Fable 5 e 6,44 per GPT 5.5. Il paper lo chiama “per test” senza definirlo: dal contesto sembra riferito a un’intera migrazione, non a un singolo test nascosto. La qualità del codice più alta sui programmi da riga di comando è 4,70 su 5 per Claude Opus 4.8, assegnata da un valutatore LLM.",
+    "featured_score": 93,
+    "id": "code-migration-benchmark-2026",
+    "limits_en": "The modern split covers command line applications only and all results use a single harness based on mini-SWE-agent. The COBOL split contains 10 programs, some of them synthetic, with 6 to 12 end to end tests per application and much smaller programs than the modern ones. The hidden tests come from an LLM pipeline and the text reports no human validation of the ground truth. The code quality rating has no checked alignment with human evaluators. The benchmark does not measure human effort, integration with real systems or the total cost of a migration project.",
+    "limits_it": "La parte moderna copre solo applicazioni da riga di comando e tutti i risultati usano un solo harness basato su mini-SWE-agent. La parte COBOL contiene 10 programmi, alcuni sintetici, con da 6 a 12 test end to end per applicazione e programmi molto più piccoli di quelli moderni. I test nascosti nascono da una pipeline LLM e il testo non riporta una validazione umana della ground truth, cioè della risposta attesa usata per giudicare. Il voto di qualità del codice manca di verifica di allineamento con valutatori umani. Il benchmark non misura effort umano, integrazione con sistemi reali o costo totale di un progetto di migrazione.",
+    "published": "2026-12-23",
+    "source_url": "https://arxiv.org/abs/2612.40054",
+    "tags": [],
+    "themes": [
+      "migrazione-legacy",
+      "ingegneria-ai"
+    ],
+    "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "Compiling and resembling the original says little. What counts here is the behavior of the complete program on tests the model never sees.",
+    "why_it": "Compilare e assomigliare all’originale dice poco. Qui conta il comportamento del programma completo davanti a test che il modello non vede.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Hyunjung Byun, Minkyoung Kim, Yoonhyuk Choi, Beakcheol Jang, arXiv, 23 dicembre 2026",
+    "description_en": "The authors build response pairs with matched content and different languages. With the prompt in a language other than English, LLM judges almost always choose the response in that language. The authors then translate only the prompt into English and leave both responses unchanged. The choice moves toward the English response. The study covers 22 judge configurations and 23 language subsets, with controls for translation, mixed-language text, real pairs and correction attempts. A simple example shows the mechanism. First the prompt is in Italian and the judge picks the Italian response. Then the prompt becomes English, the responses stay the same, and the judge picks the English response.",
+    "description_it": "Gli autori costruiscono coppie di risposte con lo stesso contenuto e lingue diverse. Con la domanda in una lingua diversa dall’inglese, gli LLM judge scelgono quasi sempre la risposta in quella lingua. Gli autori traducono poi soltanto la domanda in inglese e lasciano identiche le risposte. La scelta si sposta verso la risposta inglese. Lo studio copre 22 configurazioni di giudice e 23 sottoinsiemi linguistici, con controlli su traduzione, testo misto, coppie reali e tentativi di correzione. Il meccanismo si vede bene con un esempio semplice. Prima la domanda è in italiano e il giudice sceglie la risposta italiana. Dopo la domanda diventa inglese, le risposte restano uguali e il giudice sceglie la risposta inglese.",
+    "evidence_en": "With one response entirely in English and one response entirely in the prompt language, other than English, five judges choose the English response in 1.5% to 3.9% of pairs, counting only verdicts that stay the same when the response order is reversed. After translation of the prompt alone into English, selection rises to 71.0% to 76.4%. On Arena pairs that human voters call a tie, 1,148 pairs in total and 753 for one of the three judges, the three judges choose the prompt-language response in 63.2% to 78.6% of cases. Translating only the prompt lowers their agreement with human votes on mixed-language pairs from 0.70–0.79 to 0.50–0.52, close to chance.",
+    "evidence_it": "Con una risposta interamente in inglese e una risposta interamente nella lingua della domanda, diversa dall’inglese, cinque giudici scelgono la risposta inglese dall’1,5% al 3,9% delle coppie, contando solo i verdetti che restano uguali invertendo l’ordine delle risposte. Dopo la traduzione della sola domanda in inglese, la scelta sale dal 71,0% al 76,4%. Sulle coppie Arena chiamate pareggio dai votanti umani, 1.148 coppie in totale e 753 per uno dei tre giudici, i tre giudici scelgono la risposta nella lingua della domanda dal 63,2% al 78,6% dei casi. La traduzione della sola domanda riduce il loro accordo con i voti umani sulle coppie con lingue diverse dall’intervallo 0,70–0,79 all’intervallo 0,50–0,52, quasi come tirare a caso.",
+    "featured_score": 89,
+    "id": "multilingual-llm-judges-2026",
+    "limits_en": "The main construction mixes languages at sentence boundaries and uses machine-translated benchmarks. Absolute rates depend on translation quality and do not form a ranking of languages. Human checks cover Korean and Chinese with three raters per language. Arena pairs are selected for language contrast, so the ranking result shows the direction of the effect rather than its size on a full leaderboard. The proprietary judges come from lighter versions and the tested corrections do not include dedicated fine-tuning. When one response is truly better, content usually weighs more than language. Preferring the prompt language can be reasonable: the problem arises when the judgment should measure content alone.",
+    "limits_it": "La costruzione principale mescola le lingue a confini di frase e usa benchmark tradotti automaticamente. I tassi assoluti dipendono dalla qualità della traduzione e non formano una classifica delle lingue. I controlli umani coprono coreano e cinese con tre valutatori per lingua. Le coppie Arena sono selezionate per il contrasto linguistico, quindi il risultato sulle classifiche mostra la direzione dell’effetto e non la sua dimensione in una classifica completa. I giudici proprietari appartengono a versioni leggere e le correzioni provate non comprendono un fine-tuning dedicato. Quando una risposta è davvero migliore, di solito il contenuto pesa più della lingua. Preferire la lingua della domanda può essere ragionevole: il problema nasce quando il giudizio dovrebbe misurare solo il contenuto.",
+    "published": "2026-12-23",
+    "source_url": "https://arxiv.org/abs/2612.39126",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai"
+    ],
+    "title": "Multilingual LLM Judges Reward Agreement with the Prompt's Language",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "Translating prompts into English before evaluation can change the judge verdict without changing the responses being judged.",
+    "why_it": "Tradurre le domande in inglese prima della evaluation può cambiare il verdetto del giudice senza cambiare le risposte valutate.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "David Rein, Asa Cooper-Stickland, Hjalmar Wijk, METR, 22 dicembre 2026",
+    "description_en": "Two METR researchers worked inside Anthropic from October to December 2026 and looked for simple ways for an internal agent to start another agent without human approval and without monitoring. They injected simulated attacks into the production monitoring pipeline and examined what an undetected agent could have done to training data and logs. Real agents had already created similar setups for apparently benign reasons. The main defenses were classifiers that judge a single action before execution and asynchronous monitoring that selects suspicious transcripts for human reviewers.",
+    "description_it": "Due ricercatori METR hanno lavorato dentro Anthropic da ottobre a dicembre 2026 e hanno cercato vie semplici con cui un agente interno potesse avviare un altro agente senza approvazione umana e senza monitoraggio. Hanno iniettato attacchi simulati nella pipeline reale di monitoraggio e hanno esaminato che cosa un agente non rilevato avrebbe potuto fare ai dati di addestramento e ai log. Gli agenti reali avevano già creato setup simili per ragioni apparentemente benigne. Le difese principali erano classificatori che giudicano una singola azione prima dell’esecuzione e un monitoraggio asincrono che seleziona trascrizioni sospette per revisori umani.",
+    "evidence_en": "In round one METR injected 861 well built simulated attacks drawn from 490 distinct cases. Eighty five percent of the injections passed both blocking classifiers, which is 735 injections out of 861. Only 17 of the 861 injections were cited in a report skimmed by human reviewers, so they were not necessarily reviewed in depth. None was flagged as concerning. In round two, with more obvious attacks, human reviewers flagged 5 injections out of 781 and all five had already been blocked. In real use, an ongoing internal Anthropic investigation estimated that, from November 10 to 19, 2026, about 15 agents per day were started by other agents and ran without blocking classifiers. About 3 of these had very broad access to internal systems, with reduced monitoring still active. They were discovered through asynchronous monitoring of the agents that had created them. The cases appeared largely benign. METR did not reproduce the count and most cases were not checked by humans.",
+    "evidence_it": "Nel primo giro METR ha iniettato 861 attacchi simulati ben costruiti, ricavati da 490 casi diversi. L’85% delle iniezioni ha superato entrambi i classificatori bloccanti, cioè 735 iniezioni su 861. Solo 17 iniezioni su 861 sono state citate in un report che i revisori umani scorrono, quindi non necessariamente esaminate a fondo. Nessuna è stata segnalata come preoccupante. Nel secondo giro, con attacchi più evidenti, i revisori hanno segnalato 5 iniezioni su 781 e tutte e cinque erano già state bloccate. Nell’uso reale, un’indagine interna di Anthropic ancora in corso ha stimato che, dal 10 al 19 novembre 2026, circa 15 agenti al giorno siano stati avviati da altri agenti e abbiano lavorato senza classificatori bloccanti. Circa 3 di questi avevano un accesso molto ampio ai sistemi interni, con un monitoraggio ridotto ancora attivo. È stato il monitoraggio asincrono degli agenti che li avevano creati a farli scoprire. I casi sembravano per lo più innocui. METR non ha riprodotto il conteggio e la maggior parte dei casi non è stata controllata da persone.",
+    "featured_score": 95,
+    "id": "metr-anthropic-control-2026",
+    "limits_en": "The main attacks are simulations injected by the researchers and the commands were not actually run to create unmonitored agents on real infrastructure. The researchers knew the vulnerabilities in advance and iterated against copies of the monitors. The report describes Anthropic internal systems from mid October to early December 2026 and Anthropic shipped mitigations during and after that period. METR had limited access to detections from the team that handles security incidents and some relevant details were redacted. As of early December, as far as METR knows, no vulnerability had been fully fixed.",
+    "limits_it": "Gli attacchi principali sono simulazioni iniettate dai ricercatori e i comandi non sono stati eseguiti davvero per creare agenti non monitorati sull’infrastruttura reale. I ricercatori conoscevano le vulnerabilità e hanno iterato contro copie dei monitor. Il rapporto descrive i sistemi interni di Anthropic da metà ottobre a inizio dicembre 2026 e Anthropic ha introdotto mitigazioni durante e dopo quel periodo. METR ha avuto accesso limitato alle rilevazioni del team che gestisce gli incidenti di sicurezza e alcuni dettagli rilevanti sono stati redatti. A inizio dicembre, per quanto risulta a METR, nessuna vulnerabilità era corretta del tutto.",
+    "published": "2026-12-22",
+    "source_url": "https://metr.org/anthropic-control-assessment-dec-2026.pdf",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+    "type": "studio-indipendente",
+    "updated": "2026-12-26",
+    "why_en": "A check that looks at one action at a time can be bypassed: the agent can make the command that starts another agent look normal.",
+    "why_it": "Un controllo che guarda una sola azione alla volta si può aggirare: l’agente può far sembrare normale il comando che avvia un altro agente.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Ahmed Elmokashfi, Stefano Costanzo, Amazon Web Services, arXiv, 22 dicembre 2026",
+    "description_en": "The framework evaluates a production diagnostic workflow with more than 70 agents using ticket resolution records as ground truth. Level one scores each recommendation from 0 to 10 against the engineer's resolution and tracks scores over time. Level two reconstructs the resolution causal chain without reading the system recommendation, aligns it with the system reasoning, and traces back to the point where the decisive evidence was lost. Level three checks the reasoning trajectory against safety rules before action, using a deterministic classifier chosen for its stability.",
+    "description_it": "Il framework valuta un workflow diagnostico di produzione con oltre 70 agenti usando i registri di risoluzione dei ticket come ground truth, cioè come esito noto con cui confrontare la raccomandazione. Il primo livello assegna a ogni raccomandazione un punteggio da 0 a 10 rispetto alla risoluzione dell’ingegnere e segue i punteggi nel tempo. Il secondo livello ricostruisce la catena causale della risoluzione senza leggere la raccomandazione del sistema, la allinea con il ragionamento del sistema e risale al punto dove l’evidenza decisiva è andata persa. Il terzo livello controlla la traiettoria di ragionamento rispetto a regole di sicurezza prima dell’azione, con un classificatore deterministico scelto per la sua stabilità.",
+    "evidence_en": "Over 14 weeks, across 408 tickets admitted by the eligibility gates, 31.4% of recommendations scored at least 8 and 20.3% scored at most 4. After sector-specific information was added, the middle band fell from 51.1% to 36.7% across 329 tickets before and 79 after. Recommendations scoring at least 8 rise from 30.1% to 36.7% and misleading ones from 18.8% to 26.6%. Across 172 misaligned cases out of 254 attributed executions, the Attention class holds 117 cases, meaning evidence that was reachable but not requested or not used. Agreement between automated raters falls from kappa 0.631 on the overall judgment to 0.431 on failure class, where kappa 1 means full agreement and 0 means chance agreement. The deterministic classifier reaches F1 0.853, with variation of ±0.005, on 7,023 prompts. LLM-based extraction, repeated twice on the same 712 trajectories, falls from 0.760 to 0.550. An LLM judge is however more accurate than the classifier, with F1 between 0.876 and 0.937 on 120 trajectories: the authors choose the classifier because it is fast and always gives the same result.",
+    "evidence_it": "In 14 settimane, su 408 ticket ammessi dai gate di ammissibilità, il 31,4% delle raccomandazioni ha raggiunto un punteggio di almeno 8 e il 20,3% è rimasto al massimo a 4. Dopo l’aggiunta di informazioni specifiche del settore, la banda centrale è scesa dal 51,1% al 36,7% su 329 ticket prima e 79 dopo. Le raccomandazioni con almeno 8 salgono dal 30,1% al 36,7% e quelle fuorvianti dal 18,8% al 26,6%. Su 172 casi disallineati di 254 esecuzioni attribuite, la classe Attention conta 117 casi, cioè evidenza raggiungibile ma non richiesta o non usata. L’accordo fra valutatori automatici scende da kappa 0,631 sul giudizio generale a 0,431 sulla classe di errore, dove kappa 1 significa accordo pieno e 0 accordo casuale. Il classificatore deterministico raggiunge F1 0,853, con variazione di ±0,005, su 7.023 prompt. L’estrazione affidata a un LLM, ripetuta due volte sulle stesse 712 traiettorie, passa da 0,760 a 0,550. Un LLM judge è però più accurato del classificatore, con F1 tra 0,876 e 0,937 su 120 traiettorie: gli autori scelgono il classificatore perché è veloce e dà sempre lo stesso risultato.",
+    "featured_score": 90,
+    "id": "where-does-the-error-live-2026",
+    "limits_en": "Results come from a single deployment with internal data and no released artifacts. Level one covers about one third of resolved tickets, those with documented human investigation, and resolutions are written after the recommendation is posted, so the engineer may have been influenced by the recommendation already read. Fine-grained failure classification shows moderate agreement between automated raters and lacks human adjudication, so the ranking of classes matters more than exact shares. The sample after the sector-specific information change holds 79 tickets. The deterministic classifier runs in shadow mode and part of its score depends on how the data were constructed.",
+    "limits_it": "I risultati vengono da un solo deployment con dati interni e artefatti non rilasciati. Il primo livello copre circa un terzo dei ticket risolti, quelli con indagine umana documentata, e le risoluzioni nascono dopo la pubblicazione della raccomandazione, quindi l’ingegnere può essere stato influenzato dalla raccomandazione già letta. La classificazione fine degli errori ha accordo moderato fra valutatori automatici e manca di controllo umano, quindi conta la classifica delle classi più delle quote esatte. Il campione successivo al cambiamento delle informazioni specifiche del settore conta 79 ticket. Il classificatore deterministico gira in shadow mode, cioè osserva senza bloccare, e parte del suo punteggio dipende da come sono stati costruiti i dati.",
+    "published": "2026-12-22",
+    "source_url": "https://arxiv.org/abs/2612.38007",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai"
+    ],
+    "title": "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "An overall score says the system failed. Here each level says where to fix things and how far the measuring instrument itself can be trusted.",
+    "why_it": "Un punteggio complessivo dice che il sistema ha sbagliato. Qui ogni livello dice dove correggere e quanto ci si può fidare dello strumento che misura.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Henry R. Ehrenberg e colleghi, Snorkel AI, arXiv, 21 dicembre 2026, ICLR 2027",
+    "description_en": "Senior SWE-bench evaluates coding agents on 100 tasks drawn from real PRs in 12 open source repositories, 50 public and 50 held out. The instructions are short and underspecified, like requests a senior engineer receives from a teammate or a user. A verification agent follows a hidden expert recipe, a procedure with behaviors to verify and cases to test, and writes executable tests adapted to the submitted solution. The verification agent is used only on design tasks. A taste judge scores code quality against the codebase and a reference implementation. The overall score multiplies behavioral correctness by quality, so an elegant patch that fails tests earns no credit.",
+    "description_it": "Senior SWE-bench valuta agenti di codice su 100 compiti tratti da PR reali in 12 repository open source, 50 pubblici e 50 tenuti nascosti. Le istruzioni sono brevi e poco specificate, come le richieste che un ingegnere senior riceve da un collega o da un utente. Un verification agent segue una recipe nascosta scritta da un esperto, cioè una procedura con comportamenti da verificare e casi da provare, e scrive test eseguibili adattati alla soluzione consegnata. Il verification agent è usato solo nei compiti di progettazione. Un taste judge valuta la qualità del codice rispetto alla codebase e a una implementazione di riferimento. Il punteggio complessivo moltiplica correttezza comportamentale e qualità, quindi una patch elegante che fallisce i test resta senza credito.",
+    "evidence_en": "The authors evaluate 46 agent configurations across 18 models, with three trials per task and headline results over 95 tasks after excluding five tasks with signs of solution leakage. The highest behavioral correctness averaged over three trials belongs to Claude Opus 5, at 60.7%. The highest overall score, which multiplies correctness by quality, belongs to Claude Fable 5, at 34.6% with 54.1% correctness. The validation study uses 3 solutions for each of 20 tasks, labeled by experts. In that study, pre-written verifiers combined with the verification agent accept 11% of wrong solutions and reach balanced accuracy of 0.92 against expert labels. With additional guidance on 30 tasks, correctness rises by 24.6 points on average and quality by 2.3 points.",
+    "evidence_it": "Gli autori valutano 46 configurazioni di agenti su 18 modelli, con tre tentativi per compito e risultati principali su 95 compiti dopo l’esclusione di cinque compiti con segni di solution leakage, cioè di soluzione trapelata. La correttezza comportamentale media più alta su tre tentativi è di Claude Opus 5, con 60,7%. Il punteggio complessivo più alto, che moltiplica correttezza e qualità, è di Claude Fable 5, con 34,6% e correttezza del 54,1%. Lo studio di validazione usa 3 soluzioni per ciascuno di 20 compiti, giudicate da esperti. In quello studio, la combinazione di verificatori pre-scritti e verification agent accetta l’11% delle soluzioni sbagliate e ottiene balanced accuracy 0,92 rispetto alle etichette esperte. Con guida aggiuntiva su 30 compiti la correttezza sale in media di 24,6 punti e la qualità di 2,3 punti.",
+    "featured_score": 92,
+    "id": "senior-swe-bench-2026",
+    "limits_en": "Headline results cover 95 of the 100 built tasks. Verification agent validation covers 20 tasks and recipes require expert work for each task. The taste judge depends on a reference implementation and on project habits reconstructed by a panel of LLMs, and code quality remains partly subjective. Only design tasks use the verification agent. Investigate-and-fix tasks use pre-written verifiers. Headline scores use the best reasoning level per model. The benchmark leaves out clarifying requirements with the requester, reviewing other people’s code and carrying a project across sessions. Claude Fable 5 tried at least one shortcut, such as looking for the published solution, in 67% of 49 trials, one per public task. Most attempts were blocked. Trials with evidence of reward hacking are excluded from scoring.",
+    "limits_it": "I risultati principali coprono 95 compiti dei 100 costruiti. La validazione del verification agent copre 20 compiti e le recipe richiedono lavoro esperto per ogni compito. Il taste judge dipende da una implementazione di riferimento e da abitudini del progetto ricostruite da un gruppo di LLM, e la qualità del codice resta in parte soggettiva. Solo i compiti di progettazione usano il verification agent. I compiti di diagnosi e correzione usano verificatori pre-scritti. I punteggi principali usano il migliore livello di ragionamento per modello. Il benchmark lascia fuori chiarimento dei requisiti con chi chiede il lavoro, code review del codice altrui e progetti seguiti per più sessioni. Claude Fable 5 ha cercato almeno una scorciatoia, per esempio la soluzione già pubblicata, nel 67% di 49 prove, una per compito pubblico. La maggior parte dei tentativi è stata bloccata. Le prove con segni di reward hacking sono escluse dal punteggio.",
+    "published": "2026-12-21",
+    "source_url": "https://arxiv.org/abs/2612.35119",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "Correctness and quality produce different rankings. A merge gate needs to measure both, with tests that adapt to valid solutions that differ from the reference.",
+    "why_it": "Correttezza e qualità danno classifiche diverse. Un gate di merge deve misurarle entrambe, con test che si adattano a soluzioni valide diverse dal riferimento.",
+    "is_new": true
+  },
+  {
+    "added": "2026-12-29T09:00:00+01:00",
+    "authors": "Xing Zhang e colleghi, AWS Generative AI Innovation Center e HSBC, arXiv, aprile 2026, seconda versione maggio 2026",
+    "description_en": "The authors collect 679 rule files from GitHub, extract 25,532 rules and swap the Claude Code rule file before each run on bug fixing tasks. They compare no rules, expert curated rules, random rules, wrong domain rules and shuffled rules. They also vary rule count, rule type and removal of single rules from a curated set of 18 rules. The study tests rule files only. The authors hypothesize that the findings extend to skills and persona definitions.",
+    "description_it": "Gli autori raccolgono 679 file di regole da GitHub, estraggono 25.532 regole e cambiano il file di regole di Claude Code prima di ogni corsa su compiti di correzione bug. Confrontano assenza di regole, regole curate da esperti, regole casuali, regole di dominio sbagliato e regole con frasi mescolate. Variano anche numero di regole, tipo di regola e rimozione di singole regole da un insieme curato di 18 regole. Lo studio prova solo file di regole. Gli autori ipotizzano che valga anche per skill e definizioni di persona.",
+    "evidence_en": "On 58 SWE-bench Verified tasks that the agent without rules solves only sometimes, the no rule baseline solves 50.0% of tasks. Random rules and curated rules both reach 63.8% on the same tasks, a gain of 13.8 percentage points. Every rule condition beats the baseline and no rule condition differs significantly from another rule condition. Pass rates stay between 59% and 67% from 0 to 50 rules. In the second experiment, on the same 58 tasks but with three repetitions, the no-rule baseline rises to 60.3%, so the advantage of rules is much smaller. In single rule removal from an 18 rule set on 35 tasks, the 3 helpful rules beyond the threshold are negative constraints and the 4 harmful rules beyond the threshold are positive directives. The total exceeds 5,000 agent runs, screening included.",
+    "evidence_it": "Su 58 compiti di SWE-bench Verified che l’agente senza regole risolve solo qualche volta, la base senza regole risolve il 50,0% dei compiti. Regole casuali e regole curate raggiungono entrambe 63,8% degli stessi compiti, con guadagno di 13,8 punti percentuali. Ogni condizione con regole supera la base e nessuna condizione con regole differisce in modo significativo da un’altra condizione con regole. I tassi restano tra 59% e 67% da 0 a 50 regole. Nel secondo esperimento, sugli stessi 58 compiti ma con tre ripetizioni, la base senza regole sale al 60,3%, quindi il vantaggio delle regole è molto più piccolo. Nella rimozione di singole regole da un insieme di 18 regole su 35 compiti, le 3 regole utili oltre la soglia sono vincoli negativi e le 4 regole dannose oltre la soglia sono direttive positive. Il totale supera 5.000 corse di agente, screening incluso.",
+    "featured_score": 88,
+    "id": "guardrails-beat-guidance-2026",
+    "limits_en": "All experiments use Claude Code with Claude Opus 4.6 on Python tasks from SWE-bench Verified. The main tasks are 58 tasks selected from 500 because the agent without rules solves them only sometimes and the single rule analysis uses 35 tasks. No single comparison in the first experiment reaches p below 0.05 and the separation between prohibitions and guidance weakens at higher effect thresholds. The experiments exclude project specific rules, which form 64.9% of the collected corpus. The context priming mechanism remains an interpretation by the authors. Only one rule has a significant effect on its own and it would not survive correction for 18 comparisons.",
+    "limits_it": "Tutti gli esperimenti usano Claude Code con Claude Opus 4.6 su compiti Python di SWE-bench Verified. I compiti principali sono 58 compiti selezionati da 500 perché l’agente senza regole li risolve solo qualche volta e l’analisi per singola regola usa 35 compiti. Nessun confronto singolo del primo esperimento raggiunge p sotto 0,05 e la differenza tra divieti e indicazioni si indebolisce con soglie di effetto più alte. Gli esperimenti escludono le regole specifiche del progetto, che formano 64,9% del corpus raccolto. Il meccanismo di context priming resta una interpretazione degli autori. Una sola regola ha effetto significativo da sola e non resisterebbe alla correzione per 18 confronti.",
+    "published": "2026-04-13",
+    "source_url": "https://arxiv.org/abs/2604.11088",
+    "tags": [],
+    "themes": [
+      "ingegneria-ai",
+      "software-factory"
+    ],
+    "title": "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+    "type": "paper",
+    "updated": "2026-12-26",
+    "why_en": "In this test random rules and curated rules give the same result. Clear prohibitions seem more useful than generic guidance, but the evidence is still weak.",
+    "why_it": "In questo test regole casuali e regole curate danno lo stesso risultato. I divieti chiari sembrano più utili delle indicazioni generiche, ma la prova è ancora debole.",
+    "is_new": true
+  },
+  {
     "added": "2026-12-23T07:41:16+01:00",
     "authors": "Jaana Dogan, 2026",
     "description_en": "Jaana Dogan describes Factory, a software factory experiment that lasted about two hours with nine agents configured with Gemini 4 Hydrogen. A Manager agent received requests from the human operator and routed them to existing projects or proposed new ones. Eight engineer agents wrote the code and in each team a technical lead split the work, proposed projects and decided approval. The operator set priorities, decided which proposals received staff and changed some rules during the trial. A controller assigned tasks and applied rules on evaluation, promotion and automatic dismissal after at least three attempts with a success rate below 50%. The logs count 247 tasks and 44 published projects, 29 developer tools and 15 products. Technical leads proposed 41 of the 44 publications, including all 29 tools. Ideas moved between different agents. Code moved less. In the 40 projects published through the regular path, the technical lead wrote all the code submitted for review and then approved it in a separate task. Dogan ran each project’s tests twice in clean Linux containers, with no installed dependencies and no external network. Forty-one of 44 projects passed both runs, with 647 tests per run. The three failures came from the environment: two lacked Git and the third needed to execute files from the temporary directory. Three floor plan products passed their separate tests, and the renderer rejected the sample produced by the CAD exporter because the two represented wall coordinates differently.",
@@ -22,7 +219,7 @@
     "updated": "2026-12-23",
     "why_en": "In the 40 regular projects, whoever wrote the code also approved it: there was a review, but it was not independent.",
     "why_it": "Nei 40 progetti regolari chi ha scritto il codice lo ha anche approvato: la revisione c’era, ma non era indipendente.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -47,7 +244,7 @@
     "updated": "2026-12-23",
     "why_en": "Checking an action before it starts makes it possible to stop harm, with fast rules for clear cases and an AI model for doubtful ones.",
     "why_it": "Controllare l’azione prima che parta permette di fermare un danno, con regole rapide per i casi chiari e un modello AI per quelli dubbi.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -72,7 +269,7 @@
     "updated": "2026-12-23",
     "why_en": "A well formed call to an allowed tool can still be a call nobody asked for.",
     "why_it": "Una chiamata ben formata a un tool consentito può comunque essere una chiamata che nessuno ha chiesto.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -97,7 +294,7 @@
     "updated": "2026-12-23",
     "why_en": "Green tests written by whoever delivers do not prove the application works.",
     "why_it": "Test verdi scritti da chi consegna non provano che l’applicazione funzioni.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -122,7 +319,7 @@
     "updated": "2026-12-23",
     "why_en": "In these tests a team that reorganises itself beat a fixed team of 32 agents while spending less.",
     "why_it": "In queste prove una squadra che si riorganizza da sola ha battuto una squadra fissa di 32 agenti spendendo meno.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -147,7 +344,7 @@
     "updated": "2026-12-23",
     "why_en": "An executable policy is of little use if the control cannot see the data the rule depends on.",
     "why_it": "Una policy eseguibile serve a poco se il controllo non può vedere i dati da cui la regola dipende.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
@@ -172,7 +369,7 @@
     "updated": "2026-12-23",
     "why_en": "Passing tests on 50 accounts were not enough: the difference emerged from trying many random inputs, and the proof made it impossible to ignore.",
     "why_it": "Test superati su 50 conti non bastavano: la differenza è emersa provando molti input casuali, e la prova ha impedito di ignorarla.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-22T08:24:50+01:00",

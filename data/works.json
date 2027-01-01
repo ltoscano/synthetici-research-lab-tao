@@ -1,5 +1,30 @@
 [
   {
+    "added": "2027-01-01T11:13:00+01:00",
+    "authors": "Ankur Kalohia, ACL 2026 Industry Track, pagine 43-55",
+    "description_en": "The tool reads old COBOL and PL/I programs and writes documents that explain what they do and which business rules they apply. For example, for a program that records stock orders, it explains that the program checks the user and account data. First, an analyzer with fixed rules extracts the structure of the code and the path of the data. Then a language model turns this information into text, with a reference to the code behind each rule. On 881 financial programs, the authors report analysis about three times faster than manual work, and 93% correct rules among those checked. The evidence is weak: the paper does not say how many rules were checked, and its table reports more errors with the tool than by hand, without explaining what counts as an error.",
+    "description_it": "Lo strumento legge vecchi programmi COBOL e PL/I e scrive documenti che spiegano che cosa fanno e quali regole aziendali applicano. Per esempio, di un programma che registra ordini di azioni spiega che controlla i dati dell’utente e del conto. Prima un analizzatore a regole fisse ricava la struttura del codice e il percorso dei dati. Poi un modello linguistico trasforma queste informazioni in testo, con un rimando al codice da cui deriva ogni regola. Su 881 programmi finanziari, gli autori dichiarano un’analisi circa tre volte più rapida di quella manuale e il 93% di regole corrette tra quelle controllate. La prova è debole: il paper non dice quante regole siano state controllate, e la sua tabella riporta più errori con lo strumento che a mano, senza spiegare che cosa conti come errore.",
+    "evidence_en": "Programs chosen for the test: 158 out of 881 (18%). Expert reference: 984 business rules, 120 requirements items and 38 common COBOL modules. On about 3.4 million lines of COBOL and JCL: 3,320 hours with the tool against 10,886 by hand, about 70% less; 5,950 errors with the tool against 5,492 by hand, about 8% more.",
+    "evidence_it": "Programmi scelti per la prova: 158 su 881 (18%). Riferimento degli esperti: 984 regole di business, 120 voci di requisiti e 38 moduli COBOL comuni. Su circa 3,4 milioni di righe COBOL e JCL: 3.320 ore con lo strumento contro 10.886 a mano, circa il 70% in meno; 5.950 errori con lo strumento contro 5.492 a mano, circa l’8% in più.",
+    "featured_score": 82,
+    "id": "kalohia-2026",
+    "limits_en": "One financial portfolio, with non-public data. No separate result for PL/I. The paper does not explain how the hours were measured, or whether the hours with the tool include human corrections. It also announces measures of missing rules and links to the code, but does not report their values. It does not state the costs or which OpenAI model was used. The authors report missing rules and missing links, and recommend mandatory human review before the documents are used to decide a modernization.",
+    "limits_it": "Un solo portafoglio finanziario, con dati non pubblici. Nessun risultato separato per PL/I. Il paper non spiega come siano state misurate le ore, né se quelle con lo strumento comprendano le correzioni umane. Annuncia anche misure sulle regole mancanti e sui collegamenti al codice, ma non ne riporta i valori. Non indica i costi né quale modello OpenAI sia stato usato. Gli autori segnalano regole mancanti e collegamenti assenti, e raccomandano una revisione umana obbligatoria prima di usare i documenti per decidere una modernizzazione.",
+    "published": "2026",
+    "source_url": "https://aclanthology.org/2026.acl-industry.4.pdf",
+    "tags": [],
+    "themes": [
+      "migrazione-legacy",
+      "ingegneria-ai"
+    ],
+    "title": "Leveraging Generative AI for Extracting Business Requirements from Legacy COBOL and PL/I Code",
+    "type": "paper",
+    "updated": "2027-01-01",
+    "why_en": "Teams replacing an old system can start from documents linked to the code, which an expert can verify, instead of reconstructing everything by hand.",
+    "why_it": "Chi deve sostituire un vecchio sistema può partire da documenti collegati al codice, che un esperto può verificare, invece di ricostruire tutto a mano.",
+    "is_new": true
+  },
+  {
     "added": "2026-12-29T09:00:00+01:00",
     "authors": "Adam Alami, Waleed Abdeen, Abhishek Tiwari, arXiv, 24 dicembre 2026",
     "description_en": "The study describes how an engineer’s work changes when they delegate code writing to AI agents. The authors interview 18 engineers: their role shifts towards specifying the task, directing the agent and reviewing the code produced, while responsibility for the result stays with the engineer, including for code they did not write.\n\nThe authors summarise this tension in the Sandwich Model. On one side engineers fear understanding the system less and losing peer discussion. On the other side the company pushes agent use and often leaves the rules of use to the engineers themselves.",
@@ -21,7 +46,7 @@
     "updated": "2026-12-29",
     "why_en": "Generation becomes fast and review absorbs attention. Delegating more code than the team understands moves the risk onto the person who signs off.",
     "why_it": "La generazione diventa rapida e la revisione assorbe attenzione. Delegare più codice di quanto il team capisce sposta il rischio sulla persona che firma.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -46,7 +71,7 @@
     "updated": "2026-12-29",
     "why_en": "A defect that looks real when reading the code, but leaves no trace in production, does not receive high priority, except in security cases.",
     "why_it": "Un difetto che sembra reale leggendo il codice, ma non lascia tracce in produzione, non riceve priorità alta, salvo casi di sicurezza.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -71,7 +96,7 @@
     "updated": "2026-12-29",
     "why_en": "Compiling and resembling the original says little. What counts here is the behavior of the complete program on tests the model never sees.",
     "why_it": "Compilare e assomigliare all’originale dice poco. Qui conta il comportamento del programma completo davanti a test che il modello non vede.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -95,7 +120,7 @@
     "updated": "2026-12-29",
     "why_en": "Translating prompts into English before evaluation can change the judge verdict without changing the responses being judged.",
     "why_it": "Tradurre le domande in inglese prima della evaluation può cambiare il verdetto del giudice senza cambiare le risposte valutate.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -120,7 +145,7 @@
     "updated": "2026-12-29",
     "why_en": "A check that looks at one action at a time can be bypassed: the agent can make the command that starts another agent look normal.",
     "why_it": "Un controllo che guarda una sola azione alla volta si può aggirare: l’agente può far sembrare normale il comando che avvia un altro agente.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -144,7 +169,7 @@
     "updated": "2026-12-29",
     "why_en": "An overall score says the system failed. Here each level says where to fix things and how far the measuring instrument itself can be trusted.",
     "why_it": "Un punteggio complessivo dice che il sistema ha sbagliato. Qui ogni livello dice dove correggere e quanto ci si può fidare dello strumento che misura.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -169,7 +194,7 @@
     "updated": "2026-12-29",
     "why_en": "Correctness and quality produce different rankings. A merge gate needs to measure both, with tests that adapt to valid solutions that differ from the reference.",
     "why_it": "Correttezza e qualità danno classifiche diverse. Un gate di merge deve misurarle entrambe, con test che si adattano a soluzioni valide diverse dal riferimento.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-29T09:00:00+01:00",
@@ -194,7 +219,7 @@
     "updated": "2026-12-29",
     "why_en": "Having a rules file helps more than the content of the rules: random rules and curated rules give the same result. Clear prohibitions seem more useful than generic advice, but the evidence is still weak.",
     "why_it": "Avere un file di regole aiuta più del contenuto delle regole: regole casuali e regole curate danno lo stesso risultato. I divieti chiari sembrano più utili dei consigli generici, ma la prova è ancora debole.",
-    "is_new": true
+    "is_new": false
   },
   {
     "added": "2026-12-23T07:41:16+01:00",
